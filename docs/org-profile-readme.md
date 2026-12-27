@@ -1,0 +1,78 @@
+# PlainAnalog
+
+**Loose, open, plain-text, AI-native analog & mixed-signal (AMS) IC design workflow.**
+
+Website: [https://plain-analog.github.io/](https://plain-analog.github.io/) · Agent Index: [`/llms.txt`](https://plain-analog.github.io/llms.txt) · Master Skill: [`skills/plain-analog/SKILL.md`](https://github.com/plain-analog/tools/blob/main/skills/plain-analog/SKILL.md)
+
+---
+
+## Positioning
+
+PlainAnalog is a **loose, composable workflow proposal** built on independent plain-text open formats (`TOA 0.3`, `RNL 0.4`, `Laylark 0.2`, `Seancer`) and minimal native headless execution engines (`ngspice 47`, `pa-verify` open headless DRC/LVS engine) across Windows, macOS, and Linux (**zero Docker, zero WSL**).
+
+### What PlainAnalog Is NOT
+
+- **Not a monolithic Virtuoso GUI clone** trying to rebuild decades of interactive EDA suites in a browser.
+- **Not a black-box "prompt-to-chip" wrapper** that bypasses SPICE physics, PVT corners, DRC, LVS, or parasitic extraction.
+- **Not all-or-nothing lock-in** — adopt one format inside your existing SPICE/Virtuoso/Calibre flow, swap any simulator or verifier, or fork the full G0–G5 workflow.
+- **Not a commercial/NDA PDK redistribution** — public repos carry only MIT `ted-team/openpdk` synthetic mock PDKs (`mock180` default + 6 sibling nodes) and permissive open foundry adapters (`sky130A`, `gf180mcuD`).
+
+---
+
+## Repositories
+
+| Repository | Role |
+| --- | --- |
+| [`plain-analog/tools`](https://github.com/plain-analog/tools) | `v0.1.0` zero-binary turnkey installer (`install.sh` / `install.ps1` with default idempotent `PATH` + self-detecting offline bundles), Python 3.9+ stdlib `bootstrap.py`, `install-skills` (all 5 skills), minimal headless `ngspice 47` + `pa-verify` (read-only headless DRC/LVS CLI), and `doctor --json` — zero `--local-*` overrides |
+| [`plain-analog/pdks`](https://github.com/plain-analog/pdks) | `v0.1.0` 9 normalized `plain-analog-pdk/1` packs: 7 MIT `ted-team/openpdk` full-stack synthetic PDKs (`mock180` default 1P4M 1.8V + `mini`, `mock130`, `mock90`, `mock65`, `mock40`, `mock28`; 21 ngspice corners + `pa-verify` DRC/LVS verified) + open foundry adapters (`sky130A`, `gf180mcuD`), `_template/`, `pdk.py init`, `docs/HOW_TO_BUILD_A_PDK.md`, and `docs/CONVERT_PDK_FOR_AGENTS.md` |
+| [`plain-analog/project-template`](https://github.com/plain-analog/project-template) | Reference Git + TOA project layout (`AGENTS.md`, `STATE.yaml`, `project.yaml`, `scripts/run_flow.py`) and live-verified `mock180` 5T-OTA (`examples/ota-5t-mock/`: 7-corner PVT `43.70 dB` / `48.07 MHz` / `82.40°` / `38.83 µA` at `tt/27°C`, RNL `0/0/0`, Laylark `49/49` full assertions, `pa-verify` DRC `48/48` & LVS `MATCH`, 8 sealed TOA 0.3 objects) |
+| [`plain-analog/plain-analog.github.io`](https://github.com/plain-analog/plain-analog.github.io) | Quick-entry website (`en` + `zh`, Python stdlib static build) and `/llms.txt` agent portal |
+
+## Independent Upstream Standards
+
+| Standard | Docs | Upstream Repository | Release (MIT) |
+| --- | --- | --- | --- |
+| **TOA 0.3** (Content-addressed plain-text design database & `evd`) | [true-openaccess.github.io/toa](https://true-openaccess.github.io/toa) | [`true-openaccess/toa`](https://github.com/true-openaccess/toa) | `v0.3.1` live |
+| **RNL 0.4** (Schematic intent & drawing inside SPICE/Spectre comments) | [rich-netlist.github.io/rnl](https://rich-netlist.github.io/rnl/) | [`rich-netlist/rnl`](https://github.com/rich-netlist/rnl) | `core-v0.7.0` / `viewer-v0.7.1` live |
+| **Laylark 0.2** (Typed procedural layout `.lyk` → GDSII & assertions) | [layout-lark.github.io/laylark](https://layout-lark.github.io/laylark) | [`layout-lark/laylark`](https://github.com/layout-lark/laylark) | `core-v0.2.0` / `viewer-v0.2.0` live |
+| **Seancer** (Optional remote simulation & verification gateway) | [many-question.github.io/seancer](https://many-question.github.io/seancer/) | [`many-question/seancer`](https://github.com/many-question/seancer) | `client/v0.2.0` / `server/v0.2.0` live |
+
+---
+
+## Quick Start
+
+### One-Command Install (Auto-Detects Online Lite vs. Extracted Offline Bundle)
+
+```bash
+# Linux / macOS
+git clone https://github.com/plain-analog/tools.git plain-analog-tools
+cd plain-analog-tools
+./install.sh
+. "$HOME/.plain-analog/env.sh"
+python3 bootstrap.py doctor --json
+```
+
+```powershell
+# Windows PowerShell 5.1+
+git clone https://github.com/plain-analog/tools.git plain-analog-tools
+Set-Location plain-analog-tools
+.\install.ps1
+. "$env:USERPROFILE\.plain-analog\env.ps1"
+python bootstrap.py doctor --json
+```
+
+> Pass `--no-path` (`-NoPath`) to keep shell profiles untouched; cleanly revert anytime via `bootstrap.py env --remove` or `bootstrap.py uninstall`.
+
+### Start with an AI Coding Agent
+
+Point Codex, Claude Code, Antigravity, OpenCode, or another coding agent at:
+
+- **Ecosystem index**: [`https://plain-analog.github.io/llms.txt`](https://plain-analog.github.io/llms.txt)
+- **Installation playbook**: [`plain-analog/tools/INSTALL_FOR_AGENTS.md`](https://github.com/plain-analog/tools/blob/main/INSTALL_FOR_AGENTS.md)
+- **Master workflow skill**: [`plain-analog/tools/skills/plain-analog/SKILL.md`](https://github.com/plain-analog/tools/blob/main/skills/plain-analog/SKILL.md)
+- **Project contract**: [`plain-analog/project-template/AGENTS.md`](https://github.com/plain-analog/project-template/blob/main/AGENTS.md)
+- **Local PDK conversion SOP**: [`plain-analog/pdks/docs/CONVERT_PDK_FOR_AGENTS.md`](https://github.com/plain-analog/pdks/blob/main/docs/CONVERT_PDK_FOR_AGENTS.md)
+
+### Bring Your Own Readonly PDK
+
+Point `project.yaml` (`plain-analog-project/1`) at an external read-only directory outside Git — no proprietary models or foundry names ever enter version control.

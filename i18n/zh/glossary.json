@@ -1,0 +1,106 @@
+{
+  "language": "zh",
+  "about": "Simplified Chinese terminology convention for PlainAnalog. English terms and schema identifiers remain normative; this glossary keeps analog IC, open-format, and workflow prose consistent.",
+  "terms": [
+    {
+      "en": "agent",
+      "term": "Agent",
+      "avoid": ["智能体", "代理"],
+      "kind": "general",
+      "note": "An AI coding or design agent; kept capitalized in English in Chinese prose, matching RNL's convention."
+    },
+    {
+      "en": "coordinator",
+      "term": "主管",
+      "avoid": ["协调器"],
+      "kind": "workflow",
+      "note": "Top-level orchestrator owning STATE.yaml, gate sign-off, and review-finding triage."
+    },
+    {
+      "en": "stage gate",
+      "term": "阶段关卡",
+      "avoid": ["门控"],
+      "kind": "workflow",
+      "note": "G0–G5 progression checkpoints in STATE.yaml."
+    },
+    {
+      "en": "persistent domain track",
+      "term": "持久化领域轨道",
+      "kind": "workflow",
+      "note": "Long-lived specialized session retaining design context and caches across iterations."
+    },
+    {
+      "en": "review-finding interception",
+      "term": "审查意见拦截",
+      "kind": "workflow",
+      "note": "Coordinator triage rejecting over-defensive review noise while fixing real defects."
+    },
+    {
+      "en": "evidence",
+      "term": "证据",
+      "avoid": ["凭据"],
+      "kind": "format",
+      "note": "TOA evd record binding immutable input hashes to measured simulation or verification outputs."
+    },
+    {
+      "en": "manifest",
+      "term": "清单",
+      "kind": "format",
+      "note": "tools/manifest.json following schema plain-analog-tools/1."
+    },
+    {
+      "en": "prefix",
+      "term": "安装前缀",
+      "kind": "format",
+      "note": "Unified installation directory (~/.plain-analog or PLAIN_ANALOG_HOME)."
+    },
+    {
+      "en": "schematic",
+      "term": "原理图",
+      "kind": "circuit",
+      "note": "Circuit schematic representation rendered from RNL 0.4 annotations."
+    },
+    {
+      "en": "netlist",
+      "term": "网表",
+      "kind": "circuit",
+      "note": "SPICE or Spectre electrical connectivity description."
+    },
+    {
+      "en": "layout",
+      "term": "版图",
+      "kind": "circuit",
+      "note": "Physical mask geometry authored in Laylark 0.2 (.lyk) and exported to GDSII."
+    },
+    {
+      "en": "testbench",
+      "term": "测试平台",
+      "kind": "circuit",
+      "note": "TOA tbn simulation harness driving DC, AC, transient, or corner sweeps."
+    },
+    {
+      "en": "corner",
+      "term": "工艺角",
+      "kind": "circuit",
+      "note": "Process/voltage/temperature corner such as tt, ss, or ff."
+    },
+    {
+      "en": "signoff",
+      "term": "签核",
+      "kind": "circuit",
+      "note": "Final physical verification (DRC/LVS/PEX) and specification sign-off."
+    },
+    {
+      "en": "waiver",
+      "term": "豁免",
+      "kind": "circuit",
+      "note": "Explicitly documented DRC/verification exception with rule ID and coordinates."
+    },
+    {
+      "en": "parasitic extraction",
+      "term": "寄生参数提取",
+      "kind": "circuit",
+      "note": "Post-layout RC extraction (PEX) back-annotated into simulation."
+    }
+  ]
+}

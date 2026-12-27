@@ -1,0 +1,170 @@
+"""Unit tests for PlainAnalog site builder, RNL-style i18n engine, and verifiers."""
+import json
+from pathlib import Path
+import re
+import shutil
+import sys
+import tempfile
+import unittest
+
+SCRIPTS_DIR = Path(__file__).resolve().parent
+ROOT = SCRIPTS_DIR.parent
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+from build_site import BuildError, PAGES, SRC, build  # noqa: E402
+from check_i18n import inspect_locale, scan_nda_safety, verify_built_html_and_links  # noqa: E402
+from site_i18n import LANGUAGES, load as load_i18n  # noqa: E402
+
+
+class TestPlainAnalogSite(unittest.TestCase):
+    def test_published_build_outputs_and_links(self):
+        result = build(incubating=False, i18n=LANGUAGES)
+        self.assertIn(".nojekyll", result)
+        self.assertIn("llms.txt", result)
+        self.assertIn("index.html", result)
+        self.assertEqual(PAGES, ("index.html",))
+        self.assertNotIn("mock-cmos", result["llms.txt"].lower())
+        self.assertNotIn("klayout", result["llms.txt"].lower())
+        self.assertIn("mock180", result["llms.txt"])
+        self.assertIn("pa-verify", result["llms.txt"])
+        for url in (
+            "https://true-openaccess.github.io/toa",
+            "https://rich-netlist.github.io/rnl/",
+            "https://layout-lark.github.io/laylark",
+            "https://many-question.github.io/seancer/",
+            "core-v0.2.0",
+            "client/v0.2.0",
+        ):
+            self.assertIn(url, result["llms.txt"])
+        self.assertNotIn("upcoming", result["llms.txt"].lower())
+
+        vh_pat = re.compile(r"\b\d+(?:\.\d+)?(?:s|d|l)?vh\b")
+        for code in ("en", "zh"):
+            for page in PAGES:
+                key = f"{code}/{page}"
+                self.assertIn(key, result, f"missing built page {key}")
+            html = result[f"{code}/index.html"]
+            self.assertIn(f"{code}/assets/site.css", result)
+            self.assertIn(f"{code}/assets/languages.css", result)
+            self.assertIn(f"{code}/assets/site.js", result)
+            self.assertIn(f"{code}/assets/brand/plain-analog-mark.svg", result)
+
+            # Lean 3-section page: no removed #proof / showcase assets, live upstream URLs, zero stale refs
+            self.assertNotIn(f"{code}/assets/showcase/ota_5t_rnl.svg", result)
+            self.assertNotIn('id="proof"', html)
+            self.assertIn("mock180", html)
+            self.assertIn("pa-verify", html)
+            self.assertIn("INSTALL_FOR_AGENTS.md", html)
+            self.assertIn("CONVERT_PDK_FOR_AGENTS.md", html)
+            for url in (
+                "https://true-openaccess.github.io/toa",
+                "https://rich-netlist.github.io/rnl/",
+                "https://layout-lark.github.io/laylark",
+                "https://many-question.github.io/seancer/",
+                "https://github.com/layout-lark/laylark",
+                "https://github.com/many-question/seancer",
+            ):
+                self.assertIn(url, html)
+            self.assertNotIn("klayout", html.lower())
+            self.assertNotIn("mock-cmos", html.lower())
+            self.assertNotIn("upcoming", html.lower())
+
+            # Zero viewport-height units in built CSS for clean headless preview rendering
+            for css_name in ("site.css", "languages.css"):
+                self.assertIsNone(
+                    vh_pat.search(result[f"{code}/assets/{css_name}"]),
+                    f"viewport height unit found in {code}/assets/{css_name}",
+                )
+
+        # Zero translation-notice or ai-notice banners on 100%-translated published zh page
+        self.assertNotIn("translation-notice", result["zh/index.html"])
+        self.assertNotIn("ai-notice", result["zh/index.html"])
+        self.assertNotIn("ai-notice", result["en/index.html"])
+
+        # All HTML and relative links/anchors valid
+        errors = verify_built_html_and_links(result)
+        self.assertEqual(errors, [])
+
+    def test_zh_catalog_complete_and_clean(self):
+        from build_site import load_sources
+
+        files = load_sources()
+        rep = inspect_locale(files, "zh", LANGUAGES)
+        self.assertEqual(rep["format_errors"], [])
+        self.assertEqual(rep["glossary_warnings"], [])
+        self.assertEqual(rep["messages"]["missing"], [])
+        self.assertEqual(rep["messages"]["stale"], [])
+        for path, info in rep["files"].items():
+            self.assertEqual(info["missing"], [], f"missing keys in {path}")
+            self.assertEqual(info["stale"], [], f"stale keys in {path}")
+
+    def test_incubating_third_locale_extensibility(self):
+        """Adding an incubating locale (e.g., ja) works with zero template edits."""
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            cfg = json.loads((ROOT / "i18n/languages.json").read_text(encoding="utf-8"))
+            cfg["languages"].append(
+                {
+                    "code": "ja",
+                    "name": "日本語",
+                    "short": "日本語",
+                    "html_lang": "ja",
+                    "matches": ["ja"],
+                    "status": "incubating",
+                    "names": {"en": "Japanese"},
+                    "nav_breakpoint": 760,
+                }
+            )
+            cfg_path = tmp_dir / "languages.json"
+            cfg_path.write_text(json.dumps(cfg, ensure_ascii=False, indent=2), encoding="utf-8")
+            (tmp_dir / "ja" / "site").mkdir(parents=True)
+            (tmp_dir / "ja" / "site" / "index.html.json").write_text(
+                json.dumps({"Prompt 01 · Install": "プロンプト 01 · インストール"}, ensure_ascii=False),
+                encoding="utf-8",
+            )
+
+            i18n_ext = load_i18n(cfg_path)
+            pub = build(incubating=False, i18n=i18n_ext)
+            self.assertNotIn("ja/index.html", pub)
+            self.assertNotIn("../ja/", pub["en/index.html"])
+
+            inc = build(incubating=True, i18n=i18n_ext)
+            self.assertIn("ja/index.html", inc)
+            self.assertIn("translation-notice", inc["ja/index.html"])
+            self.assertIn("not yet available in Japanese", inc["ja/index.html"])
+            self.assertIn('data-language="ja"', inc["ja/index.html"])
+            self.assertNotIn('data-language="ja"', inc["en/index.html"])
+            self.assertEqual(verify_built_html_and_links(inc), [])
+
+    def test_rejects_inline_non_english_tag_in_source(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            src_copy = Path(tmp) / "src"
+            shutil.copytree(SRC, src_copy)
+            idx = src_copy / "index.html"
+            text = idx.read_text(encoding="utf-8")
+            idx.write_text(
+                text.replace("<en>Prompt 01 · Install</en>", "<zh>提示词 01 · 安装</zh><en>Prompt 01 · Install</en>", 1),
+                encoding="utf-8",
+            )
+            with self.assertRaises(BuildError) as ctx:
+                build(incubating=True, i18n=LANGUAGES, src_dir=src_copy)
+            self.assertIn("inline non-English translation", str(ctx.exception))
+
+    def test_verifier_catches_broken_link_and_anchor(self):
+        sample = {
+            "en/index.html": (
+                '<!doctype html><html lang="en"><head><title>T</title></head>'
+                '<body><main><a href="missing.html">x</a><a href="#nope">y</a></main></body></html>'
+            )
+        }
+        errs = verify_built_html_and_links(sample)
+        self.assertTrue(any("missing.html" in e for e in errs))
+        self.assertTrue(any("#nope" in e for e in errs))
+
+    def test_zero_nda_leakage(self):
+        self.assertEqual(scan_nda_safety(ROOT), [])
+
+
+if __name__ == "__main__":
+    unittest.main()

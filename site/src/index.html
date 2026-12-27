@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="{{html-lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#05070b">
+<title><en>PlainAnalog — Open Plain-Text Analog &amp; Mixed-Signal IC Workflow</en></title>
+<meta name="description" content="<en>A loose, open, plain-text, AI-native workflow for analog and mixed-signal IC design — zero Docker, zero WSL.</en>">
+{{alternates}}
+{{canonical}}
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="{{font-href}}">
+<link rel="stylesheet" href="assets/languages.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+  <defs>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 5h5v5M10 14 19 5M19 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main"><en>Skip to content</en></a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top" aria-label="PlainAnalog">
+      <img class="brand-mark" src="assets/brand/plain-analog-mark.svg" width="26" height="26" alt="">
+      <span>PlainAnalog</span>
+    </a>
+
+    <nav class="nav-links" id="primary-nav" aria-label="{{nav-pages}}">
+      <a href="#agents">{{nav-agents}}</a>
+      <a href="#repos">{{nav-repos}}</a>
+      <a href="#quickstart">{{nav-quickstart}}</a>
+    </nav>
+
+    <div class="topbar-tools">
+      <a class="tool-pill" href="../llms.txt" title="llms.txt">
+        <svg class="ico" aria-hidden="true"><use href="#i-file"/></svg>
+        <span>llms.txt</span>
+      </a>
+      {{language-menu}}
+      <a class="tool-pill" href="https://github.com/plain-analog" rel="noopener">
+        <span class="pill-label">GitHub</span>
+        <svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg>
+      </a>
+      <button type="button" class="menu-btn" id="menu-btn" aria-label="{{nav-pages}}" aria-controls="primary-nav" aria-expanded="false">
+        <svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"><div id="progress-bar"></div></div>
+</header>{{ai-translation-notice}}
+
+<main id="main">
+  {{translation-notice}}
+
+  <section class="hero" id="top">
+    <div class="hero-grid" aria-hidden="true"></div>
+    <svg class="hero-wave" viewBox="0 0 540 210" fill="none" aria-hidden="true">
+      <path d="M0 105 H540" stroke="#ffffff" stroke-opacity="0.08" stroke-dasharray="4 6"/>
+      <path d="M0 105 C65 36, 120 36, 185 105 C250 174, 305 174, 370 105 C435 36, 485 36, 540 105" stroke="#76ffda" stroke-width="1.5"/>
+      <path d="M0 105 C65 174, 120 174, 185 105 C250 36, 305 36, 370 105 C435 174, 485 174, 540 105" stroke="#67d8ff" stroke-opacity="0.7" stroke-width="1.3"/>
+      <circle cx="185" cy="105" r="3.2" fill="#76ffda"/>
+      <circle cx="370" cy="105" r="3.2" fill="#67d8ff"/>
+    </svg>
+
+    <div class="wrap hero-in">
+      <div class="kicker"><en>Open Plain-Text AMS IC Workflow</en></div>
+      <h1><en>Analog IC design in <span class="accent">plain text</span>.</en></h1>
+      <p class="hero-lead"><en><strong>PlainAnalog</strong> is a loose, open, AI-native workflow for analog &amp; mixed-signal ICs — adopt one format, swap any engine, or fork the full native flow with <strong>zero Docker or WSL</strong>.</en></p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#agents">
+          <span><en>Start with an AI Agent</en></span>
+          <svg class="ico" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+        </a>
+        <a class="btn" href="#repos">
+          <span><en>Explore Repositories</en></span>
+          <svg class="ico" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+        </a>
+        <a class="btn btn-mono" href="../llms.txt">
+          <span><en>Open /llms.txt</en></span>
+          <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+        </a>
+      </div>
+
+      <div class="hero-facts">
+        <span><en><strong>Zero Docker · Zero WSL</strong></en></span>
+        <span><en><strong>Win / macOS / Linux</strong> native</en></span>
+        <span><en><strong>ngspice 47</strong> + <strong>pa-verify</strong></en></span>
+        <span><en><strong>9 PDKs</strong> (default <code>mock180</code>)</en></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 · AI Agents -->
+  <section class="section section-alt" id="agents">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker"><en>01 · AI Agents</en></div>
+        <h2><en>Copy a prompt into your coding agent</en></h2>
+        <p class="sec-lead"><en>Works with Codex, Claude Code, Antigravity, OpenCode, or any CLI agent.</en></p>
+      </div>
+
+      <div class="prompt-grid">
+        <article class="prompt-card">
+          <div class="prompt-head">
+            <div class="prompt-title-group">
+              <span class="prompt-badge"><en>Prompt 01 · Install</en></span>
+              <h3><en>Setup Toolchain, PATH &amp; Skills</en></h3>
+            </div>
+            <button type="button" class="copy-btn" data-copy="prompt-install">
+              <svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg>
+              <span class="copy-label"><en>Copy</en></span>
+            </button>
+          </div>
+          <pre class="prompt-pre"><code class="prompt-code" id="prompt-install"><en>Fetch https://github.com/plain-analog/tools and follow INSTALL_FOR_AGENTS.md. Run `python bootstrap.py verify-manifest --json`, install the minimal profile with PATH and `install-skills` (plain-analog + sub-skills), then verify with `doctor --json` and `_tests/smoke_test.py --json`.</en></code></pre>
+        </article>
+
+        <article class="prompt-card">
+          <div class="prompt-head">
+            <div class="prompt-title-group">
+              <span class="prompt-badge"><en>Prompt 02 · Try</en></span>
+              <h3><en>Run Verified 5T-OTA Flow</en></h3>
+            </div>
+            <button type="button" class="copy-btn" data-copy="prompt-try">
+              <svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg>
+              <span class="copy-label"><en>Copy</en></span>
+            </button>
+          </div>
+          <pre class="prompt-pre"><code class="prompt-code" id="prompt-try"><en>Read https://github.com/plain-analog/tools/blob/main/skills/plain-analog/SKILL.md, clone https://github.com/plain-analog/project-template, and read AGENTS.md. Run `check_project.py` and verify `examples/ota-5t-mock/` (`sim`, `layout`, `verify`, `toa`). To adapt a local PDK instead, use https://github.com/plain-analog/pdks/blob/main/docs/CONVERT_PDK_FOR_AGENTS.md.</en></code></pre>
+        </article>
+      </div>
+
+      <div class="entry-list">
+        <a class="entry-row" href="../llms.txt">
+          <span class="entry-name">/llms.txt</span>
+          <span class="entry-path">plain-analog.github.io/llms.txt</span>
+          <span class="entry-desc"><en>Compact ecosystem &amp; CLI index</en></span>
+          <span class="entry-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="entry-row" href="https://github.com/plain-analog/tools/blob/main/skills/plain-analog/SKILL.md" rel="noopener">
+          <span class="entry-name"><en>Top-Level Skill</en></span>
+          <span class="entry-path">tools/skills/plain-analog/SKILL.md</span>
+          <span class="entry-desc"><en>Master workflow &amp; pinned sub-skills</en></span>
+          <span class="entry-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="entry-row" href="https://github.com/plain-analog/tools/blob/main/INSTALL_FOR_AGENTS.md" rel="noopener">
+          <span class="entry-name"><en>Install Playbook</en></span>
+          <span class="entry-path">tools/INSTALL_FOR_AGENTS.md</span>
+          <span class="entry-desc"><en>Zero-touch JSON setup &amp; doctor</en></span>
+          <span class="entry-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="entry-row" href="https://github.com/plain-analog/project-template/blob/main/AGENTS.md" rel="noopener">
+          <span class="entry-name"><en>Project Contract</en></span>
+          <span class="entry-path">project-template/AGENTS.md</span>
+          <span class="entry-desc"><en>G0–G5 gates &amp; verification redlines</en></span>
+          <span class="entry-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="entry-row" href="https://github.com/plain-analog/pdks/blob/main/docs/CONVERT_PDK_FOR_AGENTS.md" rel="noopener">
+          <span class="entry-name"><en>PDK Conversion SOP</en></span>
+          <span class="entry-path">pdks/docs/CONVERT_PDK_FOR_AGENTS.md</span>
+          <span class="entry-desc"><en>Adapt local PDKs to <code>plain-analog-pdk/1</code></en></span>
+          <span class="entry-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 · Repositories -->
+  <section class="section" id="repos">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker"><en>02 · Repositories</en></div>
+        <h2><en>Four repositories, one composable flow</en></h2>
+      </div>
+
+      <div class="repo-grid">
+        <article class="repo-card">
+          <div class="repo-top">
+            <a class="repo-name" href="https://github.com/plain-analog/tools" rel="noopener">plain-analog/tools</a>
+            <span class="repo-pill">plain-analog-tools/1</span>
+          </div>
+          <p><en>Zero-binary Python installer, auto-PATH wrappers, agent skills, and minimal native <code>ngspice 47</code> + <code>pa-verify</code>.</en></p>
+          <div class="repo-links">
+            <a href="https://github.com/plain-analog/tools/blob/main/INSTALL_FOR_AGENTS.md" rel="noopener">INSTALL_FOR_AGENTS.md</a>
+            <a href="https://github.com/plain-analog/tools/blob/main/COMPATIBILITY.md" rel="noopener">COMPATIBILITY.md</a>
+          </div>
+        </article>
+
+        <article class="repo-card">
+          <div class="repo-top">
+            <a class="repo-name" href="https://github.com/plain-analog/pdks" rel="noopener">plain-analog/pdks</a>
+            <span class="repo-pill">9 PDKs · plain-analog-pdk/1</span>
+          </div>
+          <p><en>Nine normalized PDK packs — 7 MIT synthetic nodes (default <code>mock180</code>) plus <code>sky130A</code> &amp; <code>gf180mcuD</code> adapters — and builder scripts.</en></p>
+          <div class="repo-links">
+            <a href="https://github.com/plain-analog/pdks/blob/main/docs/HOW_TO_BUILD_A_PDK.md" rel="noopener">HOW_TO_BUILD_A_PDK.md</a>
+            <a href="https://github.com/plain-analog/pdks/blob/main/docs/CONVERT_PDK_FOR_AGENTS.md" rel="noopener">CONVERT_PDK_FOR_AGENTS.md</a>
+          </div>
+        </article>
+
+        <article class="repo-card">
+          <div class="repo-top">
+            <a class="repo-name" href="https://github.com/plain-analog/project-template" rel="noopener">plain-analog/project-template</a>
+            <span class="repo-pill">G0–G5 · mock180 5T-OTA</span>
+          </div>
+          <p><en>Forkable Git + TOA project layout, <code>AGENTS.md</code> gate rules, and a live-verified <code>mock180</code> 5T-OTA example.</en></p>
+          <div class="repo-links">
+            <a href="https://github.com/plain-analog/project-template/blob/main/AGENTS.md" rel="noopener">AGENTS.md</a>
+            <a href="https://github.com/plain-analog/project-template/tree/main/examples/ota-5t-mock" rel="noopener">examples/ota-5t-mock</a>
+          </div>
+        </article>
+
+        <article class="repo-card">
+          <div class="repo-top">
+            <a class="repo-name" href="https://github.com/plain-analog/plain-analog.github.io" rel="noopener">plain-analog/plain-analog.github.io</a>
+            <span class="repo-pill"><en>EN / ZH</en></span>
+          </div>
+          <p><en>This bilingual quick-entry portal and <code>/llms.txt</code> index, built statically with Python stdlib only.</en></p>
+          <div class="repo-links">
+            <a href="../llms.txt">/llms.txt</a>
+            <a href="https://github.com/plain-analog/plain-analog.github.io/blob/main/i18n/README.md" rel="noopener">i18n/README.md</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="formats-strip">
+        <span class="formats-label"><en>Standalone formats:</en></span>
+        <div class="formats-links">
+          <span class="fmt-chip"><a class="fmt-main" href="https://true-openaccess.github.io/toa" rel="noopener">TOA 0.3 <small>v0.3.1</small></a><a class="fmt-gh" href="https://github.com/true-openaccess/toa" rel="noopener" aria-label="TOA GitHub">GitHub ↗</a></span>
+          <span class="fmt-chip"><a class="fmt-main" href="https://rich-netlist.github.io/rnl/" rel="noopener">RNL 0.4 <small>v0.7.0</small></a><a class="fmt-gh" href="https://github.com/rich-netlist/rnl" rel="noopener" aria-label="RNL GitHub">GitHub ↗</a></span>
+          <span class="fmt-chip"><a class="fmt-main" href="https://layout-lark.github.io/laylark" rel="noopener">Laylark 0.2 <small>v0.2.0</small></a><a class="fmt-gh" href="https://github.com/layout-lark/laylark" rel="noopener" aria-label="Laylark GitHub">GitHub ↗</a></span>
+          <span class="fmt-chip"><a class="fmt-main" href="https://many-question.github.io/seancer/" rel="noopener">Seancer <small>v0.2.0</small></a><a class="fmt-gh" href="https://github.com/many-question/seancer" rel="noopener" aria-label="Seancer GitHub">GitHub ↗</a></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · Quick Start -->
+  <section class="section section-alt" id="quickstart">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker"><en>03 · Human Quick Start</en></div>
+        <h2><en>Two steps from shell to simulation</en></h2>
+      </div>
+
+      <div class="qs-shell">
+        <div class="qs-bar">
+          <div class="tabs" role="tablist" aria-label="<en>Operating system commands</en>">
+            <button type="button" role="tab" id="tab-posix" aria-controls="panel-posix" aria-selected="true">Linux / macOS</button>
+            <button type="button" role="tab" id="tab-win" aria-controls="panel-win" aria-selected="false" tabindex="-1">Windows PowerShell</button>
+          </div>
+          <span class="qs-note"><en>Extracted offline bundles auto-detect on run — zero extra flags.</en></span>
+        </div>
+
+        <div class="qs-panel" id="panel-posix" role="tabpanel" aria-labelledby="tab-posix">
+          <div class="qs-steps">
+            <div class="code-box">
+              <div class="code-box-head">
+                <span><en>Step 1 · Install toolchain &amp; skills</en></span>
+                <button type="button" class="copy-btn" data-copy="cmd-posix-1">
+                  <svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg>
+                  <span class="copy-label"><en>Copy</en></span>
+                </button>
+              </div>
+              <pre><code id="cmd-posix-1">git clone https://github.com/plain-analog/tools.git
+cd tools
+./install.sh
+. "$HOME/.plain-analog/env.sh"
+python3 bootstrap.py doctor --json</code></pre>
+            </div>
+
+            <div class="code-box">
+              <div class="code-box-head">
+                <span><en>Step 2 · Run mock180 5T-OTA</en></span>
+                <button type="button" class="copy-btn" data-copy="cmd-posix-2">
+                  <svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg>
+                  <span class="copy-label"><en>Copy</en></span>
+                </button>
+              </div>
+              <pre><code id="cmd-posix-2">git clone https://github.com/plain-analog/project-template.git
+cd project-template
+python3 scripts/check_project.py
+python3 scripts/run_flow.py sim --lib examples/ota-5t-mock \
+  --tpl tpl_e9c5c40181f5ea67a1c48eef2946a4472d1136e6 \
+  --test ac_op/tt/nom --allow-analyze</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="qs-panel" id="panel-win" role="tabpanel" aria-labelledby="tab-win" hidden>
+          <div class="qs-steps">
+            <div class="code-box">
+              <div class="code-box-head">
+                <span><en>Step 1 · Install toolchain &amp; skills</en></span>
+                <button type="button" class="copy-btn" data-copy="cmd-win-1">
+                  <svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg>
+                  <span class="copy-label"><en>Copy</en></span>
+                </button>
+              </div>
+              <pre><code id="cmd-win-1">git clone https://github.com/plain-analog/tools.git
+Set-Location tools
+.\install.ps1
+. "$env:USERPROFILE\.plain-analog\env.ps1"
+python bootstrap.py doctor --json</code></pre>
+            </div>
+
+            <div class="code-box">
+              <div class="code-box-head">
+                <span><en>Step 2 · Run mock180 5T-OTA</en></span>
+                <button type="button" class="copy-btn" data-copy="cmd-win-2">
+                  <svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg>
+                  <span class="copy-label"><en>Copy</en></span>
+                </button>
+              </div>
+              <pre><code id="cmd-win-2">git clone https://github.com/plain-analog/project-template.git
+Set-Location project-template
+python scripts/check_project.py
+python scripts/run_flow.py sim --lib examples/ota-5t-mock `
+  --tpl tpl_e9c5c40181f5ea67a1c48eef2946a4472d1136e6 `
+  --test ac_op/tt/nom --allow-analyze</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-bar">
+    <div class="footer-left">
+      <a class="brand footer-brand" href="#top" aria-label="PlainAnalog">
+        <img class="brand-mark" src="assets/brand/plain-analog-mark.svg" width="22" height="22" alt="">
+        <span>PlainAnalog</span>
+      </a>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <span>{{foot-tagline}}</span>
+    </div>
+
+    <div class="footer-links">
+      <a href="https://github.com/plain-analog" rel="noopener">GitHub</a>
+      <a href="../llms.txt">/llms.txt</a>
+      <a href="https://true-openaccess.github.io/toa" rel="noopener">TOA</a>
+      <a href="https://rich-netlist.github.io/rnl/" rel="noopener">RNL</a>
+      <a href="https://layout-lark.github.io/laylark" rel="noopener">Laylark</a>
+      <a href="https://many-question.github.io/seancer/" rel="noopener">Seancer</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/languages.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

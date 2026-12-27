@@ -1,0 +1,64 @@
+{
+  "format": 1,
+  "source_language": "en",
+  "surfaces": [
+    {
+      "id": "site-pages",
+      "title": "Website landing page and client scripts",
+      "kind": "inline",
+      "source": [
+        "site/src/index.html",
+        "site/src/assets/*.js"
+      ],
+      "translation": "i18n/{lang}/site/{path}.json",
+      "owner": "site",
+      "notes": "Canonical English spans live in site/src/ inside <en>...</en> groups (with optional ctx=NAME). Per-locale JSON catalogs sit under i18n/<lang>/site/."
+    },
+    {
+      "id": "site-messages",
+      "title": "Shared navigation and footer messages",
+      "kind": "dictionary",
+      "format": "registry-messages",
+      "source": "i18n/languages.json",
+      "translation": "i18n/{lang}/site/messages.json",
+      "catalog_key": "name",
+      "keep": [
+        "not_translated",
+        "partly_translated",
+        "help_translate",
+        "ai_translated",
+        "report_issue",
+        "terms_normative",
+        "glossary"
+      ],
+      "owner": "site",
+      "notes": "English messages live in i18n/languages.json; non-English translations live in i18n/<lang>/site/messages.json. System notices about translation status remain in English across all locales."
+    },
+    {
+      "id": "glossary",
+      "title": "Terminology glossary",
+      "kind": "glossary",
+      "translation": "i18n/{lang}/glossary.json",
+      "owner": "i18n",
+      "notes": "Maps normative English analog-IC and PlainAnalog workflow terms to each language's rendering and avoided variants, verified by check_i18n.py --strict."
+    },
+    {
+      "id": "llms",
+      "title": "Plain-text AI agent entrypoint (site/src/llms.txt)",
+      "kind": "not-translated",
+      "reason": "Consumed programmatically by AI agents and toolchains; kept in canonical English only."
+    },
+    {
+      "id": "repository-docs",
+      "title": "Repository README, docs/, and developer documentation",
+      "kind": "not-translated",
+      "reason": "All plain-analog repository code, schemas, CLI help, and developer documentation are maintained in canonical English only."
+    },
+    {
+      "id": "code-comments",
+      "title": "Build scripts, styles, and source comments",
+      "kind": "not-translated",
+      "reason": "Maintained in English for consistent cross-repo engineering collaboration."
+    }
+  ]
+}
