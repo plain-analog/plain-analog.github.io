@@ -8,14 +8,14 @@ Website: [https://plain-analog.github.io/](https://plain-analog.github.io/) · A
 
 ## Positioning
 
-PlainAnalog is a **loose, composable workflow proposal** built on independent plain-text open formats (`TOA 0.3`, `RNL 0.4`, `Laylark 0.2`, `Seancer`) and minimal native headless execution engines (`ngspice 47`, `pa-verify` open headless DRC/LVS engine) across Windows, macOS, and Linux (**zero Docker, zero WSL**).
+PlainAnalog is a **loose, composable workflow proposal** built on independent plain-text open formats (`TOA 0.3`, `RNL 0.4`, `Laylark 0.2`, `Seancer`) and minimal native headless execution engines (`ngspice 47`, unified `pa-verify 0.2.0` headless DRC/LVS/2.5D RC PEX engine) across Windows, macOS, and Linux (**zero Docker, zero WSL, zero Magic**).
 
 ### What PlainAnalog Is NOT
 
 - **Not a monolithic Virtuoso GUI clone** trying to rebuild decades of interactive EDA suites in a browser.
 - **Not a black-box "prompt-to-chip" wrapper** that bypasses SPICE physics, PVT corners, DRC, LVS, or parasitic extraction.
 - **Not all-or-nothing lock-in** — adopt one format inside your existing SPICE/Virtuoso/Calibre flow, swap any simulator or verifier, or fork the full G0–G5 workflow.
-- **Not a commercial/NDA PDK redistribution** — public repos carry only MIT `ted-team/openpdk` synthetic mock PDKs (`mock180` default + 6 sibling nodes) and permissive open foundry adapters (`sky130A`, `gf180mcuD`).
+- **Not a commercial/NDA PDK redistribution** — public repos carry only MIT `ted-team/openpdk` synthetic mock PDKs (`mock180` default + 5 sibling nodes `mock130`–`mock28`) and permissive open foundry adapters (`sky130A`, `gf180mcuD`).
 
 ---
 
@@ -23,8 +23,8 @@ PlainAnalog is a **loose, composable workflow proposal** built on independent pl
 
 | Repository | Role |
 | --- | --- |
-| [`plain-analog/tools`](https://github.com/plain-analog/tools) | `v0.1.0` zero-binary turnkey installer (`install.sh` / `install.ps1` with default idempotent `PATH` + self-detecting offline bundles), Python 3.9+ stdlib `bootstrap.py`, `install-skills` (all 5 skills), minimal headless `ngspice 47` + `pa-verify` (read-only headless DRC/LVS CLI), and `doctor --json` — zero `--local-*` overrides |
-| [`plain-analog/pdks`](https://github.com/plain-analog/pdks) | `v0.1.0` 9 normalized `plain-analog-pdk/1` packs: 7 MIT `ted-team/openpdk` full-stack synthetic PDKs (`mock180` default 1P4M 1.8V + `mini`, `mock130`, `mock90`, `mock65`, `mock40`, `mock28`; 21 ngspice corners + `pa-verify` DRC/LVS verified) + open foundry adapters (`sky130A`, `gf180mcuD`), `_template/`, `pdk.py init`, `docs/HOW_TO_BUILD_A_PDK.md`, and `docs/CONVERT_PDK_FOR_AGENTS.md` |
+| [`plain-analog/tools`](https://github.com/plain-analog/tools) | Zero-binary turnkey installer (`install.sh` / `install.ps1` with default idempotent `PATH` + self-detecting offline bundles), Python 3.9+ stdlib `bootstrap.py`, `install-skills` (all 5 skills), `ngspice 47` + unified `pa-verify 0.2.0` (auto-upgrading zero-Qt headless `pv-engine` Ruby DRC/LVS + 2.5D RC `pa-verify pex`), `doctor --json`, and Scheme-A dated rolling releases with Cosign/SLSA signatures |
+| [`plain-analog/pdks`](https://github.com/plain-analog/pdks) | `v0.2.0` — 8 normalized `plain-analog-pdk/1` packs: 6 MIT `ted-team/openpdk` full-stack synthetic PDKs (`mock180` default 1P4M 1.8V + `mock130`, `mock90`, `mock65`, `mock40`, `mock28`; 18 ngspice corners verified) + zero-Magic/zero-WSL open foundry adapters (`sky130A`, `gf180mcuD`), unified 2.5D RC `verification/pex/stack.json`, 21 core mixed-signal digital `stdcells/` per PDK, `_template/`, `pdk.py init`, `docs/HOW_TO_BUILD_A_PDK.md`, and `docs/CONVERT_PDK_FOR_AGENTS.md` |
 | [`plain-analog/project-template`](https://github.com/plain-analog/project-template) | Reference Git + TOA project layout (`AGENTS.md`, `STATE.yaml`, `project.yaml`, `scripts/run_flow.py`) and live-verified `mock180` 5T-OTA (`examples/ota-5t-mock/`: 7-corner PVT `43.70 dB` / `48.07 MHz` / `82.40°` / `38.83 µA` at `tt/27°C`, RNL `0/0/0`, Laylark `49/49` full assertions, `pa-verify` DRC `48/48` & LVS `MATCH`, 8 sealed TOA 0.3 objects) |
 | [`plain-analog/plain-analog.github.io`](https://github.com/plain-analog/plain-analog.github.io) | Quick-entry website (`en` + `zh`, Python stdlib static build) and `/llms.txt` agent portal |
 
@@ -45,8 +45,8 @@ PlainAnalog is a **loose, composable workflow proposal** built on independent pl
 
 ```bash
 # Linux / macOS
-git clone https://github.com/plain-analog/tools.git plain-analog-tools
-cd plain-analog-tools
+git clone https://github.com/plain-analog/tools.git
+cd tools
 ./install.sh
 . "$HOME/.plain-analog/env.sh"
 python3 bootstrap.py doctor --json
@@ -54,8 +54,8 @@ python3 bootstrap.py doctor --json
 
 ```powershell
 # Windows PowerShell 5.1+
-git clone https://github.com/plain-analog/tools.git plain-analog-tools
-Set-Location plain-analog-tools
+git clone https://github.com/plain-analog/tools.git
+Set-Location tools
 .\install.ps1
 . "$env:USERPROFILE\.plain-analog\env.ps1"
 python bootstrap.py doctor --json

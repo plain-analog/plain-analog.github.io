@@ -24,10 +24,14 @@ class TestPlainAnalogSite(unittest.TestCase):
         self.assertIn("llms.txt", result)
         self.assertIn("index.html", result)
         self.assertEqual(PAGES, ("index.html",))
+        mini_pat = re.compile(r"\bmini\b", re.I)
         self.assertNotIn("mock-cmos", result["llms.txt"].lower())
         self.assertNotIn("klayout", result["llms.txt"].lower())
+        self.assertIsNone(mini_pat.search(result["llms.txt"]), "retired 'mini' PDK leaked into llms.txt")
         self.assertIn("mock180", result["llms.txt"])
         self.assertIn("pa-verify", result["llms.txt"])
+        self.assertIn("stdcells/", result["llms.txt"])
+        self.assertIn("verification/pex/stack.json", result["llms.txt"])
         for url in (
             "https://true-openaccess.github.io/toa",
             "https://rich-netlist.github.io/rnl/",
@@ -38,6 +42,13 @@ class TestPlainAnalogSite(unittest.TestCase):
         ):
             self.assertIn(url, result["llms.txt"])
         self.assertNotIn("upcoming", result["llms.txt"].lower())
+
+        org_readme = (ROOT / "docs/org-profile-readme.md").read_text(encoding="utf-8")
+        self.assertNotIn("mock-cmos", org_readme.lower())
+        self.assertNotIn("klayout", org_readme.lower())
+        self.assertIsNone(mini_pat.search(org_readme), "retired 'mini' PDK leaked into org-profile-readme.md")
+        self.assertIn("stdcells/", org_readme)
+        self.assertIn("pa-verify", org_readme)
 
         vh_pat = re.compile(r"\b\d+(?:\.\d+)?(?:s|d|l)?vh\b")
         for code in ("en", "zh"):
@@ -55,6 +66,9 @@ class TestPlainAnalogSite(unittest.TestCase):
             self.assertNotIn('id="proof"', html)
             self.assertIn("mock180", html)
             self.assertIn("pa-verify", html)
+            self.assertIn("DRC/LVS/PEX", html)
+            self.assertIn("stdcells/", html)
+            self.assertIn("8 PDKs", html)
             self.assertIn("INSTALL_FOR_AGENTS.md", html)
             self.assertIn("CONVERT_PDK_FOR_AGENTS.md", html)
             for url in (
@@ -69,6 +83,7 @@ class TestPlainAnalogSite(unittest.TestCase):
             self.assertNotIn("klayout", html.lower())
             self.assertNotIn("mock-cmos", html.lower())
             self.assertNotIn("upcoming", html.lower())
+            self.assertIsNone(mini_pat.search(html), f"retired 'mini' PDK leaked into {code}/index.html")
 
             # Zero viewport-height units in built CSS for clean headless preview rendering
             for css_name in ("site.css", "languages.css"):
