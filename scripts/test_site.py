@@ -32,6 +32,11 @@ class TestPlainAnalogSite(unittest.TestCase):
         self.assertIn("pa-verify", result["llms.txt"])
         self.assertIn("stdcells/", result["llms.txt"])
         self.assertIn("verification/pex/stack.json", result["llms.txt"])
+        self.assertIn("tpl_04f02313aa0b00dc8753c173a07457856e72bc74", result["llms.txt"])
+        self.assertIn("tbn_613d9beba0ffde63578d68bfd7a6a91e418f22cd", result["llms.txt"])
+        self.assertIn("evd_e58b65e00008f4fef883a2c93b86ba2756bbadf2", result["llms.txt"])
+        for old_hash in ("e9c5c4018", "096424a57", "6c34bc9ac", "75c121bc8", "eb4058bab"):
+            self.assertNotIn(old_hash, result["llms.txt"])
         for url in (
             "https://true-openaccess.github.io/toa",
             "https://rich-netlist.github.io/rnl/",
@@ -69,6 +74,9 @@ class TestPlainAnalogSite(unittest.TestCase):
             self.assertIn("DRC/LVS/PEX", html)
             self.assertIn("stdcells/", html)
             self.assertIn("8 PDKs", html)
+            self.assertIn("tpl_04f02313aa0b00dc8753c173a07457856e72bc74", html)
+            for old_hash in ("e9c5c4018", "096424a57", "6c34bc9ac", "75c121bc8", "eb4058bab"):
+                self.assertNotIn(old_hash, html)
             self.assertIn("INSTALL_FOR_AGENTS.md", html)
             self.assertIn("CONVERT_PDK_FOR_AGENTS.md", html)
             for url in (

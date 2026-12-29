@@ -37,7 +37,7 @@
     python scripts/check_project.py
     toa --offline --no-workspace verify --types --json examples/ota-5t-mock
     rnl check examples/ota-5t-mock/ckt_18cda3144850e9bbc542b6b522ff85e781fef884/ota_5t.sp
-    python scripts/run_flow.py sim --lib examples/ota-5t-mock --tpl tpl_e9c5c40181f5ea67a1c48eef2946a4472d1136e6 --test ac_op/tt/nom --allow-analyze
+    python scripts/run_flow.py sim --lib examples/ota-5t-mock --tpl tpl_04f02313aa0b00dc8753c173a07457856e72bc74 --test ac_op/tt/nom --allow-analyze
 
 ## Upgrading In Place
 
@@ -59,12 +59,12 @@ Upgrade an existing prefix in place while preserving its `--profile` from `insta
 - 8 Sealed TOA 0.3 Objects:
   - `ifc`: `ifc_22f0a7346c98a04d61d5ed327883fd80014654a7`
   - `ckt`: `ckt_18cda3144850e9bbc542b6b522ff85e781fef884`
-  - `tbn`: `tbn_096424a570778cd61f5b59737b3be615b3aa6411`
-  - `tpl`: `tpl_e9c5c40181f5ea67a1c48eef2946a4472d1136e6`
+  - `tbn`: `tbn_613d9beba0ffde63578d68bfd7a6a91e418f22cd`
+  - `tpl`: `tpl_04f02313aa0b00dc8753c173a07457856e72bc74`
   - `lay`: `lay_95064a79cb7e819ead17264e5c73a2f6c1836f79`
-  - `evd` (`tt`): `evd_6c34bc9ac6b04f98e3726f7e7a575ceadd81ea3a`
-  - `evd` (`ss`): `evd_75c121bc828e8e81c95958f4adeec75fe7c4c6b5`
-  - `evd` (`ff`): `evd_eb4058bab009825117fa77a6bdc753aac3b62497`
+  - `evd` (`tt` / `ac_op/tt/nom` + `physical_signoff.json`): `evd_e58b65e00008f4fef883a2c93b86ba2756bbadf2`
+  - `evd` (`ss` / `ac_op/ss/nom`): `evd_8d1d8ec87751b0db4124b0be773149586cdc5c86`
+  - `evd` (`ff` / `ac_op/ff/nom`): `evd_7acedfcead8f2281d7e988f91581388fe5826399`
 - 7-Corner PVT (`vdd=1.8V`, `vcm=0.9V`, `ibias=40uA`, `cload=1pF`, all PASS):
   - `tt/27C`: Gain `43.70 dB`, UGBW `48.07 MHz`, PM `82.40 deg`, Iq `38.83 uA`, Vout `0.901 V`
   - `ss/27C`: Gain `43.73 dB`, UGBW `42.82 MHz`, PM `81.87 deg`, Iq `37.16 uA`
