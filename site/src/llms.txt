@@ -39,6 +39,13 @@
     rnl check examples/ota-5t-mock/ckt_18cda3144850e9bbc542b6b522ff85e781fef884/ota_5t.sp
     python scripts/run_flow.py sim --lib examples/ota-5t-mock --tpl tpl_e9c5c40181f5ea67a1c48eef2946a4472d1136e6 --test ac_op/tt/nom --allow-analyze
 
+## Upgrading In Place
+
+Upgrade an existing prefix in place while preserving its `--profile` from `installed.json`, reusing SHA-256-verified downloads in `.cache`, atomically replacing updated viewer/PDK directories, and refreshing only existing managed skill directories recorded in `skills/deployed.json`:
+
+    git pull && python bootstrap.py upgrade --json          # online
+    python bootstrap.py upgrade --bundle <bundle> --json     # offline bundle
+
 ## Repositories
 
 - `plain-analog/tools` ({{org}}/tools): `plain-analog-tools/1` manifest, zero-dep Python 3.9+ `bootstrap.py`, `install.sh` / `install.ps1` (auto-PATH + self-detecting offline bundles), `install-skills`, unified `pa-verify 0.2.0` (auto-upgrading zero-Qt headless `pv-engine` Ruby DRC/LVS + 2.5D RC `pa-verify pex`), `skills/plain-analog/SKILL.md`, `COMPATIBILITY.md`, `schemas/doctor-v1.schema.json`, and Scheme-A dated rolling releases signed with keyless Sigstore Cosign (`SHA256SUMS.sigstore.json`) and GitHub SLSA Build Provenance Attestations.
