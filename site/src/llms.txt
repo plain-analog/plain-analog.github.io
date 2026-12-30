@@ -14,7 +14,7 @@
 ## Start Here (For AI Coding Agents)
 
 1. Clone or fetch {{org}}/tools (Scheme-A dated rolling releases with Cosign/SLSA signatures) and follow `INSTALL_FOR_AGENTS.md` (zero checked-in binaries; Python 3.9+ stdlib `bootstrap.py` + `install.sh` / `install.ps1` with default idempotent `PATH` and self-detecting offline bundles).
-2. Verify manifest and install minimal profile (`toa v0.3.1`, `rnl core-v0.7.0`, `laylark core-v0.2.0`, `seancer client/v0.2.0`, `ngspice 47`, `pa-verify 0.2.0`, default MIT PDK `mock180` from `pdks v0.2.0`; plus optional `rnl-viewer viewer-v0.7.1`, `laylark-viewer viewer-v0.2.0`, `sky130A`, and `gf180mcuD` in `full`) + all 5 version-locked agent skills directly from public GitHub Releases with zero `--local-*` flags into unified prefix `~/.plain-analog` (override via `PLAIN_ANALOG_HOME` or `--prefix`):
+2. Verify manifest and install minimal profile (`toa v0.3.3`, `rnl core-v0.7.0`, `laylark core-v0.2.2`, `seancer client/v0.4.1`, `ngspice 47`, `pa-verify 0.2.0`, default MIT PDK `mock180` from `pdks v0.2.1`; plus optional `rnl-viewer viewer-v0.7.1`, `laylark-viewer viewer-v0.2.2`, `sky130A`, and `gf180mcuD` in `full`) + all 5 version-locked agent skills directly from public GitHub Releases with zero `--local-*` flags into unified prefix `~/.plain-analog` (override via `PLAIN_ANALOG_HOME` or `--prefix`):
 
     git clone {{org}}/tools.git
     cd tools
@@ -27,7 +27,7 @@
    - Linux / macOS: `./install.sh` then `. "$HOME/.plain-analog/env.sh"`
    - Windows PowerShell: `.\install.ps1` then `. "$env:USERPROFILE\.plain-analog\env.ps1"`
    - Opt out of PATH edits with `--no-path` (`-NoPath`), or revert with `python bootstrap.py env --remove` / `uninstall`.
-4. Install or sync all 5 version-locked skills independently (`plain-analog` master skill + `toa v0.3.1` + `rnl core-v0.7.0` + `laylark core-v0.2.0` + `seancer-client-skill-v0.2.0.tar.gz`):
+4. Install or sync all 5 version-locked skills independently (`plain-analog` master skill + `toa v0.3.3` + `rnl core-v0.7.0` + `laylark core-v0.2.2` + `seancer-client-skill-v0.4.1.tar.gz`):
 
     python bootstrap.py install-skills --skills-target auto --json
 
@@ -49,7 +49,7 @@ Upgrade an existing prefix in place while preserving its `--profile` from `insta
 ## Repositories
 
 - `plain-analog/tools` ({{org}}/tools): `plain-analog-tools/1` manifest, zero-dep Python 3.9+ `bootstrap.py`, `install.sh` / `install.ps1` (auto-PATH + self-detecting offline bundles), `install-skills`, unified `pa-verify 0.2.0` (auto-upgrading zero-Qt headless `pv-engine` Ruby DRC/LVS + 2.5D RC `pa-verify pex`), `skills/plain-analog/SKILL.md`, `COMPATIBILITY.md`, `schemas/doctor-v1.schema.json`, and Scheme-A dated rolling releases signed with keyless Sigstore Cosign (`SHA256SUMS.sigstore.json`) and GitHub SLSA Build Provenance Attestations.
-- `plain-analog/pdks` ({{org}}/pdks, `v0.2.0`): 8 normalized `plain-analog-pdk/1` packs — 6 MIT `ted-team/openpdk` full-stack synthetic PDKs (`mock180` default 1P4M 1.8V + `mock130`, `mock90`, `mock65`, `mock40`, `mock28`; 18 ngspice corners verified) + 2 Apache-2.0 zero-Magic/zero-WSL open foundry adapters (`sky130A`, `gf180mcuD`), unified 2.5D RC `verification/pex/stack.json` and 21 portable mixed-signal digital standard cells (`stdcells/`) per PDK, plus `_template/`, `pdk.py init|list|show|device|callback|check|pack --json`, `docs/HOW_TO_BUILD_A_PDK.md`, and `docs/CONVERT_PDK_FOR_AGENTS.md`.
+- `plain-analog/pdks` ({{org}}/pdks, `v0.2.1`): 8 normalized `plain-analog-pdk/1` packs — 6 MIT `ted-team/openpdk` full-stack synthetic PDKs (`mock180` default 1P4M 1.8V + `mock130`, `mock90`, `mock65`, `mock40`, `mock28`; 18 ngspice corners verified) + 2 Apache-2.0 zero-Magic/zero-WSL open foundry adapters (`sky130A`, `gf180mcuD`), unified 2.5D RC `verification/pex/stack.json` and 21 portable mixed-signal digital standard cells (`stdcells/`) per PDK, plus `_template/`, `pdk.py init|list|show|device|callback|check|pack --json`, `docs/HOW_TO_BUILD_A_PDK.md`, and `docs/CONVERT_PDK_FOR_AGENTS.md`.
 - `plain-analog/project-template` ({{org}}/project-template): Reference Git + TOA project layout (`AGENTS.md`, `STATE.yaml`, `project.yaml`, `scripts/check_project.py`, `scripts/run_flow.py`) and live-verified `mock180` 5T-OTA (`examples/ota-5t-mock/`).
 - `plain-analog/plain-analog.github.io` ({{org}}/plain-analog.github.io): Quick-entry portal (`{{site}}en/`, `{{site}}zh/`) and `/llms.txt`.
 
@@ -82,10 +82,10 @@ Upgrade an existing prefix in place while preserving its `--profile` from `insta
 
 ## Independent Upstream Standards & Engines
 
-- **TOA 0.3** (True-OpenAccess, MIT): Docs https://true-openaccess.github.io/toa · GitHub https://github.com/true-openaccess/toa (`v0.3.1` live, 5 platforms)
+- **TOA 0.3** (True-OpenAccess, MIT): Docs https://true-openaccess.github.io/toa · GitHub https://github.com/true-openaccess/toa (`v0.3.3` live, 5 platforms)
 - **RNL 0.4** (Rich Netlist, MIT): Docs https://rich-netlist.github.io/rnl/ · GitHub https://github.com/rich-netlist/rnl (`core-v0.7.0` + `viewer-v0.7.1` live)
-- **Laylark 0.2** (MIT): Docs https://layout-lark.github.io/laylark · GitHub https://github.com/layout-lark/laylark (`core-v0.2.0` + `viewer-v0.2.0` live — all layouts are authored in Laylark 0.2)
-- **Seancer** (MIT, optional remote EDA scheduler): Docs https://many-question.github.io/seancer/ · GitHub https://github.com/many-question/seancer (`client/v0.2.0`, `server/v0.2.0`, `seancer-client-skill-v0.2.0.tar.gz` live)
+- **Laylark 0.2** (MIT): Docs https://layout-lark.github.io/laylark · GitHub https://github.com/layout-lark/laylark (`core-v0.2.2` + `viewer-v0.2.2` live — all layouts are authored in Laylark 0.2)
+- **Seancer** (MIT, optional remote EDA scheduler): Docs https://many-question.github.io/seancer/ · GitHub https://github.com/many-question/seancer (`client/v0.4.1`, `seancer-client-skill-v0.4.1.tar.gz` live)
 - **Open headless engines**: `ngspice 47` (BSD-3-Clause, minimal headless simulator) and `pa-verify 0.2.0` (unified read-only open headless physical verification CLI: `drc`, `lvs`, `pex`, `self-test`, `version`, pairing Python-deck verification and 2.5D RC PEX with auto-upgrading zero-Qt headless `pv-engine` Ruby DRC/LVS for `sky130A`/`gf180mcuD` — zero GUI, zero Magic, zero WSL, zero layout authoring; third-party runtime attributions live in `plain-analog/tools/THIRD-PARTY-LICENSES.txt`)
 
 ## Website Entry

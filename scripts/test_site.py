@@ -42,8 +42,10 @@ class TestPlainAnalogSite(unittest.TestCase):
             "https://rich-netlist.github.io/rnl/",
             "https://layout-lark.github.io/laylark",
             "https://many-question.github.io/seancer/",
-            "core-v0.2.0",
-            "client/v0.2.0",
+            "v0.3.3",
+            "core-v0.2.2",
+            "client/v0.4.1",
+            "v0.2.1",
         ):
             self.assertIn(url, result["llms.txt"])
         self.assertNotIn("upcoming", result["llms.txt"].lower())
@@ -54,6 +56,8 @@ class TestPlainAnalogSite(unittest.TestCase):
         self.assertIsNone(mini_pat.search(org_readme), "retired 'mini' PDK leaked into org-profile-readme.md")
         self.assertIn("stdcells/", org_readme)
         self.assertIn("pa-verify", org_readme)
+        for token in ("v0.3.3", "core-v0.2.2", "client/v0.4.1", "v0.2.1"):
+            self.assertIn(token, org_readme)
 
         vh_pat = re.compile(r"\b\d+(?:\.\d+)?(?:s|d|l)?vh\b")
         for code in ("en", "zh"):
@@ -86,6 +90,9 @@ class TestPlainAnalogSite(unittest.TestCase):
                 "https://many-question.github.io/seancer/",
                 "https://github.com/layout-lark/laylark",
                 "https://github.com/many-question/seancer",
+                "v0.3.3",
+                "v0.2.2",
+                "v0.4.1",
             ):
                 self.assertIn(url, html)
             self.assertNotIn("klayout", html.lower())

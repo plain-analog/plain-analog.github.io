@@ -24,7 +24,7 @@ PlainAnalog is a **loose, composable workflow proposal** built on independent pl
 | Repository | Role |
 | --- | --- |
 | [`plain-analog/tools`](https://github.com/plain-analog/tools) | Zero-binary turnkey installer (`install.sh` / `install.ps1` with default idempotent `PATH` + self-detecting offline bundles), Python 3.9+ stdlib `bootstrap.py`, `install-skills` (all 5 skills), `ngspice 47` + unified `pa-verify 0.2.0` (auto-upgrading zero-Qt headless `pv-engine` Ruby DRC/LVS + 2.5D RC `pa-verify pex`), `doctor --json`, and Scheme-A dated rolling releases with Cosign/SLSA signatures |
-| [`plain-analog/pdks`](https://github.com/plain-analog/pdks) | `v0.2.0` — 8 normalized `plain-analog-pdk/1` packs: 6 MIT `ted-team/openpdk` full-stack synthetic PDKs (`mock180` default 1P4M 1.8V + `mock130`, `mock90`, `mock65`, `mock40`, `mock28`; 18 ngspice corners verified) + zero-Magic/zero-WSL open foundry adapters (`sky130A`, `gf180mcuD`), unified 2.5D RC `verification/pex/stack.json`, 21 core mixed-signal digital `stdcells/` per PDK, `_template/`, `pdk.py init`, `docs/HOW_TO_BUILD_A_PDK.md`, and `docs/CONVERT_PDK_FOR_AGENTS.md` |
+| [`plain-analog/pdks`](https://github.com/plain-analog/pdks) | `v0.2.1` — 8 normalized `plain-analog-pdk/1` packs: 6 MIT `ted-team/openpdk` full-stack synthetic PDKs (`mock180` default 1P4M 1.8V + `mock130`, `mock90`, `mock65`, `mock40`, `mock28`; 18 ngspice corners verified) + zero-Magic/zero-WSL open foundry adapters (`sky130A`, `gf180mcuD`), unified 2.5D RC `verification/pex/stack.json`, 21 core mixed-signal digital `stdcells/` per PDK, `_template/`, `pdk.py init`, `docs/HOW_TO_BUILD_A_PDK.md`, and `docs/CONVERT_PDK_FOR_AGENTS.md` |
 | [`plain-analog/project-template`](https://github.com/plain-analog/project-template) | Reference Git + TOA project layout (`AGENTS.md`, `STATE.yaml`, `project.yaml`, `scripts/run_flow.py`) and live-verified `mock180` 5T-OTA (`examples/ota-5t-mock/`: 7-corner PVT `43.70 dB` / `48.07 MHz` / `82.40°` / `38.83 µA` at `tt/27°C`, RNL `0/0/0`, Laylark `49/49` full assertions, `pa-verify` DRC `48/48` & LVS `MATCH`, 8 sealed TOA 0.3 objects) |
 | [`plain-analog/plain-analog.github.io`](https://github.com/plain-analog/plain-analog.github.io) | Quick-entry website (`en` + `zh`, Python stdlib static build) and `/llms.txt` agent portal |
 
@@ -32,10 +32,10 @@ PlainAnalog is a **loose, composable workflow proposal** built on independent pl
 
 | Standard | Docs | Upstream Repository | Release (MIT) |
 | --- | --- | --- | --- |
-| **TOA 0.3** (Content-addressed plain-text design database & `evd`) | [true-openaccess.github.io/toa](https://true-openaccess.github.io/toa) | [`true-openaccess/toa`](https://github.com/true-openaccess/toa) | `v0.3.1` live |
+| **TOA 0.3** (Content-addressed plain-text design database & `evd`) | [true-openaccess.github.io/toa](https://true-openaccess.github.io/toa) | [`true-openaccess/toa`](https://github.com/true-openaccess/toa) | `v0.3.3` live |
 | **RNL 0.4** (Schematic intent & drawing inside SPICE/Spectre comments) | [rich-netlist.github.io/rnl](https://rich-netlist.github.io/rnl/) | [`rich-netlist/rnl`](https://github.com/rich-netlist/rnl) | `core-v0.7.0` / `viewer-v0.7.1` live |
-| **Laylark 0.2** (Typed procedural layout `.lyk` → GDSII & assertions) | [layout-lark.github.io/laylark](https://layout-lark.github.io/laylark) | [`layout-lark/laylark`](https://github.com/layout-lark/laylark) | `core-v0.2.0` / `viewer-v0.2.0` live |
-| **Seancer** (Optional remote simulation & verification gateway) | [many-question.github.io/seancer](https://many-question.github.io/seancer/) | [`many-question/seancer`](https://github.com/many-question/seancer) | `client/v0.2.0` / `server/v0.2.0` live |
+| **Laylark 0.2** (Typed procedural layout `.lyk` → GDSII & assertions) | [layout-lark.github.io/laylark](https://layout-lark.github.io/laylark) | [`layout-lark/laylark`](https://github.com/layout-lark/laylark) | `core-v0.2.2` / `viewer-v0.2.2` live |
+| **Seancer** (Optional remote simulation & verification gateway) | [many-question.github.io/seancer](https://many-question.github.io/seancer/) | [`many-question/seancer`](https://github.com/many-question/seancer) | `client/v0.4.1` live |
 
 ---
 
