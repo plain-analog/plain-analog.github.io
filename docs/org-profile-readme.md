@@ -15,7 +15,7 @@ PlainAnalog is a **loose, composable workflow proposal** built on independent pl
 - **Not a monolithic Virtuoso GUI clone** trying to rebuild decades of interactive EDA suites in a browser.
 - **Not a black-box "prompt-to-chip" wrapper** that bypasses SPICE physics, PVT corners, DRC, LVS, or parasitic extraction.
 - **Not all-or-nothing lock-in** — adopt one format inside your existing SPICE/Virtuoso/Calibre flow, swap any simulator or verifier, or fork the full G0–G5 workflow.
-- **Not a commercial/NDA PDK redistribution** — public repos carry only MIT `ted-team/openpdk` synthetic mock PDKs (`mock180` default + 5 sibling nodes `mock130`–`mock28`) and permissive open foundry adapters (`sky130A`, `gf180mcuD`).
+- **Not a commercial/NDA PDK redistribution** — public repos carry only MIT `ted-team/openpdk` synthetic mock PDKs (`mock180` default + 5 sibling nodes `mock130`–`mock28`) and permissive open foundry PDKs (`sky130A`, `gf180mcuD`).
 
 ---
 
@@ -24,7 +24,7 @@ PlainAnalog is a **loose, composable workflow proposal** built on independent pl
 | Repository | Role |
 | --- | --- |
 | [`plain-analog/tools`](https://github.com/plain-analog/tools) | Zero-binary turnkey installer (`install.sh` / `install.ps1` with default idempotent `PATH` + self-detecting offline bundles), Python 3.9+ stdlib `bootstrap.py`, `install-skills` (all 5 skills), `ngspice 47` + unified `pa-verify 0.2.0` (auto-upgrading zero-Qt headless `pv-engine` Ruby DRC/LVS + 2.5D RC `pa-verify pex`), `doctor --json`, and Scheme-A dated rolling releases with Cosign/SLSA signatures |
-| [`plain-analog/pdks`](https://github.com/plain-analog/pdks) | `v0.2.1` — 8 normalized `plain-analog-pdk/1` packs: 6 MIT `ted-team/openpdk` full-stack synthetic PDKs (`mock180` default 1P4M 1.8V + `mock130`, `mock90`, `mock65`, `mock40`, `mock28`; 18 ngspice corners verified) + zero-Magic/zero-WSL open foundry adapters (`sky130A`, `gf180mcuD`), unified 2.5D RC `verification/pex/stack.json`, 21 core mixed-signal digital `stdcells/` per PDK, `_template/`, `pdk.py init`, `docs/HOW_TO_BUILD_A_PDK.md`, and `docs/CONVERT_PDK_FOR_AGENTS.md` |
+| [`plain-analog/pdks`](https://github.com/plain-analog/pdks) | `v0.2.2` — 8 normalized `plain-analog-pdk/1` packs: 6 MIT `ted-team/openpdk` full-stack synthetic PDKs (`mock180` default 1P4M 1.8V + `mock130`, `mock90`, `mock65`, `mock40`, `mock28`; 18 ngspice corners verified) + 2 Apache-2.0 zero-Magic/zero-WSL open foundry packs (`sky130A`, `gf180mcuD`); all 8 ship as self-contained `*-complete.tar.gz` Release archives with verified SPICE models (pre-bundled in the 5-platform Full Offline Bundles for 100% air-gapped zero-network simulation), unified 2.5D RC `verification/pex/stack.json`, 21 core mixed-signal digital `stdcells/` per PDK, `_template/`, `pdk.py init`, `docs/HOW_TO_BUILD_A_PDK.md`, and `docs/CONVERT_PDK_FOR_AGENTS.md` |
 | [`plain-analog/project-template`](https://github.com/plain-analog/project-template) | Reference Git + TOA project layout (`AGENTS.md`, `STATE.yaml`, `project.yaml`, `scripts/run_flow.py`) and live-verified `mock180` 5T-OTA (`examples/ota-5t-mock/`: 7-corner PVT `43.70 dB` / `48.07 MHz` / `82.40°` / `38.83 µA` at `tt/27°C`, RNL `0/0/0`, Laylark `49/49` full assertions, `pa-verify` DRC `48/48` & LVS `MATCH`, 8 sealed TOA 0.3 objects) |
 | [`plain-analog/plain-analog.github.io`](https://github.com/plain-analog/plain-analog.github.io) | Quick-entry website (`en` + `zh`, Python stdlib static build) and `/llms.txt` agent portal |
 

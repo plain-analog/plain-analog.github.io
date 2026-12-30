@@ -34,7 +34,7 @@
   "02 · Repositories": "02 · 核心仓库",
   "Four repositories, one composable flow": "四个仓库，一套可组合工作流",
   "Zero-binary Python installer, auto-PATH wrappers, agent skills, <code>ngspice 47</code>, and unified <code>pa-verify</code> (DRC/LVS/PEX) with Cosign/SLSA rolling releases.": "零二进制 Python 安装器、自动 PATH 脚本、Agent Skill、<code>ngspice 47</code> 与统一 <code>pa-verify</code>（DRC/LVS/PEX），支持 Cosign/SLSA 滚动发布。",
-  "Eight normalized PDK packs — 6 MIT synthetic nodes (default <code>mock180</code>) plus zero-Magic <code>sky130A</code> &amp; <code>gf180mcuD</code> adapters — each with 2.5D RC PEX and 21 mixed-signal <code>stdcells/</code>.": "8 套规范化 PDK 封装（6 套 MIT 合成工艺含默认 <code>mock180</code>，以及零 Magic 的 <code>sky130A</code> 与 <code>gf180mcuD</code> 适配包），均内置 2.5D RC PEX 与 21 个混合信号 <code>stdcells/</code>。",
+  "Eight normalized PDK packs — 6 MIT synthetic nodes (default <code>mock180</code>) plus zero-Magic, offline-ready <code>sky130A</code> &amp; <code>gf180mcuD</code> — each with 2.5D RC PEX and 21 mixed-signal <code>stdcells/</code>.": "8 套规范化 PDK 封装（6 套 MIT 合成工艺含默认 <code>mock180</code>，以及零 Magic、可离线仿真的 <code>sky130A</code> 与 <code>gf180mcuD</code>），均内置 2.5D RC PEX 与 21 个混合信号 <code>stdcells/</code>。",
   "Forkable Git + TOA project layout, <code>AGENTS.md</code> gate rules, and a live-verified <code>mock180</code> 5T-OTA example.": "可 Fork 的 Git + TOA 项目骨架、<code>AGENTS.md</code> 关卡规则与实测 <code>mock180</code> 五管 OTA 示例。",
   "EN / ZH": "EN / 中文",
   "This bilingual quick-entry portal and <code>/llms.txt</code> index, built statically with Python stdlib only.": "当前中英双语快速入口门户与 <code>/llms.txt</code> 索引，仅用 Python 标准库静态构建。",

@@ -45,18 +45,21 @@ class TestPlainAnalogSite(unittest.TestCase):
             "v0.3.3",
             "core-v0.2.2",
             "client/v0.4.1",
-            "v0.2.1",
+            "pdks v0.2.2",
+            "*-complete.tar.gz",
         ):
             self.assertIn(url, result["llms.txt"])
+        self.assertNotIn("v0.2.1", result["llms.txt"])
         self.assertNotIn("upcoming", result["llms.txt"].lower())
 
         org_readme = (ROOT / "docs/org-profile-readme.md").read_text(encoding="utf-8")
         self.assertNotIn("mock-cmos", org_readme.lower())
         self.assertNotIn("klayout", org_readme.lower())
+        self.assertNotIn("v0.2.1", org_readme)
         self.assertIsNone(mini_pat.search(org_readme), "retired 'mini' PDK leaked into org-profile-readme.md")
         self.assertIn("stdcells/", org_readme)
         self.assertIn("pa-verify", org_readme)
-        for token in ("v0.3.3", "core-v0.2.2", "client/v0.4.1", "v0.2.1"):
+        for token in ("v0.3.3", "core-v0.2.2", "client/v0.4.1", "v0.2.2", "*-complete.tar.gz"):
             self.assertIn(token, org_readme)
 
         vh_pat = re.compile(r"\b\d+(?:\.\d+)?(?:s|d|l)?vh\b")
