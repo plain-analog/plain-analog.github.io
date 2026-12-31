@@ -1,3 +1,13 @@
+<p align="left">
+  <a href="https://plain-analog.github.io/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://plain-analog.github.io/brand/plain-analog-wordmark-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="https://plain-analog.github.io/brand/plain-analog-wordmark-light.svg">
+      <img alt="PlainAnalog" src="https://plain-analog.github.io/brand/plain-analog-wordmark-dark.svg" height="40">
+    </picture>
+  </a>
+</p>
+
 # PlainAnalog Website (`plain-analog.github.io`)
 
 The multi-language static quick-entry website and `/llms.txt` portal for the **PlainAnalog** open plain-text analog & mixed-signal (AMS) IC design workflow ecosystem, published at [https://plain-analog.github.io/](https://plain-analog.github.io/).
@@ -12,7 +22,8 @@ The multi-language static quick-entry website and `/llms.txt` portal for the **P
 plain-analog.github.io/
 ├── .github/workflows/pages.yml   # CI check (unit tests, strict i18n, HTML, links, NDA) + Pages deploy
 ├── docs/
-│   └── org-profile-readme.md     # GitHub organization profile README draft
+│   ├── brand-and-badges.md       # P4 x G1 brand assets & drop-in ecosystem badge snippets
+│   └── org-profile-readme.md     # GitHub organization profile README mirror
 ├── i18n/
 │   ├── README.md                 # Translator & locale-maintainer guide
 │   ├── languages.json            # Single locale registry (codes, fonts, breakpoints, EN shared messages)
@@ -22,14 +33,15 @@ plain-analog.github.io/
 │       └── site/                 # Per-file JSON translation catalogs (100% coverage)
 ├── scripts/
 │   ├── site_i18n.py              # Locale registry, <en> group engine, catalog & leak validator
+│   ├── build_badges.py           # Static ecosystem badge generator -> dist/badges/v1/ (WCAG AA checked)
 │   ├── build_site.py             # Deterministic static site generator -> dist/
 │   ├── check_i18n.py             # i18n coverage, format, link, HTML, and safety checker
 │   ├── serve.py                  # Local build + HTTP preview server
-│   └── test_site.py              # Unit tests for builder, i18n engine, and incubating locales
+│   └── test_site.py              # Unit tests for builder, badges, i18n engine, and incubating locales
 ├── site/src/
 │   ├── index.html                # Lean 3-section landing page: AI agent prompts, 4 repos, human quick start
 │   ├── llms.txt                  # English-only plain-text index for AI agents (published at /llms.txt)
-│   └── assets/                   # Shared CSS, JS, brand mark SVG, favicon
+│   └── assets/                   # Shared CSS, JS, pure-vector brand SVGs, favicon
 ├── LICENSE                       # MIT (code/scripts) + CC-BY-4.0 (docs/content)
 └── README.md
 ```
@@ -59,6 +71,8 @@ python scripts/serve.py
 
 - `dist/index.html` — Root locale router (saved choice -> browser `navigator.languages` -> `en/`, with `<noscript>` fallback to `en/` and `hreflang` alternates).
 - `dist/en/` and `dist/zh/` — Complete localized landing page and assets for each published locale.
+- `dist/brand/` and `dist/favicon.svg` — Locale-independent pure-vector brand assets (`wordmark`, `mark`, `avatar`).
+- `dist/badges/v1/` — Static drop-in ecosystem badges (`included`, `compatible`, `pdk`, `powered`, `card-*`, plus `index.json`). See [docs/brand-and-badges.md](docs/brand-and-badges.md).
 - `dist/llms.txt` — Plain-text English agent entrypoint.
 - `dist/.nojekyll` — Instructs GitHub Pages to serve the static output verbatim.
 

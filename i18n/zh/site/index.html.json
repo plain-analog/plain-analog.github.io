@@ -44,5 +44,6 @@
   "Operating system commands": "操作系统命令切换",
   "Extracted offline bundles auto-detect on run — zero extra flags.": "解压后的离线包运行即自动识别，无需额外参数。",
   "Step 1 · Install toolchain &amp; skills": "第 1 步 · 安装工具链与 Skill",
-  "Step 2 · Run mock180 5T-OTA": "第 2 步 · 运行 mock180 5T-OTA"
+  "Step 2 · Run mock180 5T-OTA": "第 2 步 · 运行 mock180 5T-OTA",
+  "Badges": "生态徽章"
 }

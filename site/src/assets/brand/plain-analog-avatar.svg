@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none" role="img" aria-label="PlainAnalog">
+  <title>PlainAnalog</title>
+  <defs>
+    <radialGradient id="pa-av-bg" cx="50%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#111a28"/><stop offset="100%" stop-color="#05070b"/>
+    </radialGradient>
+    <radialGradient id="pa-av-glow" cx="50%" cy="54%" r="40%">
+      <stop offset="0%" stop-color="#f58220" stop-opacity="0.11"/><stop offset="100%" stop-color="#f58220" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pa-av-g" x1="1.5" y1="0" x2="30.5" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e8590c"/><stop offset="0.52" stop-color="#fb923c"/><stop offset="1" stop-color="#ff9f1c"/>
+    </linearGradient>
+    <mask id="pa-av-m" maskUnits="userSpaceOnUse" x="-4" y="-4" width="40" height="40">
+      <rect x="-4" y="-4" width="40" height="40" fill="#fff"/>
+      <path d="M1.5 17.4C5.8 17.4 6.8 13.4 11.2 13.4S17.2 21.4 21.4 21.4S26.2 17.4 30.5 17.4" stroke="#000" stroke-width="7.8"/>
+    </mask>
+  </defs>
+  <rect width="512" height="512" fill="url(#pa-av-bg)"/>
+  <rect width="512" height="512" fill="url(#pa-av-glow)"/>
+  <g transform="translate(88,88) scale(10.5)">
+    <g mask="url(#pa-av-m)">
+      <path d="M3.00 29.00L13.60 3.00H17.70L7.10 29.00Z" fill="#cbd5e1"/>
+      <path d="M29.00 29.00L19.15 4.84L16.05 12.44L22.80 29.00Z" fill="#ffffff"/>
+    </g>
+    <path d="M1.5 17.4C5.8 17.4 6.8 13.4 11.2 13.4S17.2 21.4 21.4 21.4S26.2 17.4 30.5 17.4" stroke="url(#pa-av-g)" stroke-width="3.7"/>
+  </g>
+</svg>

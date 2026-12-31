@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" role="img" aria-label="PlainAnalog">
+  <title>PlainAnalog</title>
+  <defs>
+    <mask id="pa-mk-mono-white-m" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32">
+      <rect width="32" height="32" fill="#fff"/>
+      <path d="M1.5 17.4C5.8 17.4 6.8 13.4 11.2 13.4S17.2 21.4 21.4 21.4S26.2 17.4 30.5 17.4" stroke="#000" stroke-width="8.0"/>
+    </mask>
+  </defs>
+  <g mask="url(#pa-mk-mono-white-m)">
+    <path d="M3.00 29.00L13.60 3.00H17.70L7.10 29.00Z" fill="#ffffff"/>
+    <path d="M29.00 29.00L19.15 4.84L16.05 12.44L22.80 29.00Z" fill="#ffffff"/>
+  </g>
+  <path d="M1.5 17.4C5.8 17.4 6.8 13.4 11.2 13.4S17.2 21.4 21.4 21.4S26.2 17.4 30.5 17.4" stroke="#ffffff" stroke-width="3.8"/>
+</svg>

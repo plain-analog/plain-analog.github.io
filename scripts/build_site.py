@@ -19,6 +19,7 @@ ROOT = SCRIPTS_DIR.parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+from build_badges import generate_badges  # noqa: E402
 from site_i18n import (  # noqa: E402
     LANGUAGES as DEFAULT_I18N,
     SHOWN_IN_ENGLISH_BELOW,
@@ -279,6 +280,18 @@ def build(incubating: bool = False, i18n=None, src_dir: Path = SRC) -> dict:
             for asset in sorted(assets_dir.rglob("*")):
                 if asset.is_file() and asset.suffix in (".svg", ".png", ".ico", ".webp"):
                     result[prefix + asset.relative_to(src_dir).as_posix()] = asset.read_bytes()
+
+    # Locale-independent brand assets & static ecosystem badges at site root
+    brand_dir = src_dir / "assets" / "brand"
+    if brand_dir.is_dir():
+        for asset in sorted(brand_dir.iterdir()):
+            if asset.is_file() and asset.suffix in (".svg", ".png"):
+                result["brand/" + asset.name] = asset.read_bytes()
+    favicon_src = src_dir / "assets" / "favicon.svg"
+    if favicon_src.is_file():
+        result["favicon.svg"] = favicon_src.read_bytes()
+    for rel, content in generate_badges().items():
+        result[rel] = content
 
     llms_src = src_dir / "llms.txt"
     if llms_src.is_file():

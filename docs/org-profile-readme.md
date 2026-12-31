@@ -1,8 +1,16 @@
-# PlainAnalog
+<p align="left">
+  <a href="https://plain-analog.github.io/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://plain-analog.github.io/brand/plain-analog-wordmark-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="https://plain-analog.github.io/brand/plain-analog-wordmark-light.svg">
+      <img alt="PlainAnalog" src="https://plain-analog.github.io/brand/plain-analog-wordmark-dark.svg" height="44">
+    </picture>
+  </a>
+</p>
 
 **Loose, open, plain-text, AI-native analog & mixed-signal (AMS) IC design workflow.**
 
-Website: [https://plain-analog.github.io/](https://plain-analog.github.io/) · Agent Index: [`/llms.txt`](https://plain-analog.github.io/llms.txt) · Master Skill: [`skills/plain-analog/SKILL.md`](https://github.com/plain-analog/tools/blob/main/skills/plain-analog/SKILL.md)
+Website: [https://plain-analog.github.io/](https://plain-analog.github.io/) · Agent Index: [`/llms.txt`](https://plain-analog.github.io/llms.txt) · Master Skill: [`skills/plain-analog/SKILL.md`](https://github.com/plain-analog/tools/blob/main/skills/plain-analog/SKILL.md) · Brand & Badges: [`docs/brand-and-badges.md`](https://github.com/plain-analog/plain-analog.github.io/blob/main/docs/brand-and-badges.md)
 
 ---
 

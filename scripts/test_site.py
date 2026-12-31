@@ -12,6 +12,7 @@ ROOT = SCRIPTS_DIR.parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+from build_badges import check_contrast_and_svg, generate_badges  # noqa: E402
 from build_site import BuildError, PAGES, SRC, build  # noqa: E402
 from check_i18n import inspect_locale, scan_nda_safety, verify_built_html_and_links  # noqa: E402
 from site_i18n import LANGUAGES, load as load_i18n  # noqa: E402
@@ -23,6 +24,30 @@ class TestPlainAnalogSite(unittest.TestCase):
         self.assertIn(".nojekyll", result)
         self.assertIn("llms.txt", result)
         self.assertIn("index.html", result)
+        self.assertIn("favicon.svg", result)
+        for root_asset in (
+            "brand/plain-analog-wordmark-dark.svg",
+            "brand/plain-analog-wordmark-light.svg",
+            "brand/plain-analog-wordmark-mono-black.svg",
+            "brand/plain-analog-wordmark-mono-white.svg",
+            "brand/plain-analog-mark.svg",
+            "brand/plain-analog-mark-light.svg",
+            "brand/plain-analog-avatar.svg",
+            "badges/v1/index.json",
+            "badges/v1/included.svg",
+            "badges/v1/included-dark.svg",
+            "badges/v1/included-light.svg",
+            "badges/v1/included-zh.svg",
+            "badges/v1/compatible-dark.svg",
+            "badges/v1/compatible-zh-light.svg",
+            "badges/v1/pdk-dark.svg",
+            "badges/v1/powered-dark.svg",
+            "badges/v1/powered-zh-light.svg",
+            "badges/v1/card-included-dark.svg",
+            "badges/v1/card-included-zh-light.svg",
+            "badges/v1/card-powered-dark.svg",
+        ):
+            self.assertIn(root_asset, result, f"missing root asset {root_asset}")
         self.assertEqual(PAGES, ("index.html",))
         mini_pat = re.compile(r"\bmini\b", re.I)
         self.assertNotIn("mock-cmos", result["llms.txt"].lower())
@@ -194,6 +219,14 @@ class TestPlainAnalogSite(unittest.TestCase):
         errs = verify_built_html_and_links(sample)
         self.assertTrue(any("missing.html" in e for e in errs))
         self.assertTrue(any("#nope" in e for e in errs))
+
+    def test_badges_contrast_and_xml(self):
+        badges = generate_badges()
+        self.assertEqual(check_contrast_and_svg(badges), [])
+        manifest = json.loads(badges["badges/v1/index.json"])
+        self.assertEqual(manifest["schema"], "plain-analog-badges/1")
+        self.assertGreaterEqual(len(manifest["micro"]), 7)
+        self.assertGreaterEqual(len(manifest["cards"]), 6)
 
     def test_zero_nda_leakage(self):
         self.assertEqual(scan_nda_safety(ROOT), [])
