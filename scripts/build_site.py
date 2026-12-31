@@ -209,6 +209,9 @@ def root_router(target_page: str, i18n) -> str:
         "<!doctype html>\n"
         '<html lang="en">\n<head>\n<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+        '<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">\n'
+        '<link rel="icon" href="favicon.ico?v=2" sizes="any">\n'
+        '<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">\n'
         "<title>PlainAnalog — Open Plain-Text Analog &amp; Mixed-Signal IC Workflow</title>\n"
         f"{alternates}\n"
         f'<link rel="alternate" hreflang="x-default" href="{SITE_URL}{home_dest}">\n'
@@ -287,9 +290,10 @@ def build(incubating: bool = False, i18n=None, src_dir: Path = SRC) -> dict:
         for asset in sorted(brand_dir.iterdir()):
             if asset.is_file() and asset.suffix in (".svg", ".png"):
                 result["brand/" + asset.name] = asset.read_bytes()
-    favicon_src = src_dir / "assets" / "favicon.svg"
-    if favicon_src.is_file():
-        result["favicon.svg"] = favicon_src.read_bytes()
+    for root_icon in ("favicon.svg", "favicon.ico", "apple-touch-icon.png"):
+        icon_src = src_dir / "assets" / root_icon
+        if icon_src.is_file():
+            result[root_icon] = icon_src.read_bytes()
     for rel, content in generate_badges().items():
         result[rel] = content
 

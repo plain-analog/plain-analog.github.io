@@ -25,6 +25,8 @@ class TestPlainAnalogSite(unittest.TestCase):
         self.assertIn("llms.txt", result)
         self.assertIn("index.html", result)
         self.assertIn("favicon.svg", result)
+        self.assertIn("favicon.ico", result)
+        self.assertIn("apple-touch-icon.png", result)
         for root_asset in (
             "brand/plain-analog-wordmark-dark.svg",
             "brand/plain-analog-wordmark-light.svg",
