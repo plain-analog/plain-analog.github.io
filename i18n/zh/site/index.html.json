@@ -3,6 +3,8 @@
   "A loose, open, plain-text, AI-native workflow for analog and mixed-signal IC design — zero Docker, zero WSL.": "松耦合、开放、纯文本的 AI 原生模拟与混合信号 IC 工作流 —— 零 Docker、零 WSL。",
   "Skip to content": "跳至正文",
   "Open Plain-Text AMS IC Workflow": "开放纯文本 AMS IC 工作流",
+  "Preview · v0.1": "预览版 · v0.1",
+  "Early public preview (<code>tools v0.1.0-20261231</code> · <code>pdks v0.3.0</code> · <code>project-template v0.1.0</code>). The 5T-OTA reference flow runs end-to-end, while CLI flags, schemas, and PDK layouts may still evolve before <code>v1.0</code>.": "早期公开预览版（<code>tools v0.1.0-20261231</code> · <code>pdks v0.3.0</code> · <code>project-template v0.1.0</code>）。当前 5T-OTA 参考流程已可端到端跑通，但在 <code>v1.0</code> 之前，命令行参数、Schema 与 PDK 目录结构仍可能演进调整。",
   "Analog IC design in <span class=\"accent\">plain text</span>.": "用<span class=\"accent\">纯文本</span>做模拟 IC 设计。",
   "<strong>PlainAnalog</strong> is a loose, open, AI-native workflow for analog &amp; mixed-signal ICs — adopt one format, swap any engine, or fork the full native flow with <strong>zero Docker or WSL</strong>.": "<strong>PlainAnalog</strong> 是松耦合、开放、AI 原生的模拟与混合信号 IC 工作流 —— 可单用任一格式、自由换引擎或直接 Fork，<strong>零 Docker、零 WSL</strong>。",
   "Start with an AI Agent": "用 AI Agent 开始",

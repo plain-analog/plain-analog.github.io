@@ -17,7 +17,7 @@
       "fonts": {
         "google": "IBM+Plex+Sans:wght@400;500;600;700",
         "body": "\"IBM Plex Sans\", \"Segoe UI\", system-ui, -apple-system, Roboto, sans-serif",
-        "display": "\"IBM Plex Sans\", \"Segoe UI\", system-ui, -apple-system, sans-serif",
+        "display": "\"IBM Plex Serif\", \"IBM Plex Sans\", Georgia, serif",
         "mono": "\"IBM Plex Mono\", \"Cascadia Mono\", \"SFMono-Regular\", Consolas, monospace"
       },
       "messages": {
@@ -52,7 +52,7 @@
       "fonts": {
         "google": "Noto+Sans+SC:wght@400;500;600;700",
         "body": "\"Noto Sans SC\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", system-ui, sans-serif",
-        "display": "\"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+        "display": "\"IBM Plex Serif\", \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
         "mono": "\"IBM Plex Mono\", \"Cascadia Mono\", \"SFMono-Regular\", Consolas, \"Noto Sans SC\", monospace"
       }
     }

@@ -408,7 +408,7 @@ class Languages:
     def font_url(self, code: str) -> str:
         return (
             "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600"
-            "&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family="
+            "&family=IBM+Plex+Serif:wght@500;600&family="
             + self.locales[code]["fonts"]["google"]
             + "&display=swap"
         )
