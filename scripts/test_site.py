@@ -48,10 +48,32 @@ class TestPlainAnalogSite(unittest.TestCase):
             "badges/v1/card-included-dark.svg",
             "badges/v1/card-included-zh-light.svg",
             "badges/v1/card-powered-dark.svg",
+            "showcase/ota_5t_rnl.svg",
+            "showcase/ota_5t_laylark.png",
         ):
             self.assertIn(root_asset, result, f"missing root asset {root_asset}")
         self.assertEqual(PAGES, ("index.html",))
         mini_pat = re.compile(r"\bmini\b", re.I)
+        stale_hashes = (
+            "22f0a734", "18cda314", "613d9beb", "04f02313", "95064a79",
+            "e58b65e0", "8d1d8ec8", "7acedfce",
+            "e9c5c4018", "096424a57", "6c34bc9ac", "75c121bc8", "eb4058bab",
+        )
+        stale_versions = (
+            "v0.3.3", "v0.3.1", "v0.7.0", "viewer-v0.7.1",
+            "v0.2.2", "v0.4.1", "v0.2.1",
+        )
+        new_hashes = (
+            "ifc_21cf1240c1bc6dc6a1df32c5a24e9cab84c349b6",
+            "ckt_91e786c2c219a94c85650ac70f0899eeba6e737c",
+            "tbn_54ae9d7d3a2327389146f0d499c24f7d6889d2e4",
+            "tpl_1952bb5aed6aa41bb082e4be64954ba383cfc968",
+            "lay_d9a871c2c6b700746f41b89b8e07bf884bcaf3aa",
+            "lay_08e772c6fc086425c2ac0e9867dbf0ba0066c8cb",
+            "evd_7fd040c2660d0fb30a24b6fedc86c71f0da166d6",
+            "evd_910d15148d32975bbeed90b7673fc0638b588f33",
+            "evd_c860acd475bdc92701d2b31450651d2e911c6ffe",
+        )
         self.assertNotIn("mock-cmos", result["llms.txt"].lower())
         self.assertNotIn("klayout", result["llms.txt"].lower())
         self.assertIsNone(mini_pat.search(result["llms.txt"]), "retired 'mini' PDK leaked into llms.txt")
@@ -59,34 +81,51 @@ class TestPlainAnalogSite(unittest.TestCase):
         self.assertIn("pa-verify", result["llms.txt"])
         self.assertIn("stdcells/", result["llms.txt"])
         self.assertIn("verification/pex/stack.json", result["llms.txt"])
-        self.assertIn("tpl_04f02313aa0b00dc8753c173a07457856e72bc74", result["llms.txt"])
-        self.assertIn("tbn_613d9beba0ffde63578d68bfd7a6a91e418f22cd", result["llms.txt"])
-        self.assertIn("evd_e58b65e00008f4fef883a2c93b86ba2756bbadf2", result["llms.txt"])
-        for old_hash in ("e9c5c4018", "096424a57", "6c34bc9ac", "75c121bc8", "eb4058bab"):
+        for h in new_hashes:
+            self.assertIn(h, result["llms.txt"])
+        for old_hash in stale_hashes:
             self.assertNotIn(old_hash, result["llms.txt"])
+        for old_ver in stale_versions:
+            self.assertNotIn(old_ver, result["llms.txt"])
         for url in (
             "https://true-openaccess.github.io/toa",
             "https://rich-netlist.github.io/rnl/",
             "https://layout-lark.github.io/laylark",
             "https://many-question.github.io/seancer/",
-            "v0.3.3",
-            "core-v0.2.2",
-            "client/v0.4.1",
-            "pdks v0.2.2",
+            "v0.3.4",
+            "viewer-v0.1.3",
+            "core-v0.7.1",
+            "viewer-v0.7.2",
+            "core-v0.2.4",
+            "viewer-v0.2.4",
+            "client/v0.4.2",
+            "pdks v0.3.0",
             "*-complete.tar.gz",
         ):
             self.assertIn(url, result["llms.txt"])
-        self.assertNotIn("v0.2.1", result["llms.txt"])
         self.assertNotIn("upcoming", result["llms.txt"].lower())
 
         org_readme = (ROOT / "docs/org-profile-readme.md").read_text(encoding="utf-8")
         self.assertNotIn("mock-cmos", org_readme.lower())
         self.assertNotIn("klayout", org_readme.lower())
-        self.assertNotIn("v0.2.1", org_readme)
+        for old_ver in stale_versions:
+            self.assertNotIn(old_ver, org_readme)
+        for old_hash in stale_hashes:
+            self.assertNotIn(old_hash, org_readme)
         self.assertIsNone(mini_pat.search(org_readme), "retired 'mini' PDK leaked into org-profile-readme.md")
         self.assertIn("stdcells/", org_readme)
         self.assertIn("pa-verify", org_readme)
-        for token in ("v0.3.3", "core-v0.2.2", "client/v0.4.1", "v0.2.2", "*-complete.tar.gz"):
+        for token in (
+            "v0.3.4",
+            "viewer-v0.1.3",
+            "core-v0.7.1",
+            "viewer-v0.7.2",
+            "core-v0.2.4",
+            "viewer-v0.2.4",
+            "client/v0.4.2",
+            "v0.3.0",
+            "*-complete.tar.gz",
+        ):
             self.assertIn(token, org_readme)
 
         vh_pat = re.compile(r"\b\d+(?:\.\d+)?(?:s|d|l)?vh\b")
@@ -99,18 +138,25 @@ class TestPlainAnalogSite(unittest.TestCase):
             self.assertIn(f"{code}/assets/languages.css", result)
             self.assertIn(f"{code}/assets/site.js", result)
             self.assertIn(f"{code}/assets/brand/plain-analog-mark.svg", result)
+            self.assertIn(f"{code}/assets/showcase/ota_5t_rnl.svg", result)
+            self.assertIn(f"{code}/assets/showcase/ota_5t_laylark.png", result)
 
-            # Lean 3-section page: no removed #proof / showcase assets, live upstream URLs, zero stale refs
-            self.assertNotIn(f"{code}/assets/showcase/ota_5t_rnl.svg", result)
+            # Lean 3-section page with compact dual showcase, live upstream URLs, zero stale refs
             self.assertNotIn('id="proof"', html)
+            self.assertIn("ota_5t_rnl.svg", html)
+            self.assertIn("ota_5t_laylark.png", html)
             self.assertIn("mock180", html)
             self.assertIn("pa-verify", html)
             self.assertIn("DRC/LVS/PEX", html)
             self.assertIn("stdcells/", html)
             self.assertIn("8 PDKs", html)
-            self.assertIn("tpl_04f02313aa0b00dc8753c173a07457856e72bc74", html)
-            for old_hash in ("e9c5c4018", "096424a57", "6c34bc9ac", "75c121bc8", "eb4058bab"):
+            self.assertIn("tpl_1952bb5aed6aa41bb082e4be64954ba383cfc968", html)
+            self.assertIn("ckt_91e786c2", html)
+            self.assertIn("lay_08e772c6", html)
+            for old_hash in stale_hashes:
                 self.assertNotIn(old_hash, html)
+            for old_ver in stale_versions:
+                self.assertNotIn(old_ver, html)
             self.assertIn("INSTALL_FOR_AGENTS.md", html)
             self.assertIn("CONVERT_PDK_FOR_AGENTS.md", html)
             for url in (
@@ -120,9 +166,11 @@ class TestPlainAnalogSite(unittest.TestCase):
                 "https://many-question.github.io/seancer/",
                 "https://github.com/layout-lark/laylark",
                 "https://github.com/many-question/seancer",
-                "v0.3.3",
-                "v0.2.2",
-                "v0.4.1",
+                "v0.3.4",
+                "v0.7.1",
+                "v0.2.4",
+                "v0.4.2",
+                "v0.3.0",
             ):
                 self.assertIn(url, html)
             self.assertNotIn("klayout", html.lower())

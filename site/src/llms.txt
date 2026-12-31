@@ -14,7 +14,7 @@
 ## Start Here (For AI Coding Agents)
 
 1. Clone or fetch {{org}}/tools (Scheme-A dated rolling releases with Cosign/SLSA signatures) and follow `INSTALL_FOR_AGENTS.md` (zero checked-in binaries; Python 3.9+ stdlib `bootstrap.py` + `install.sh` / `install.ps1` with default idempotent `PATH` and self-detecting offline bundles).
-2. Verify manifest and install minimal profile (`toa v0.3.3`, `rnl core-v0.7.0`, `laylark core-v0.2.2`, `seancer client/v0.4.1`, `ngspice 47`, `pa-verify 0.2.0`, default MIT PDK `mock180` from `pdks v0.2.2`; plus optional `rnl-viewer viewer-v0.7.1`, `laylark-viewer viewer-v0.2.2`, `sky130A`, and `gf180mcuD` in `full`) + all 5 version-locked agent skills directly from public GitHub Releases with zero `--local-*` flags into unified prefix `~/.plain-analog` (override via `PLAIN_ANALOG_HOME` or `--prefix`):
+2. Verify manifest and install minimal profile (`toa v0.3.4`, `rnl core-v0.7.1`, `laylark core-v0.2.4`, `seancer client/v0.4.2`, `ngspice 47`, `pa-verify 0.2.0`, default MIT PDK `mock180` from `pdks v0.3.0`; plus all 3 optional desktop viewers `toa-viewer viewer-v0.1.3`, `rnl-viewer viewer-v0.7.2`, `laylark-viewer viewer-v0.2.4` and all 8 complete `pdks v0.3.0` packs in `--profile full` & Full Offline Bundles) + all 5 version-locked agent skills directly from public GitHub Releases with zero `--local-*` flags into unified prefix `~/.plain-analog` (override via `PLAIN_ANALOG_HOME` or `--prefix`):
 
     git clone {{org}}/tools.git
     cd tools
@@ -27,7 +27,7 @@
    - Linux / macOS: `./install.sh` then `. "$HOME/.plain-analog/env.sh"`
    - Windows PowerShell: `.\install.ps1` then `. "$env:USERPROFILE\.plain-analog\env.ps1"`
    - Opt out of PATH edits with `--no-path` (`-NoPath`), or revert with `python bootstrap.py env --remove` / `uninstall`.
-4. Install or sync all 5 version-locked skills independently (`plain-analog` master skill + `toa v0.3.3` + `rnl core-v0.7.0` + `laylark core-v0.2.2` + `seancer-client-skill-v0.4.1.tar.gz`):
+4. Install or sync all 5 version-locked skills independently (`plain-analog` master skill + `toa v0.3.4` + `rnl core-v0.7.1` + `laylark core-v0.2.4` + `seancer-client-skill-v0.4.2.tar.gz`):
 
     python bootstrap.py install-skills --skills-target auto --json
 
@@ -36,8 +36,8 @@
 
     python scripts/check_project.py
     toa --offline --no-workspace verify --types --json examples/ota-5t-mock
-    rnl check examples/ota-5t-mock/ckt_18cda3144850e9bbc542b6b522ff85e781fef884/ota_5t.sp
-    python scripts/run_flow.py sim --lib examples/ota-5t-mock --tpl tpl_04f02313aa0b00dc8753c173a07457856e72bc74 --test ac_op/tt/nom --allow-analyze
+    rnl check examples/ota-5t-mock/ckt_91e786c2c219a94c85650ac70f0899eeba6e737c/ota_5t.sp
+    python scripts/run_flow.py sim --lib examples/ota-5t-mock --tpl tpl_1952bb5aed6aa41bb082e4be64954ba383cfc968 --test ac_op/tt/nom --allow-analyze
 
 ## Upgrading In Place
 
@@ -48,23 +48,24 @@ Upgrade an existing prefix in place while preserving its `--profile` from `insta
 
 ## Repositories
 
-- `plain-analog/tools` ({{org}}/tools): `plain-analog-tools/1` manifest, zero-dep Python 3.9+ `bootstrap.py`, `install.sh` / `install.ps1` (auto-PATH + self-detecting offline bundles), `install-skills`, unified `pa-verify 0.2.0` (auto-upgrading zero-Qt headless `pv-engine` Ruby DRC/LVS + 2.5D RC `pa-verify pex`), `skills/plain-analog/SKILL.md`, `COMPATIBILITY.md`, `schemas/doctor-v1.schema.json`, and Scheme-A dated rolling releases signed with keyless Sigstore Cosign (`SHA256SUMS.sigstore.json`) and GitHub SLSA Build Provenance Attestations.
-- `plain-analog/pdks` ({{org}}/pdks, `v0.2.2`): 8 normalized `plain-analog-pdk/1` packs — 6 MIT `ted-team/openpdk` full-stack synthetic PDKs (`mock180` default 1P4M 1.8V + `mock130`, `mock90`, `mock65`, `mock40`, `mock28`; 18 ngspice corners verified) + 2 Apache-2.0 zero-Magic/zero-WSL open foundry packs (`sky130A`, `gf180mcuD`); all 8 ship as self-contained `*-complete.tar.gz` Release archives with verified SPICE models (pre-bundled in the 5-platform Full Offline Bundles for 100% air-gapped zero-network simulation), unified 2.5D RC `verification/pex/stack.json`, and 21 portable mixed-signal digital standard cells (`stdcells/`) per PDK, plus `_template/`, `pdk.py init|list|show|device|callback|check|pack --json`, `docs/HOW_TO_BUILD_A_PDK.md`, and `docs/CONVERT_PDK_FOR_AGENTS.md`.
+- `plain-analog/tools` ({{org}}/tools): `plain-analog-tools/1` manifest, zero-dep Python 3.9+ `bootstrap.py`, `install.sh` / `install.ps1` (auto-PATH + self-detecting offline bundles), `install-skills`, unified `pa-verify 0.2.0` (auto-upgrading zero-Qt headless `pv-engine` Ruby DRC/LVS + 2.5D RC `pa-verify pex`), all 3 optional desktop viewers (`TOA Viewer 0.1.3`, `RNL Viewer 0.7.2`, `Laylark Viewer 0.2.4`) + all 8 complete `pdks v0.3.0` in `--profile full` & Full Offline Bundles, `skills/plain-analog/SKILL.md`, `COMPATIBILITY.md`, `schemas/doctor-v1.schema.json`, and Scheme-A dated rolling releases signed with keyless Sigstore Cosign (`SHA256SUMS.sigstore.json`) and GitHub SLSA Build Provenance Attestations.
+- `plain-analog/pdks` ({{org}}/pdks, `v0.3.0`): 8 normalized `plain-analog-pdk/1` packs — 6 MIT `ted-team/openpdk` full-stack synthetic PDKs (`mock180` default 1P4M 1.8V + `mock130`, `mock90`, `mock65`, `mock40`, `mock28`; 18 ngspice corners verified) + 2 Apache-2.0 zero-Magic/zero-WSL open foundry packs (`sky130A`, `gf180mcuD`); all 8 ship as self-contained `*-complete.tar.gz` Release archives with pre-bundled verified SPICE models (included in the 5-platform Full Offline Bundles for 100% air-gapped simulation), native TOA-sealed `backend/laylark/` (`lay_<40-hex>`, `toa check .` 0 errors), unified 2.5D RC `verification/pex/stack.json`, and 21 portable mixed-signal digital standard cells (`stdcells/`) per PDK, plus `_template/`, `pdk.py init|list|show|device|callback|check|pack --json`, `docs/HOW_TO_BUILD_A_PDK.md`, and `docs/CONVERT_PDK_FOR_AGENTS.md`.
 - `plain-analog/project-template` ({{org}}/project-template): Reference Git + TOA project layout (`AGENTS.md`, `STATE.yaml`, `project.yaml`, `scripts/check_project.py`, `scripts/run_flow.py`) and live-verified `mock180` 5T-OTA (`examples/ota-5t-mock/`).
-- `plain-analog/plain-analog.github.io` ({{org}}/plain-analog.github.io): Quick-entry portal (`{{site}}en/`, `{{site}}zh/`) and `/llms.txt`.
+- `plain-analog/plain-analog.github.io` ({{org}}/plain-analog.github.io): Quick-entry portal (`{{site}}en/`, `{{site}}zh/`), showcase renders (`{{site}}showcase/ota_5t_rnl.svg`, `{{site}}showcase/ota_5t_laylark.png`), and `/llms.txt`.
 
 ## Verified Reference Example (`examples/ota-5t-mock/`, PDK `mock180` 1P4M 1.8V)
 
-- Toolchain: `toa 0.3.1`, `rnl 0.7.0`, `laylark 0.2.0`, `ngspice 47`, `pa-verify 0.2.0`.
-- 8 Sealed TOA 0.3 Objects:
-  - `ifc`: `ifc_22f0a7346c98a04d61d5ed327883fd80014654a7`
-  - `ckt`: `ckt_18cda3144850e9bbc542b6b522ff85e781fef884`
-  - `tbn`: `tbn_613d9beba0ffde63578d68bfd7a6a91e418f22cd`
-  - `tpl`: `tpl_04f02313aa0b00dc8753c173a07457856e72bc74`
-  - `lay`: `lay_95064a79cb7e819ead17264e5c73a2f6c1836f79`
-  - `evd` (`tt` / `ac_op/tt/nom` + `physical_signoff.json`): `evd_e58b65e00008f4fef883a2c93b86ba2756bbadf2`
-  - `evd` (`ss` / `ac_op/ss/nom`): `evd_8d1d8ec87751b0db4124b0be773149586cdc5c86`
-  - `evd` (`ff` / `ac_op/ff/nom`): `evd_7acedfcead8f2281d7e988f91581388fe5826399`
+- Toolchain: `toa 0.3.4`, `rnl 0.7.1`, `laylark 0.2.4`, `ngspice 47`, `pa-verify 0.2.0`.
+- 9 Sealed TOA 0.3 Objects:
+  - `ifc`: `ifc_21cf1240c1bc6dc6a1df32c5a24e9cab84c349b6` (includes 6-pin `symbol.rnl`)
+  - `ckt`: `ckt_91e786c2c219a94c85650ac70f0899eeba6e737c` (explicit `@PLACE`/`@ORIENT`/`@WIRE` + `@AS`)
+  - `tbn`: `tbn_54ae9d7d3a2327389146f0d499c24f7d6889d2e4` (explicit `@RNL` testbench instantiating `X0`)
+  - `tpl`: `tpl_1952bb5aed6aa41bb082e4be64954ba383cfc968` (TOA Viewer Open RNL drills from `X0` into DUT)
+  - `lay` (`mock180` tech): `lay_d9a871c2c6b700746f41b89b8e07bf884bcaf3aa` (native TOA PDK tech object)
+  - `lay` (`ota_5t`): `lay_08e772c6fc086425c2ac0e9867dbf0ba0066c8cb` (binds `uses: {pdk: lay_d9a871c2...}`; zero-prompt TOA Viewer → Laylark Viewer render)
+  - `evd` (`tt` / `ac_op/tt/nom` + `physical_signoff.json`): `evd_7fd040c2660d0fb30a24b6fedc86c71f0da166d6`
+  - `evd` (`ss` / `ac_op/ss/nom`): `evd_910d15148d32975bbeed90b7673fc0638b588f33`
+  - `evd` (`ff` / `ac_op/ff/nom`): `evd_c860acd475bdc92701d2b31450651d2e911c6ffe`
 - 7-Corner PVT (`vdd=1.8V`, `vcm=0.9V`, `ibias=40uA`, `cload=1pF`, all PASS):
   - `tt/27C`: Gain `43.70 dB`, UGBW `48.07 MHz`, PM `82.40 deg`, Iq `38.83 uA`, Vout `0.901 V`
   - `ss/27C`: Gain `43.73 dB`, UGBW `42.82 MHz`, PM `81.87 deg`, Iq `37.16 uA`
@@ -74,7 +75,7 @@ Upgrade an existing prefix in place while preserving its `--profile` from `insta
   - `ff/-40C`: Gain `43.54 dB`, UGBW `62.09 MHz`, PM `82.96 deg`, Iq `39.47 uA`
   - `ff/125C`: Gain `43.36 dB`, UGBW `41.55 MHz`, PM `82.51 deg`, Iq `39.08 uA`
 - Verification:
-  - RNL 0.4: `0 errors / 0 violations / 0 warnings` (1 hint)
+  - RNL 0.4: `0 errors / 0 violations / 0 warnings / 0 hints`
   - Laylark 0.2 (`--check-level full`): `49/49 satisfied`, `0 violation`, `0 unchecked`
   - DRC (`pa-verify`): `48/48 rules checked`, `0 violations`
   - LVS (`pa-verify`): `MATCH` on `ota_5t` (`6 ports`, `3 nch`, `2 pch`)
@@ -82,10 +83,10 @@ Upgrade an existing prefix in place while preserving its `--profile` from `insta
 
 ## Independent Upstream Standards & Engines
 
-- **TOA 0.3** (True-OpenAccess, MIT): Docs https://true-openaccess.github.io/toa · GitHub https://github.com/true-openaccess/toa (`v0.3.3` live, 5 platforms)
-- **RNL 0.4** (Rich Netlist, MIT): Docs https://rich-netlist.github.io/rnl/ · GitHub https://github.com/rich-netlist/rnl (`core-v0.7.0` + `viewer-v0.7.1` live)
-- **Laylark 0.2** (MIT): Docs https://layout-lark.github.io/laylark · GitHub https://github.com/layout-lark/laylark (`core-v0.2.2` + `viewer-v0.2.2` live — all layouts are authored in Laylark 0.2)
-- **Seancer** (MIT, optional remote EDA scheduler): Docs https://many-question.github.io/seancer/ · GitHub https://github.com/many-question/seancer (`client/v0.4.1`, `seancer-client-skill-v0.4.1.tar.gz` live)
+- **TOA 0.3** (True-OpenAccess, MIT): Docs https://true-openaccess.github.io/toa · GitHub https://github.com/true-openaccess/toa (`v0.3.4` + `viewer-v0.1.3` live, 5 platforms)
+- **RNL 0.4** (Rich Netlist, MIT): Docs https://rich-netlist.github.io/rnl/ · GitHub https://github.com/rich-netlist/rnl (`core-v0.7.1` + `viewer-v0.7.2` live)
+- **Laylark 0.2** (MIT): Docs https://layout-lark.github.io/laylark · GitHub https://github.com/layout-lark/laylark (`core-v0.2.4` + `viewer-v0.2.4` live — all layouts are authored in Laylark 0.2)
+- **Seancer** (MIT, optional remote EDA scheduler): Docs https://many-question.github.io/seancer/ · GitHub https://github.com/many-question/seancer (`client/v0.4.2`, `seancer-client-skill-v0.4.2.tar.gz` live)
 - **Open headless engines**: `ngspice 47` (BSD-3-Clause, minimal headless simulator) and `pa-verify 0.2.0` (unified read-only open headless physical verification CLI: `drc`, `lvs`, `pex`, `self-test`, `version`, pairing Python-deck verification and 2.5D RC PEX with auto-upgrading zero-Qt headless `pv-engine` Ruby DRC/LVS for `sky130A`/`gf180mcuD` — zero GUI, zero Magic, zero WSL, zero layout authoring; third-party runtime attributions live in `plain-analog/tools/THIRD-PARTY-LICENSES.txt`)
 
 ## Website Entry

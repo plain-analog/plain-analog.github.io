@@ -33,8 +33,8 @@
   "Adapt local PDKs to <code>plain-analog-pdk/1</code>": "将本地 PDK 适配为 <code>plain-analog-pdk/1</code>",
   "02 · Repositories": "02 · 核心仓库",
   "Four repositories, one composable flow": "四个仓库，一套可组合工作流",
-  "Zero-binary Python installer, auto-PATH wrappers, agent skills, <code>ngspice 47</code>, and unified <code>pa-verify</code> (DRC/LVS/PEX) with Cosign/SLSA rolling releases.": "零二进制 Python 安装器、自动 PATH 脚本、Agent Skill、<code>ngspice 47</code> 与统一 <code>pa-verify</code>（DRC/LVS/PEX），支持 Cosign/SLSA 滚动发布。",
-  "Eight normalized PDK packs — 6 MIT synthetic nodes (default <code>mock180</code>) plus zero-Magic, offline-ready <code>sky130A</code> &amp; <code>gf180mcuD</code> — each with 2.5D RC PEX and 21 mixed-signal <code>stdcells/</code>.": "8 套规范化 PDK 封装（6 套 MIT 合成工艺含默认 <code>mock180</code>，以及零 Magic、可离线仿真的 <code>sky130A</code> 与 <code>gf180mcuD</code>），均内置 2.5D RC PEX 与 21 个混合信号 <code>stdcells/</code>。",
+  "Zero-binary Python installer, auto-PATH wrappers, agent skills, <code>ngspice 47</code>, unified <code>pa-verify</code> (DRC/LVS/PEX), and 3 optional desktop viewers in <code>--profile full</code>.": "零二进制 Python 安装器、自动 PATH 脚本、Agent Skill、<code>ngspice 47</code>、统一 <code>pa-verify</code>（DRC/LVS/PEX），以及 <code>--profile full</code> 下的三大可选桌面 Viewer。",
+  "Eight normalized PDK packs (<code>v0.3.0</code>) — 6 MIT synthetic nodes (default <code>mock180</code>) plus offline-ready <code>sky130A</code> &amp; <code>gf180mcuD</code> — with native TOA layouts, 2.5D RC PEX, and 21 <code>stdcells/</code>.": "8 套规范化 PDK 封装（<code>v0.3.0</code>）—— 6 套 MIT 合成工艺（默认 <code>mock180</code>）与可离线仿真的 <code>sky130A</code>、<code>gf180mcuD</code> —— 均含原生 TOA 版图、2.5D RC PEX 与 21 个 <code>stdcells/</code>。",
   "Forkable Git + TOA project layout, <code>AGENTS.md</code> gate rules, and a live-verified <code>mock180</code> 5T-OTA example.": "可 Fork 的 Git + TOA 项目骨架、<code>AGENTS.md</code> 关卡规则与实测 <code>mock180</code> 五管 OTA 示例。",
   "EN / ZH": "EN / 中文",
   "This bilingual quick-entry portal and <code>/llms.txt</code> index, built statically with Python stdlib only.": "当前中英双语快速入口门户与 <code>/llms.txt</code> 索引，仅用 Python 标准库静态构建。",
@@ -45,5 +45,9 @@
   "Extracted offline bundles auto-detect on run — zero extra flags.": "解压后的离线包运行即自动识别，无需额外参数。",
   "Step 1 · Install toolchain &amp; skills": "第 1 步 · 安装工具链与 Skill",
   "Step 2 · Run mock180 5T-OTA": "第 2 步 · 运行 mock180 5T-OTA",
+  "RNL 0.4 Schematic": "RNL 0.4 原理图",
+  "Verified RNL 0.4 schematic of the mock180 five-transistor OTA": "经实测验证的 mock180 五管 OTA 的 RNL 0.4 原理图",
+  "Laylark 0.2 Layout (mock180)": "Laylark 0.2 版图（mock180）",
+  "Verified Laylark 0.2 physical layout of the mock180 five-transistor OTA": "经实测验证的 mock180 五管 OTA 的 Laylark 0.2 物理版图",
   "Badges": "生态徽章"
 }

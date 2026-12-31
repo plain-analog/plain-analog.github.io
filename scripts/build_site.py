@@ -284,12 +284,17 @@ def build(incubating: bool = False, i18n=None, src_dir: Path = SRC) -> dict:
                 if asset.is_file() and asset.suffix in (".svg", ".png", ".ico", ".webp"):
                     result[prefix + asset.relative_to(src_dir).as_posix()] = asset.read_bytes()
 
-    # Locale-independent brand assets & static ecosystem badges at site root
+    # Locale-independent brand & showcase assets + static ecosystem badges at site root
     brand_dir = src_dir / "assets" / "brand"
     if brand_dir.is_dir():
         for asset in sorted(brand_dir.iterdir()):
             if asset.is_file() and asset.suffix in (".svg", ".png"):
                 result["brand/" + asset.name] = asset.read_bytes()
+    showcase_dir = src_dir / "assets" / "showcase"
+    if showcase_dir.is_dir():
+        for asset in sorted(showcase_dir.iterdir()):
+            if asset.is_file() and asset.suffix in (".svg", ".png"):
+                result["showcase/" + asset.name] = asset.read_bytes()
     for root_icon in ("favicon.svg", "favicon.ico", "apple-touch-icon.png"):
         icon_src = src_dir / "assets" / root_icon
         if icon_src.is_file():
