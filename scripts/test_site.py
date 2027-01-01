@@ -251,6 +251,8 @@ class TestPlainAnalogSite(unittest.TestCase):
             for src_block in re.findall(r'<div class="src-cell">(.*?)</div>', eco, re.S):
                 self.assertNotIn("plain-analog/tools", src_block)
                 self.assertNotIn("plain-analog/pdks", src_block)
+            self.assertEqual(eco.count("roll-auto"), 8)
+            self.assertEqual(eco.count("roll-manual"), 5)
             self.assertIn("ecosystem.html", result[f"{code}/index.html"])
 
         self.assertIn("ecosystem.html", result["llms.txt"])
