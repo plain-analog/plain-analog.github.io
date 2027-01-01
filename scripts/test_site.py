@@ -63,9 +63,9 @@ class TestPlainAnalogSite(unittest.TestCase):
         stale_versions = (
             "v0.3.3", "v0.3.1", "v0.3.0", "v0.7.0", "viewer-v0.7.1",
             "v0.2.2", "v0.4.1", "v0.2.1",
-            "viewer-v0.1.3", "0.1.3", "v0.1.0-20261231", "v0.1.0-20270101.2", "pa-verify 0.2.0",
+            "viewer-v0.1.3", "0.1.3", "v0.1.0-20261231", "v0.1.0-20270101.2", "v0.1.0-20270101.3", "pa-verify 0.2.0",
         )
-        stale_bare_tools_pat = re.compile(r"v0\.1\.0-20270101(?!\.3)")
+        stale_bare_tools_pat = re.compile(r"v0\.1\.0-20270101(?!\.4)")
         new_hashes = (
             "ifc_21cf1240c1bc6dc6a1df32c5a24e9cab84c349b6",
             "ckt_91e786c2c219a94c85650ac70f0899eeba6e737c",
@@ -96,7 +96,7 @@ class TestPlainAnalogSite(unittest.TestCase):
             "https://rich-netlist.github.io/rnl/",
             "https://layout-lark.github.io/laylark",
             "https://many-question.github.io/seancer/",
-            "v0.1.0-20270101.3",
+            "v0.1.0-20270101.4",
             "v0.3.4",
             "viewer-v0.1.4",
             "core-v0.7.1",
@@ -143,7 +143,7 @@ class TestPlainAnalogSite(unittest.TestCase):
         self.assertIn("stdcells/", org_readme)
         self.assertIn("pa-verify", org_readme)
         for token in (
-            "v0.1.0-20270101.3",
+            "v0.1.0-20270101.4",
             "v0.3.4",
             "viewer-v0.1.4",
             "core-v0.7.1",
@@ -189,7 +189,7 @@ class TestPlainAnalogSite(unittest.TestCase):
             self.assertIn("mock180", html)
             self.assertIn("ihp_sg13g2", html)
             self.assertIn("OSDI", html)
-            self.assertIn("v0.1.0-20270101.3", html)
+            self.assertIn("v0.1.0-20270101.4", html)
             self.assertIsNone(stale_bare_tools_pat.search(html))
             self.assertIn("project-template v0.1.0", html)
             self.assertIn("static.cloudflareinsights.com/beacon.min.js", html)
@@ -259,7 +259,7 @@ class TestPlainAnalogSite(unittest.TestCase):
             self.assertIn("index.html", eco)
             self.assertIn("9351cee1c3704549b47f0a52f45201c4", eco)
             for token in (
-                "v0.1.0-20270101.3", "pdks v0.4.0", "ngspice-osdi-v0.4.0", "OSDI",
+                "v0.1.0-20270101.4", "pdks v0.4.0", "ngspice-osdi-v0.4.0", "OSDI",
                 "pv-engine-v0.30.14-r2",
                 "plain-core", "open-sim", "open-pv", "remote-eda", "viewers", "toolbox-adc",
                 "toa", "rnl", "laylark", "ngspice", "pa-verify", "seancer", "ADCToolbox",
