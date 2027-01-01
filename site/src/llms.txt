@@ -1,6 +1,6 @@
 # PlainAnalog
 
-> Loose, open, plain-text, AI-native analog and mixed-signal (AMS) IC design workflow built on four independent open formats (`TOA 0.3`, `RNL 0.4`, `Laylark 0.2`, `Seancer`) and minimal native headless execution engines (`ngspice 47`, unified `pa-verify 0.2.0` headless DRC/LVS/2.5D RC PEX engine) across Windows, macOS, and Linux — zero Docker, zero WSL, zero Magic. Not a monolithic GUI EDA suite: adopt one format, swap any engine, or fork the entire flow.
+> Loose, open, plain-text, AI-native analog and mixed-signal (AMS) IC design workflow built on four independent open formats (`TOA 0.3`, `RNL 0.4`, `Laylark 0.2`, `Seancer`) and minimal native headless execution engines (`ngspice 47`, unified `pa-verify 0.30.14` headless DRC/LVS/2.5D RC PEX engine) across Windows, macOS, and Linux — zero Docker, zero WSL, zero Magic. Not a monolithic GUI EDA suite: adopt one format, swap any engine, or fork the entire flow.
 
 ## Key Agent Entry Points
 
@@ -13,26 +13,33 @@
 
 ## Start Here (For AI Coding Agents)
 
-1. Clone or fetch {{org}}/tools (Scheme-A dated rolling releases with Cosign/SLSA signatures) and follow `INSTALL_FOR_AGENTS.md` (zero checked-in binaries; Python 3.9+ stdlib `bootstrap.py` + `install.sh` / `install.ps1` with default idempotent `PATH` and self-detecting offline bundles).
-2. Verify manifest and install minimal profile (`toa v0.3.4`, `rnl core-v0.7.1`, `laylark core-v0.2.4`, `seancer client/v0.4.2`, `ngspice 47`, `pa-verify 0.2.0`, default MIT PDK `mock180` from `pdks v0.3.0`; plus all 3 optional desktop viewers `toa-viewer viewer-v0.1.3`, `rnl-viewer viewer-v0.7.2`, `laylark-viewer viewer-v0.2.4` and all 8 complete `pdks v0.3.0` packs in `--profile full` & Full Offline Bundles) + all 5 version-locked agent skills directly from public GitHub Releases with zero `--local-*` flags into unified prefix `~/.plain-analog` (override via `PLAIN_ANALOG_HOME` or `--prefix`):
+1. Clone or fetch {{org}}/tools (`v0.1.0-20270101`, Scheme-A dated rolling releases with Cosign/SLSA signatures) and follow `INSTALL_FOR_AGENTS.md` (zero checked-in binaries; Python 3.9+ stdlib `bootstrap.py` + `install.sh` / `install.ps1` with default idempotent `PATH` and self-detecting `-core` / `-full` offline bundles).
+2. Inspect the 5 atomic toolboxes and install the default `--profile core` (headless end-to-end flow: `plain-core` [`toa v0.3.4`, `rnl core-v0.7.1`, `laylark core-v0.2.4`], `open-sim` [`ngspice 47`], `open-pv` [`pa-verify 0.30.14`], `remote-eda` [`seancer client/v0.4.2`], and default MIT PDK `mock180` from `pdks v0.3.0`; `--profile minimal` is retained as a compatibility alias) — or select `--profile full` (adds `viewers` [`toa-viewer viewer-v0.1.4`, `rnl-viewer viewer-v0.7.2`, `laylark-viewer viewer-v0.2.4`] + `sky130A` & `gf180mcuD`), or pick a lightweight subset such as `--toolbox plain-core,remote-eda --pdk none` (~40 MiB for remote commercial EDA cluster users) directly from public GitHub Releases into unified prefix `~/.plain-analog` (override via `PLAIN_ANALOG_HOME` or `--prefix`):
 
     git clone {{org}}/tools.git
     cd tools
     python bootstrap.py verify-manifest --json
-    python bootstrap.py install --mode auto --profile minimal --skills-target auto --json
+    python bootstrap.py list-toolboxes --json
+    python bootstrap.py install --mode auto --profile core --skills-target auto --json
     python bootstrap.py doctor --json
     python _tests/smoke_test.py --json
 
-3. One-command shell wrappers (identical for Lite online installs and extracted Full Offline Bundles):
+3. Modular toolboxes & 3 release bundle tiers (`plain-analog/tools v0.1.0-20270101`):
+   - **5 Atomic Toolboxes**: `plain-core` (required: `toa`, `rnl`, `laylark`), `open-sim` (`ngspice 47`), `open-pv` (`pa-verify 0.30.14`), `remote-eda` (`seancer client/v0.4.2`), `viewers` (`toa-viewer viewer-v0.1.4`, `rnl-viewer viewer-v0.7.2`, `laylark-viewer viewer-v0.2.4`).
+   - **Lite Edition** (`plainanalog-tools-<ver>-lite.zip`, ~0.11 MiB): online bootstrapper + locked manifest; downloads only selected toolboxes with SHA-256 verification.
+   - **Core Offline Bundle** (`plainanalog-tools-<ver>-<platform>-core.{zip,tar.gz}`): headless air-gapped full bundle (all core CLIs, `seancer`, `ngspice 47`, `pa-verify 0.30.14`, 5 skills, all 8 complete `pdks v0.3.0`, zero desktop viewers — Windows 145 MiB, Linux x64 204 MiB [57% smaller than `-full`], macOS arm64 154 MiB, Linux arm64 170 MiB).
+   - **Full Offline Bundle** (`plainanalog-tools-<ver>-<platform>-full.{zip,tar.gz}`): `-core` plus all 3 desktop viewers (Windows 191 MiB, Linux x64 475 MiB, macOS arm64 200 MiB, macOS x64 222 MiB; skipped on `linux-aarch64` while upstream desktop viewers are unavailable).
+   - Lightweight remote-EDA subset (~40 MiB): `python bootstrap.py install --toolbox plain-core,remote-eda --pdk none --json`.
+4. One-command shell wrappers (identical for Lite online installs and extracted `-core` / `-full` Offline Bundles; defaults to `core`):
    - Linux / macOS: `./install.sh` then `. "$HOME/.plain-analog/env.sh"`
    - Windows PowerShell: `.\install.ps1` then `. "$env:USERPROFILE\.plain-analog\env.ps1"`
    - Opt out of PATH edits with `--no-path` (`-NoPath`), or revert with `python bootstrap.py env --remove` / `uninstall`.
-4. Install or sync all 5 version-locked skills independently (`plain-analog` master skill + `toa v0.3.4` + `rnl core-v0.7.1` + `laylark core-v0.2.4` + `seancer-client-skill-v0.4.2.tar.gz`):
+5. Install or sync all 5 version-locked skills independently (`plain-analog` master skill + `toa v0.3.4` + `rnl core-v0.7.1` + `laylark core-v0.2.4` + `seancer-client-skill-v0.4.2.tar.gz`):
 
     python bootstrap.py install-skills --skills-target auto --json
 
-5. Verify `doctor --json` returns `"schema": "plain-analog-doctor/1"` and `"ok": true` (confirming `toa` with 9 subtools, `rnl`, `laylark`, `seancer`, `ngspice` with `spinit`, `pa-verify` DRC/LVS/PEX self-test and headless `pv-engine`, skills, and `mock180` PDK).
-6. Read {{org}}/tools/blob/main/skills/plain-analog/SKILL.md, clone {{org}}/project-template, read `AGENTS.md` first, inspect `STATE.yaml` (gates G0–G5) and `project.yaml`, and verify the live `mock180` 5T-OTA reference:
+6. Verify `doctor --json` returns `"schema": "plain-analog-doctor/1"` and `"ok": true` (reporting active `profile` & `toolboxes`, confirming `toa` with 9 subtools, `rnl`, `laylark`, and selected `seancer` / `ngspice` with `spinit` / `pa-verify` DRC/LVS/PEX & `pv-engine` / skills / PDKs, while marking unselected optional toolboxes cleanly as `"skipped"` even under `--strict`).
+7. Read {{org}}/tools/blob/main/skills/plain-analog/SKILL.md, clone {{org}}/project-template, read `AGENTS.md` first, inspect `STATE.yaml` (gates G0–G5) and `project.yaml`, and verify the live `mock180` 5T-OTA reference:
 
     python scripts/check_project.py
     toa --offline --no-workspace verify --types --json examples/ota-5t-mock
@@ -41,21 +48,22 @@
 
 ## Upgrading In Place
 
-Upgrade an existing prefix in place while preserving its `--profile` from `installed.json`, reusing SHA-256-verified downloads in `.cache`, atomically replacing updated viewer/PDK directories, and refreshing only existing managed skill directories recorded in `skills/deployed.json`:
+Upgrade an existing prefix in place while preserving its `profile` & `toolboxes` from `installed.json` (or incrementally adding a toolbox such as `viewers` without reinstalling from scratch), reusing SHA-256-verified downloads in `.cache`, atomically replacing updated viewer/PDK directories, and refreshing only existing managed skill directories recorded in `skills/deployed.json`:
 
     git pull && python bootstrap.py upgrade --json          # online
-    python bootstrap.py upgrade --bundle <bundle> --json     # offline bundle
+    python bootstrap.py upgrade --toolbox viewers --json    # incrementally add viewers
+    python bootstrap.py upgrade --bundle <bundle> --json    # offline -core or -full bundle
 
 ## Repositories
 
-- `plain-analog/tools` ({{org}}/tools): `plain-analog-tools/1` manifest, zero-dep Python 3.9+ `bootstrap.py`, `install.sh` / `install.ps1` (auto-PATH + self-detecting offline bundles), `install-skills`, unified `pa-verify 0.2.0` (auto-upgrading zero-Qt headless `pv-engine` Ruby DRC/LVS + 2.5D RC `pa-verify pex`), all 3 optional desktop viewers (`TOA Viewer 0.1.3`, `RNL Viewer 0.7.2`, `Laylark Viewer 0.2.4`) + all 8 complete `pdks v0.3.0` in `--profile full` & Full Offline Bundles, `skills/plain-analog/SKILL.md`, `COMPATIBILITY.md`, `schemas/doctor-v1.schema.json`, and Scheme-A dated rolling releases signed with keyless Sigstore Cosign (`SHA256SUMS.sigstore.json`) and GitHub SLSA Build Provenance Attestations.
-- `plain-analog/pdks` ({{org}}/pdks, `v0.3.0`): 8 normalized `plain-analog-pdk/1` packs — 6 MIT `ted-team/openpdk` full-stack synthetic PDKs (`mock180` default 1P4M 1.8V + `mock130`, `mock90`, `mock65`, `mock40`, `mock28`; 18 ngspice corners verified) + 2 Apache-2.0 zero-Magic/zero-WSL open foundry packs (`sky130A`, `gf180mcuD`); all 8 ship as self-contained `*-complete.tar.gz` Release archives with pre-bundled verified SPICE models (included in the 5-platform Full Offline Bundles for 100% air-gapped simulation), native TOA-sealed `backend/laylark/` (`lay_<40-hex>`, `toa check .` 0 errors), unified 2.5D RC `verification/pex/stack.json`, and 21 portable mixed-signal digital standard cells (`stdcells/`) per PDK, plus `_template/`, `pdk.py init|list|show|device|callback|check|pack --json`, `docs/HOW_TO_BUILD_A_PDK.md`, and `docs/CONVERT_PDK_FOR_AGENTS.md`.
+- `plain-analog/tools` ({{org}}/tools, `v0.1.0-20270101`): `plain-analog-tools/1` manifest with 5 atomic toolboxes (`plain-core`, `open-sim`, `open-pv`, `remote-eda`, `viewers`), default `--profile core` (`minimal` alias) & `--profile full`, `list-toolboxes`, 3 release tiers (`lite` ~0.11 MiB, `-core` headless offline bundles, `-full` offline bundles with 3 desktop viewers `TOA Viewer 0.1.4`, `RNL Viewer 0.7.2`, `Laylark Viewer 0.2.4`), zero-dep Python 3.9+ `bootstrap.py`, `install.sh` / `install.ps1` (auto-PATH + self-detecting offline bundles), `install-skills`, `ngspice 47`, unified `pa-verify 0.30.14` (auto-upgrading zero-Qt headless `pv-engine` Ruby DRC/LVS + 2.5D RC `pa-verify pex`), `skills/plain-analog/SKILL.md`, `COMPATIBILITY.md`, `schemas/doctor-v1.schema.json`, and Scheme-A dated rolling releases signed with keyless Sigstore Cosign (`SHA256SUMS.sigstore.json`) and GitHub SLSA Build Provenance Attestations.
+- `plain-analog/pdks` ({{org}}/pdks, `v0.3.0`): 8 normalized `plain-analog-pdk/1` packs — 6 MIT `ted-team/openpdk` full-stack synthetic PDKs (`mock180` default 1P4M 1.8V + `mock130`, `mock90`, `mock65`, `mock40`, `mock28`; 18 ngspice corners verified) + 2 Apache-2.0 zero-Magic/zero-WSL open foundry packs (`sky130A`, `gf180mcuD`); all 8 ship as self-contained `*-complete.tar.gz` Release archives with pre-bundled verified SPICE models (included in every `-core` and `-full` Offline Bundle for 100% air-gapped simulation), native TOA-sealed `backend/laylark/` (`lay_<40-hex>`, `toa check .` 0 errors), unified 2.5D RC `verification/pex/stack.json`, and 21 portable mixed-signal digital standard cells (`stdcells/`) per PDK, plus `_template/`, `pdk.py init|list|show|device|callback|check|pack --json`, `docs/HOW_TO_BUILD_A_PDK.md`, and `docs/CONVERT_PDK_FOR_AGENTS.md`.
 - `plain-analog/project-template` ({{org}}/project-template): Reference Git + TOA project layout (`AGENTS.md`, `STATE.yaml`, `project.yaml`, `scripts/check_project.py`, `scripts/run_flow.py`) and live-verified `mock180` 5T-OTA (`examples/ota-5t-mock/`).
 - `plain-analog/plain-analog.github.io` ({{org}}/plain-analog.github.io): Quick-entry portal (`{{site}}en/`, `{{site}}zh/`), showcase renders (`{{site}}showcase/ota_5t_rnl.svg`, `{{site}}showcase/ota_5t_laylark.png`), and `/llms.txt`.
 
 ## Verified Reference Example (`examples/ota-5t-mock/`, PDK `mock180` 1P4M 1.8V)
 
-- Toolchain: `toa 0.3.4`, `rnl 0.7.1`, `laylark 0.2.4`, `ngspice 47`, `pa-verify 0.2.0`.
+- Toolchain: `toa 0.3.4`, `rnl 0.7.1`, `laylark 0.2.4`, `ngspice 47`, `pa-verify 0.30.14`.
 - 9 Sealed TOA 0.3 Objects:
   - `ifc`: `ifc_21cf1240c1bc6dc6a1df32c5a24e9cab84c349b6` (includes 6-pin `symbol.rnl`)
   - `ckt`: `ckt_91e786c2c219a94c85650ac70f0899eeba6e737c` (explicit `@PLACE`/`@ORIENT`/`@WIRE` + `@AS`)
@@ -83,11 +91,11 @@ Upgrade an existing prefix in place while preserving its `--profile` from `insta
 
 ## Independent Upstream Standards & Engines
 
-- **TOA 0.3** (True-OpenAccess, MIT): Docs https://true-openaccess.github.io/toa · GitHub https://github.com/true-openaccess/toa (`v0.3.4` + `viewer-v0.1.3` live, 5 platforms)
+- **TOA 0.3** (True-OpenAccess, MIT): Docs https://true-openaccess.github.io/toa · GitHub https://github.com/true-openaccess/toa (`v0.3.4` + `viewer-v0.1.4` live, 5 platforms)
 - **RNL 0.4** (Rich Netlist, MIT): Docs https://rich-netlist.github.io/rnl/ · GitHub https://github.com/rich-netlist/rnl (`core-v0.7.1` + `viewer-v0.7.2` live)
 - **Laylark 0.2** (MIT): Docs https://layout-lark.github.io/laylark · GitHub https://github.com/layout-lark/laylark (`core-v0.2.4` + `viewer-v0.2.4` live — all layouts are authored in Laylark 0.2)
 - **Seancer** (MIT, optional remote EDA scheduler): Docs https://many-question.github.io/seancer/ · GitHub https://github.com/many-question/seancer (`client/v0.4.2`, `seancer-client-skill-v0.4.2.tar.gz` live)
-- **Open headless engines**: `ngspice 47` (BSD-3-Clause, minimal headless simulator) and `pa-verify 0.2.0` (unified read-only open headless physical verification CLI: `drc`, `lvs`, `pex`, `self-test`, `version`, pairing Python-deck verification and 2.5D RC PEX with auto-upgrading zero-Qt headless `pv-engine` Ruby DRC/LVS for `sky130A`/`gf180mcuD` — zero GUI, zero Magic, zero WSL, zero layout authoring; third-party runtime attributions live in `plain-analog/tools/THIRD-PARTY-LICENSES.txt`)
+- **Open headless engines**: `ngspice 47` (BSD-3-Clause, minimal headless simulator) and `pa-verify 0.30.14` (unified read-only open headless physical verification CLI: `drc`, `lvs`, `pex`, `self-test`, `version`, pairing Python-deck verification and 2.5D RC PEX with auto-upgrading zero-Qt headless `pv-engine` Ruby DRC/LVS for `sky130A`/`gf180mcuD` — zero GUI, zero Magic, zero WSL, zero layout authoring; third-party runtime attributions live in `plain-analog/tools/THIRD-PARTY-LICENSES.txt`)
 
 ## Website Entry
 

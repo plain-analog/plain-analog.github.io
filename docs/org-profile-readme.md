@@ -16,7 +16,7 @@ Website: [https://plain-analog.github.io/](https://plain-analog.github.io/) · A
 
 ## Positioning
 
-PlainAnalog is a **loose, composable workflow proposal** built on independent plain-text open formats (`TOA 0.3`, `RNL 0.4`, `Laylark 0.2`, `Seancer`) and minimal native headless execution engines (`ngspice 47`, unified `pa-verify 0.2.0` headless DRC/LVS/2.5D RC PEX engine) across Windows, macOS, and Linux (**zero Docker, zero WSL, zero Magic**).
+PlainAnalog is a **loose, composable workflow proposal** built on independent plain-text open formats (`TOA 0.3`, `RNL 0.4`, `Laylark 0.2`, `Seancer`) and minimal native headless execution engines (`ngspice 47`, unified `pa-verify 0.30.14` headless DRC/LVS/2.5D RC PEX engine) across Windows, macOS, and Linux (**zero Docker, zero WSL, zero Magic**).
 
 ### What PlainAnalog Is NOT
 
@@ -31,8 +31,8 @@ PlainAnalog is a **loose, composable workflow proposal** built on independent pl
 
 | Repository | Role |
 | --- | --- |
-| [`plain-analog/tools`](https://github.com/plain-analog/tools) | Zero-binary turnkey installer (`install.sh` / `install.ps1` with default idempotent `PATH` + self-detecting offline bundles), Python 3.9+ stdlib `bootstrap.py`, `install-skills` (all 5 skills), `ngspice 47` + unified `pa-verify 0.2.0` (auto-upgrading zero-Qt headless `pv-engine` Ruby DRC/LVS + 2.5D RC `pa-verify pex`), all 3 optional desktop viewers (`TOA Viewer 0.1.3`, `RNL Viewer 0.7.2`, `Laylark Viewer 0.2.4`) + all 8 complete `pdks v0.3.0` in `--profile full` & Full Offline Bundles, `doctor --json`, and Scheme-A dated rolling releases with Cosign/SLSA signatures |
-| [`plain-analog/pdks`](https://github.com/plain-analog/pdks) | `v0.3.0` — 8 normalized `plain-analog-pdk/1` packs: 6 MIT `ted-team/openpdk` full-stack synthetic PDKs (`mock180` default 1P4M 1.8V + `mock130`, `mock90`, `mock65`, `mock40`, `mock28`; 18 ngspice corners verified) + 2 Apache-2.0 zero-Magic/zero-WSL open foundry packs (`sky130A`, `gf180mcuD`); all 8 ship as self-contained `*-complete.tar.gz` Release archives with pre-bundled verified SPICE models (included in the 5-platform Full Offline Bundles for 100% air-gapped simulation), native TOA-sealed `backend/laylark/` (`lay_<40-hex>`, `toa check .` 0 errors), unified 2.5D RC `verification/pex/stack.json`, 21 core mixed-signal digital `stdcells/` per PDK, `_template/`, `pdk.py init`, `docs/HOW_TO_BUILD_A_PDK.md`, and `docs/CONVERT_PDK_FOR_AGENTS.md` |
+| [`plain-analog/tools`](https://github.com/plain-analog/tools) | `v0.1.0-20270101` — Zero-binary turnkey installer (`install.sh` / `install.ps1` with default idempotent `PATH` + self-detecting `-core` / `-full` offline bundles), Python 3.9+ stdlib `bootstrap.py` with **5 atomic toolboxes** (`plain-core`, `open-sim`, `open-pv`, `remote-eda`, `viewers`), default `--profile core` (`minimal` compatibility alias) & `--profile full`, `list-toolboxes`, incremental `upgrade --toolbox`, `install-skills` (5 version-locked skills), `ngspice 47` + unified `pa-verify 0.30.14` (auto-upgrading zero-Qt headless `pv-engine` Ruby DRC/LVS + 2.5D RC `pa-verify pex`), 3 optional desktop viewers (`TOA Viewer 0.1.4`, `RNL Viewer 0.7.2`, `Laylark Viewer 0.2.4`), `doctor --json`, and 3 release tiers (`lite` ~0.11 MiB, `-core` headless offline bundles 145–204 MiB, `-full` offline bundles 191–475 MiB) signed with Cosign & SLSA |
+| [`plain-analog/pdks`](https://github.com/plain-analog/pdks) | `v0.3.0` — 8 normalized `plain-analog-pdk/1` packs: 6 MIT `ted-team/openpdk` full-stack synthetic PDKs (`mock180` default 1P4M 1.8V + `mock130`, `mock90`, `mock65`, `mock40`, `mock28`; 18 ngspice corners verified) + 2 Apache-2.0 zero-Magic/zero-WSL open foundry packs (`sky130A`, `gf180mcuD`); all 8 ship as self-contained `*-complete.tar.gz` Release archives with pre-bundled verified SPICE models (included in every `-core` and `-full` Offline Bundle for 100% air-gapped simulation), native TOA-sealed `backend/laylark/` (`lay_<40-hex>`, `toa check .` 0 errors), unified 2.5D RC `verification/pex/stack.json`, 21 core mixed-signal digital `stdcells/` per PDK, `_template/`, `pdk.py init`, `docs/HOW_TO_BUILD_A_PDK.md`, and `docs/CONVERT_PDK_FOR_AGENTS.md` |
 | [`plain-analog/project-template`](https://github.com/plain-analog/project-template) | Reference Git + TOA project layout (`AGENTS.md`, `STATE.yaml`, `project.yaml`, `scripts/run_flow.py`) and live-verified `mock180` 5T-OTA (`examples/ota-5t-mock/`: 7-corner PVT `43.70 dB` / `48.07 MHz` / `82.40°` / `38.83 µA` at `tt/27°C`, RNL `0/0/0/0`, Laylark `49/49` full assertions, `pa-verify` DRC `48/48` & LVS `MATCH`, 9 sealed TOA 0.3 objects incl. native `mock180` tech `lay`) |
 | [`plain-analog/plain-analog.github.io`](https://github.com/plain-analog/plain-analog.github.io) | Quick-entry website (`en` + `zh`, Python stdlib static build), brand/badges, showcase renders, and `/llms.txt` agent portal |
 
@@ -40,7 +40,7 @@ PlainAnalog is a **loose, composable workflow proposal** built on independent pl
 
 | Standard | Docs | Upstream Repository | Release (MIT) |
 | --- | --- | --- | --- |
-| **TOA 0.3** (Content-addressed plain-text design database & `evd`) | [true-openaccess.github.io/toa](https://true-openaccess.github.io/toa) | [`true-openaccess/toa`](https://github.com/true-openaccess/toa) | `v0.3.4` / `viewer-v0.1.3` live |
+| **TOA 0.3** (Content-addressed plain-text design database & `evd`) | [true-openaccess.github.io/toa](https://true-openaccess.github.io/toa) | [`true-openaccess/toa`](https://github.com/true-openaccess/toa) | `v0.3.4` / `viewer-v0.1.4` live |
 | **RNL 0.4** (Schematic intent & drawing inside SPICE/Spectre comments) | [rich-netlist.github.io/rnl](https://rich-netlist.github.io/rnl/) | [`rich-netlist/rnl`](https://github.com/rich-netlist/rnl) | `core-v0.7.1` / `viewer-v0.7.2` live |
 | **Laylark 0.2** (Typed procedural layout `.lyk` → GDSII & assertions) | [layout-lark.github.io/laylark](https://layout-lark.github.io/laylark) | [`layout-lark/laylark`](https://github.com/layout-lark/laylark) | `core-v0.2.4` / `viewer-v0.2.4` live |
 | **Seancer** (Optional remote simulation & verification gateway) | [many-question.github.io/seancer](https://many-question.github.io/seancer/) | [`many-question/seancer`](https://github.com/many-question/seancer) | `client/v0.4.2` live |
@@ -49,10 +49,10 @@ PlainAnalog is a **loose, composable workflow proposal** built on independent pl
 
 ## Quick Start
 
-### One-Command Install (Auto-Detects Online Lite vs. Extracted Offline Bundle)
+### One-Command Install (Modular Toolboxes · Auto-Detects `lite` / `-core` / `-full`)
 
 ```bash
-# Linux / macOS
+# Linux / macOS (defaults to --profile core; --profile minimal kept as compatibility alias)
 git clone https://github.com/plain-analog/tools.git
 cd tools
 ./install.sh
@@ -61,13 +61,16 @@ python3 bootstrap.py doctor --json
 ```
 
 ```powershell
-# Windows PowerShell 5.1+
+# Windows PowerShell 5.1+ (defaults to -Profile core)
 git clone https://github.com/plain-analog/tools.git
 Set-Location tools
 .\install.ps1
 . "$env:USERPROFILE\.plain-analog\env.ps1"
 python bootstrap.py doctor --json
 ```
+
+- **Modular toolboxes**: Run `python3 bootstrap.py list-toolboxes` to inspect `plain-core`, `open-sim`, `open-pv`, `remote-eda`, and `viewers`. Use `--toolbox plain-core,remote-eda --pdk none` (~40 MiB) for remote-cluster-only setups, `--profile full` for desktop viewers + `sky130A`/`gf180mcuD`, or `bootstrap.py upgrade --toolbox viewers` to add desktop viewers incrementally later.
+- **Release tiers (`v0.1.0-20270101`)**: `lite` (~0.11 MiB online bootstrapper), `-core` headless offline bundles (Windows 145 MiB, Linux x64 204 MiB — 57% lighter than `-full`, macOS arm64 154 MiB, Linux arm64 170 MiB; includes all 8 complete `pdks v0.3.0`), and `-full` offline bundles adding all 3 desktop viewers (Windows 191 MiB, Linux x64 475 MiB, macOS arm64 200 MiB, macOS x64 222 MiB; skipped on `linux-aarch64`).
 
 > Pass `--no-path` (`-NoPath`) to keep shell profiles untouched; cleanly revert anytime via `bootstrap.py env --remove` or `bootstrap.py uninstall`.
 

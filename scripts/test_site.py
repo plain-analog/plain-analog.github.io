@@ -62,6 +62,7 @@ class TestPlainAnalogSite(unittest.TestCase):
         stale_versions = (
             "v0.3.3", "v0.3.1", "v0.7.0", "viewer-v0.7.1",
             "v0.2.2", "v0.4.1", "v0.2.1",
+            "viewer-v0.1.3", "0.1.3", "v0.1.0-20261231", "pa-verify 0.2.0",
         )
         new_hashes = (
             "ifc_21cf1240c1bc6dc6a1df32c5a24e9cab84c349b6",
@@ -92,17 +93,28 @@ class TestPlainAnalogSite(unittest.TestCase):
             "https://rich-netlist.github.io/rnl/",
             "https://layout-lark.github.io/laylark",
             "https://many-question.github.io/seancer/",
+            "v0.1.0-20270101",
             "v0.3.4",
-            "viewer-v0.1.3",
+            "viewer-v0.1.4",
             "core-v0.7.1",
             "viewer-v0.7.2",
             "core-v0.2.4",
             "viewer-v0.2.4",
             "client/v0.4.2",
+            "pa-verify 0.30.14",
             "pdks v0.3.0",
+            "plain-core",
+            "open-sim",
+            "open-pv",
+            "remote-eda",
+            "list-toolboxes",
+            "--profile core",
+            "-core",
+            "-full",
             "*-complete.tar.gz",
         ):
             self.assertIn(url, result["llms.txt"])
+        self.assertNotIn("install --mode auto --profile minimal", result["llms.txt"])
         self.assertNotIn("upcoming", result["llms.txt"].lower())
 
         org_readme = (ROOT / "docs/org-profile-readme.md").read_text(encoding="utf-8")
@@ -116,14 +128,21 @@ class TestPlainAnalogSite(unittest.TestCase):
         self.assertIn("stdcells/", org_readme)
         self.assertIn("pa-verify", org_readme)
         for token in (
+            "v0.1.0-20270101",
             "v0.3.4",
-            "viewer-v0.1.3",
+            "viewer-v0.1.4",
             "core-v0.7.1",
             "viewer-v0.7.2",
             "core-v0.2.4",
             "viewer-v0.2.4",
             "client/v0.4.2",
+            "pa-verify 0.30.14",
             "v0.3.0",
+            "plain-core",
+            "list-toolboxes",
+            "--profile core",
+            "-core",
+            "-full",
             "*-complete.tar.gz",
         ):
             self.assertIn(token, org_readme)
@@ -146,7 +165,7 @@ class TestPlainAnalogSite(unittest.TestCase):
             self.assertIn("ota_5t_rnl.svg", html)
             self.assertIn("ota_5t_laylark.png", html)
             self.assertIn("mock180", html)
-            self.assertIn("v0.1.0-20261231", html)
+            self.assertIn("v0.1.0-20270101", html)
             self.assertIn("project-template v0.1.0", html)
             self.assertIn("static.cloudflareinsights.com/beacon.min.js", html)
             self.assertIn("9351cee1c3704549b47f0a52f45201c4", html)
@@ -154,6 +173,13 @@ class TestPlainAnalogSite(unittest.TestCase):
             self.assertIn("DRC/LVS/PEX", html)
             self.assertIn("stdcells/", html)
             self.assertIn("8 PDKs", html)
+            self.assertIn("plain-core", html)
+            self.assertIn("--profile core", html)
+            self.assertIn("-core", html)
+            self.assertIn("-full", html)
+            self.assertIn("list-toolboxes", html)
+            self.assertNotIn("--profile minimal", html)
+            self.assertNotIn("minimal profile", html.lower())
             self.assertIn("tpl_1952bb5aed6aa41bb082e4be64954ba383cfc968", html)
             self.assertIn("ckt_91e786c2", html)
             self.assertIn("lay_08e772c6", html)
@@ -171,8 +197,11 @@ class TestPlainAnalogSite(unittest.TestCase):
                 "https://github.com/layout-lark/laylark",
                 "https://github.com/many-question/seancer",
                 "v0.3.4",
+                "viewer-v0.1.4",
                 "v0.7.1",
+                "viewer-v0.7.2",
                 "v0.2.4",
+                "viewer-v0.2.4",
                 "v0.4.2",
                 "v0.3.0",
             ):

@@ -107,7 +107,7 @@
 
       <div class="preview-note" role="note">
         <span class="preview-tag"><en>Preview · v0.1</en></span>
-        <p><en>Early public preview (<code>tools v0.1.0-20261231</code> · <code>pdks v0.3.0</code> · <code>project-template v0.1.0</code>). The 5T-OTA reference flow runs end-to-end, while CLI flags, schemas, and PDK layouts may still evolve before <code>v1.0</code>.</en></p>
+        <p><en>Early public preview (<code>tools v0.1.0-20270101</code> · <code>pdks v0.3.0</code> · <code>project-template v0.1.0</code>). The 5T-OTA reference flow runs end-to-end, while CLI flags, schemas, and PDK layouts may still evolve before <code>v1.0</code>.</en></p>
       </div>
 
       <div class="hero-facts">
@@ -140,7 +140,7 @@
               <span class="copy-label"><en>Copy</en></span>
             </button>
           </div>
-          <pre class="prompt-pre"><code class="prompt-code" id="prompt-install"><en>Fetch https://github.com/plain-analog/tools and follow INSTALL_FOR_AGENTS.md. Run `python bootstrap.py verify-manifest --json`, install the minimal profile with PATH and `install-skills` (plain-analog + sub-skills), then verify with `doctor --json` and `_tests/smoke_test.py --json`.</en></code></pre>
+          <pre class="prompt-pre"><code class="prompt-code" id="prompt-install"><en>Fetch https://github.com/plain-analog/tools and follow INSTALL_FOR_AGENTS.md. Run `python bootstrap.py verify-manifest --json` and `list-toolboxes --json`, install the `core` profile (or custom `--toolbox` subset) with PATH and `install-skills`, then verify with `doctor --json` and `_tests/smoke_test.py --json`.</en></code></pre>
         </article>
 
         <article class="prompt-card">
@@ -207,7 +207,7 @@
             <a class="repo-name" href="https://github.com/plain-analog/tools" rel="noopener">plain-analog/tools</a>
             <span class="repo-pill">plain-analog-tools/1</span>
           </div>
-          <p><en>Zero-binary Python installer, auto-PATH wrappers, agent skills, <code>ngspice 47</code>, unified <code>pa-verify</code> (DRC/LVS/PEX), and 3 optional desktop viewers in <code>--profile full</code>.</en></p>
+          <p><en>Zero-binary installer with 5 modular toolboxes (<code>plain-core</code>, <code>open-sim</code>, <code>open-pv</code>, <code>remote-eda</code>, <code>viewers</code>), <code>-core</code>/<code>-full</code> offline bundles, auto-PATH, and skills.</en></p>
           <div class="repo-links">
             <a href="https://github.com/plain-analog/tools/blob/main/INSTALL_FOR_AGENTS.md" rel="noopener">INSTALL_FOR_AGENTS.md</a>
             <a href="https://github.com/plain-analog/tools/blob/main/COMPATIBILITY.md" rel="noopener">COMPATIBILITY.md</a>
@@ -254,9 +254,9 @@
       <div class="formats-strip">
         <span class="formats-label"><en>Standalone formats:</en></span>
         <div class="formats-links">
-          <span class="fmt-chip"><a class="fmt-main" href="https://true-openaccess.github.io/toa" rel="noopener">TOA 0.3 <small>v0.3.4</small></a><a class="fmt-gh" href="https://github.com/true-openaccess/toa" rel="noopener" aria-label="TOA GitHub">GitHub ↗</a></span>
-          <span class="fmt-chip"><a class="fmt-main" href="https://rich-netlist.github.io/rnl/" rel="noopener">RNL 0.4 <small>v0.7.1</small></a><a class="fmt-gh" href="https://github.com/rich-netlist/rnl" rel="noopener" aria-label="RNL GitHub">GitHub ↗</a></span>
-          <span class="fmt-chip"><a class="fmt-main" href="https://layout-lark.github.io/laylark" rel="noopener">Laylark 0.2 <small>v0.2.4</small></a><a class="fmt-gh" href="https://github.com/layout-lark/laylark" rel="noopener" aria-label="Laylark GitHub">GitHub ↗</a></span>
+          <span class="fmt-chip"><a class="fmt-main" href="https://true-openaccess.github.io/toa" rel="noopener">TOA 0.3 <small>v0.3.4 · viewer-v0.1.4</small></a><a class="fmt-gh" href="https://github.com/true-openaccess/toa" rel="noopener" aria-label="TOA GitHub">GitHub ↗</a></span>
+          <span class="fmt-chip"><a class="fmt-main" href="https://rich-netlist.github.io/rnl/" rel="noopener">RNL 0.4 <small>v0.7.1 · viewer-v0.7.2</small></a><a class="fmt-gh" href="https://github.com/rich-netlist/rnl" rel="noopener" aria-label="RNL GitHub">GitHub ↗</a></span>
+          <span class="fmt-chip"><a class="fmt-main" href="https://layout-lark.github.io/laylark" rel="noopener">Laylark 0.2 <small>v0.2.4 · viewer-v0.2.4</small></a><a class="fmt-gh" href="https://github.com/layout-lark/laylark" rel="noopener" aria-label="Laylark GitHub">GitHub ↗</a></span>
           <span class="fmt-chip"><a class="fmt-main" href="https://many-question.github.io/seancer/" rel="noopener">Seancer <small>v0.4.2</small></a><a class="fmt-gh" href="https://github.com/many-question/seancer" rel="noopener" aria-label="Seancer GitHub">GitHub ↗</a></span>
         </div>
       </div>
@@ -277,7 +277,7 @@
             <button type="button" role="tab" id="tab-posix" aria-controls="panel-posix" aria-selected="true">Linux / macOS</button>
             <button type="button" role="tab" id="tab-win" aria-controls="panel-win" aria-selected="false" tabindex="-1">Windows PowerShell</button>
           </div>
-          <span class="qs-note"><en>Extracted offline bundles auto-detect on run — zero extra flags.</en></span>
+          <span class="qs-note"><en>Defaults to <code>--profile core</code> (headless); <code>lite</code>, <code>-core</code> &amp; <code>-full</code> bundles auto-detect.</en></span>
         </div>
 
         <div class="qs-panel" id="panel-posix" role="tabpanel" aria-labelledby="tab-posix">
@@ -292,7 +292,7 @@
               </div>
               <pre><code id="cmd-posix-1">git clone https://github.com/plain-analog/tools.git
 cd tools
-./install.sh
+./install.sh   # --profile core | --profile full | --toolbox
 . "$HOME/.plain-analog/env.sh"
 python3 bootstrap.py doctor --json</code></pre>
             </div>
@@ -327,7 +327,7 @@ python3 scripts/run_flow.py sim --lib examples/ota-5t-mock \
               </div>
               <pre><code id="cmd-win-1">git clone https://github.com/plain-analog/tools.git
 Set-Location tools
-.\install.ps1
+.\install.ps1  # -Profile core | -Profile full | -Toolbox
 . "$env:USERPROFILE\.plain-analog\env.ps1"
 python bootstrap.py doctor --json</code></pre>
             </div>
