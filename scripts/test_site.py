@@ -63,9 +63,9 @@ class TestPlainAnalogSite(unittest.TestCase):
         stale_versions = (
             "v0.3.3", "v0.3.1", "v0.3.0", "v0.7.0", "viewer-v0.7.1",
             "v0.2.2", "v0.4.1", "v0.2.1",
-            "viewer-v0.1.3", "0.1.3", "v0.1.0-20261231", "pa-verify 0.2.0",
+            "viewer-v0.1.3", "0.1.3", "v0.1.0-20261231", "v0.1.0-20270101.2", "pa-verify 0.2.0",
         )
-        stale_bare_tools_pat = re.compile(r"v0\.1\.0-20270101(?!\.2)")
+        stale_bare_tools_pat = re.compile(r"v0\.1\.0-20270101(?!\.3)")
         new_hashes = (
             "ifc_21cf1240c1bc6dc6a1df32c5a24e9cab84c349b6",
             "ckt_91e786c2c219a94c85650ac70f0899eeba6e737c",
@@ -96,7 +96,7 @@ class TestPlainAnalogSite(unittest.TestCase):
             "https://rich-netlist.github.io/rnl/",
             "https://layout-lark.github.io/laylark",
             "https://many-question.github.io/seancer/",
-            "v0.1.0-20270101.2",
+            "v0.1.0-20270101.3",
             "v0.3.4",
             "viewer-v0.1.4",
             "core-v0.7.1",
@@ -105,6 +105,7 @@ class TestPlainAnalogSite(unittest.TestCase):
             "viewer-v0.2.4",
             "client/v0.4.2",
             "pa-verify 0.30.14",
+            "pv-engine-v0.30.14-r2",
             "ngspice-osdi-v0.4.0",
             "psp103.osdi",
             "NGSPICE_OSDI_DIR",
@@ -115,7 +116,12 @@ class TestPlainAnalogSite(unittest.TestCase):
             "open-sim",
             "open-pv",
             "remote-eda",
+            "toolbox-adc",
+            "ADCToolbox",
+            "compatible.json",
+            "Analog Canvas",
             "list-toolboxes",
+            "list-compatible",
             "--profile core",
             "-core",
             "-full",
@@ -137,7 +143,7 @@ class TestPlainAnalogSite(unittest.TestCase):
         self.assertIn("stdcells/", org_readme)
         self.assertIn("pa-verify", org_readme)
         for token in (
-            "v0.1.0-20270101.2",
+            "v0.1.0-20270101.3",
             "v0.3.4",
             "viewer-v0.1.4",
             "core-v0.7.1",
@@ -146,12 +152,16 @@ class TestPlainAnalogSite(unittest.TestCase):
             "viewer-v0.2.4",
             "client/v0.4.2",
             "pa-verify 0.30.14",
+            "pv-engine-v0.30.14-r2",
             "ngspice-osdi-v0.4.0",
             "NGSPICE_OSDI_DIR",
             "v0.4.0",
             "ihp_sg13g2",
             "plain-core",
+            "toolbox-adc",
+            "compatible.json",
             "list-toolboxes",
+            "list-compatible",
             "--profile core",
             "-core",
             "-full",
@@ -179,7 +189,7 @@ class TestPlainAnalogSite(unittest.TestCase):
             self.assertIn("mock180", html)
             self.assertIn("ihp_sg13g2", html)
             self.assertIn("OSDI", html)
-            self.assertIn("v0.1.0-20270101.2", html)
+            self.assertIn("v0.1.0-20270101.3", html)
             self.assertIsNone(stale_bare_tools_pat.search(html))
             self.assertIn("project-template v0.1.0", html)
             self.assertIn("static.cloudflareinsights.com/beacon.min.js", html)
@@ -249,12 +259,13 @@ class TestPlainAnalogSite(unittest.TestCase):
             self.assertIn("index.html", eco)
             self.assertIn("9351cee1c3704549b47f0a52f45201c4", eco)
             for token in (
-                "v0.1.0-20270101.2", "pdks v0.4.0", "ngspice-osdi-v0.4.0", "OSDI",
-                "plain-core", "open-sim", "open-pv", "remote-eda", "viewers",
-                "toa", "rnl", "laylark", "ngspice", "pa-verify", "seancer",
-                "toa-viewer", "rnl-viewer", "laylark-viewer",
-                "0.3.4", "0.7.1", "0.2.4", "0.30.14", "0.4.2", "0.1.4", "0.7.2", "0.4.0",
-                "MIT", "BSD-3-Clause", "GPL-3.0-or-later", "Apache-2.0",
+                "v0.1.0-20270101.3", "pdks v0.4.0", "ngspice-osdi-v0.4.0", "OSDI",
+                "pv-engine-v0.30.14-r2",
+                "plain-core", "open-sim", "open-pv", "remote-eda", "viewers", "toolbox-adc",
+                "toa", "rnl", "laylark", "ngspice", "pa-verify", "seancer", "ADCToolbox",
+                "toa-viewer", "rnl-viewer", "laylark-viewer", "Analog Canvas",
+                "0.3.4", "0.7.1", "0.2.4", "0.30.14", "0.4.2", "0.1.4", "0.7.2", "0.9.4", "0.17.186", "0.4.0",
+                "MIT", "BSD-3-Clause", "GPL-3.0-or-later", "Apache-2.0", "AGPL-3.0-only",
                 "mock180", "mock130", "sky130A", "gf180mcuD", "ihp_sg13g2",
                 "https://github.com/KLayout/klayout",
                 "https://github.com/ted-team/openpdk",
@@ -262,8 +273,11 @@ class TestPlainAnalogSite(unittest.TestCase):
                 "https://github.com/google/gf180mcu-pdk",
                 "https://github.com/RTimothyEdwards/open_pdks",
                 "https://github.com/IHP-GmbH/IHP-Open-PDK",
-                "row-included", "row-coming-soon", "cat-group-row",
-                "Coming soon", "open-em", "toolbox-adc",
+                "https://github.com/Arcadia-1/ADCToolbox",
+                "https://github.com/cascode-ai/analog-canvas",
+                "https://github.com/plain-analog/tools/blob/main/compatible.json",
+                "row-included", "row-compatible", "row-coming-soon", "cat-group-row",
+                "Coming soon", "open-em",
                 "data-catalog-filters",
             ):
                 self.assertIn(token, eco, f"missing {token!r} in {code}/ecosystem.html")
@@ -274,9 +288,10 @@ class TestPlainAnalogSite(unittest.TestCase):
                 self.assertNotIn("plain-analog/tools", src_block)
                 self.assertNotIn("plain-analog/pdks", src_block)
             self.assertEqual(eco.count("roll-auto"), 8)
-            self.assertEqual(eco.count("roll-manual"), 6)
-            self.assertEqual(eco.count("row-compatible"), 0)
-            self.assertEqual(eco.count("row-coming-soon"), 2)
+            self.assertEqual(eco.count("roll-manual"), 7)
+            self.assertEqual(eco.count("row-compatible"), 1)
+            self.assertEqual(eco.count("roll-ext"), 1)
+            self.assertEqual(eco.count("row-coming-soon"), 1)
             self.assertNotIn("VACASK", eco)
             self.assertIn("ecosystem.html", result[f"{code}/index.html"])
 

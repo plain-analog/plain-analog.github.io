@@ -68,19 +68,19 @@
     <div class="wrap hero-in">
       <div class="hero-kicker-row">
         <div class="kicker"><en>Ecosystem Catalog</en></div>
-        <span class="status-pill">tools v0.1.0-20270101.2 · pdks v0.4.0</span>
+        <span class="status-pill">tools v0.1.0-20270101.3 · pdks v0.4.0</span>
       </div>
       <h1><en>Ecosystem <span class="accent">tools</span> &amp; open PDKs</en></h1>
-      <p class="hero-lead"><en>Domain-organized catalog of PlainAnalog's <strong>Included</strong> default tools (bundled in <code>plain-analog/tools</code>) and normalized open PDK packs. External <strong>Compatible</strong> tools are added here only after passing automated PlainAnalog interoperability CI.</en></p>
+      <p class="hero-lead"><en>Domain-organized catalog of PlainAnalog's <strong>Included</strong> default tools (in <code>plain-analog/tools</code>), CI-verified <strong>Compatible</strong> external tools (<code>compatible.json</code>), and normalized open PDK packs.</en></p>
 
       <div class="cat-stats">
         <div class="cat-stat">
-          <strong>9</strong>
+          <strong>10</strong>
           <span><en>Included tools &amp; viewers</en></span>
         </div>
         <div class="cat-stat">
-          <strong>5</strong>
-          <span><en>Toolboxes in manifest</en></span>
+          <strong>1</strong>
+          <span><en>CI-verified Compatible tool</en></span>
         </div>
         <div class="cat-stat">
           <strong>9</strong>
@@ -100,24 +100,25 @@
       <div class="sec-head">
         <div class="kicker"><en>01 · Tools by Functional Domain</en></div>
         <h2><en>Verified tools &amp; upcoming domains</en></h2>
-        <p class="sec-lead"><en>Highlighted rows mark mutually exclusive <strong>Included</strong> defaults shipped by <code>plain-analog/tools</code> (<code>core</code> / <code>full</code>). <strong>Compatible</strong> external tools appear only after passing automated PlainAnalog interop CI and are never bundled into <code>--profile full</code>.</en></p>
+        <p class="sec-lead"><en>Highlighted rows mark mutually exclusive <strong>Included</strong> defaults shipped or installed via <code>plain-analog/tools</code> (<code>core</code> / <code>full</code> / optional toolboxes). <strong>Compatible</strong> external tools appear only after passing automated PlainAnalog interop CI and are never bundled into <code>--profile full</code>.</en></p>
       </div>
 
       <div class="cat-legend">
         <span class="cat-legend-item">
           <span class="tier-pill tier-included"><en>Included</en></span>
-          <span><en>Official PlainAnalog default (bundled in <code>tools</code>; <code>Auto-rolling</code> tracks CI daily, <code>Manual</code> updates after review)</en></span>
+          <span><en>Official PlainAnalog default (managed by <code>tools</code>; <code>Auto-rolling</code> tracks CI daily, <code>Manual</code> updates after review)</en></span>
         </span>
         <span class="cat-legend-item">
           <span class="tier-pill tier-compatible"><en>Compatible</en></span>
-          <span><en>External plain-text / open-format tool — listed only after passing automated PlainAnalog interop CI (first candidate: <code>Analog Canvas</code> via RNL)</en></span>
+          <span><en>External plain-text / open-format tool verified by automated PlainAnalog interop CI (<code>compatible.json</code>, never bundled in <code>full</code>)</en></span>
         </span>
       </div>
 
       <div class="cat-toolbar">
         <div class="filter-pills" data-catalog-filters="tools-tbody" role="group" aria-label="<en>Filter tools by tier or domain</en>">
-          <button type="button" class="filter-pill" data-filter="all" aria-pressed="true"><en>All (9)</en></button>
-          <button type="button" class="filter-pill" data-filter="included" aria-pressed="false"><en>Included (9)</en></button>
+          <button type="button" class="filter-pill" data-filter="all" aria-pressed="true"><en>All (11)</en></button>
+          <button type="button" class="filter-pill" data-filter="included" aria-pressed="false"><en>Included (10)</en></button>
+          <button type="button" class="filter-pill" data-filter="compatible" aria-pressed="false"><en>Compatible (1)</en></button>
           <button type="button" class="filter-pill" data-filter="core" aria-pressed="false">profile: core (6)</button>
           <button type="button" class="filter-pill" data-filter="database" aria-pressed="false"><en>Database</en></button>
           <button type="button" class="filter-pill" data-filter="schematic" aria-pressed="false"><en>Schematic</en></button>
@@ -128,7 +129,7 @@
           <button type="button" class="filter-pill" data-filter="analysis" aria-pressed="false"><en>Analysis</en></button>
           <button type="button" class="filter-pill" data-filter="cloud-eda" aria-pressed="false"><en>Cloud EDA</en></button>
         </div>
-        <span class="cat-count" data-catalog-count="tools-tbody">9 / 9</span>
+        <span class="cat-count" data-catalog-count="tools-tbody">11 / 11</span>
       </div>
 
       <div class="cat-table-wrap">
@@ -243,6 +244,28 @@
               <td><span class="lic-pill lic-perm">MIT</span></td>
               <td class="role-cell"><en>Interactive desktop viewer for RNL schematics and TOA libraries</en></td>
             </tr>
+            <tr class="row-compatible" data-tier="compatible" data-cat="schematic" data-toolbox="external" data-profiles="external">
+              <td>
+                <div class="tool-cell">
+                  <span class="tool-name">Analog Canvas</span>
+                  <span class="tool-sub"><en>Manual schematic editor</en></span>
+                </div>
+              </td>
+              <td>
+                <div class="src-cell">
+                  <a href="https://github.com/cascode-ai/analog-canvas" rel="noopener">cascode-ai/analog-canvas ↗</a>
+                </div>
+              </td>
+              <td class="ver-cell">0.17.186<span class="ver-tag">mcp-v0.17.186</span><a class="roll-pill roll-ext" href="https://github.com/plain-analog/tools/blob/main/compatible.json" rel="noopener"><en>CI-verified</en> ↗</a></td>
+              <td>
+                <div class="scope-cell">
+                  <div class="scope-row"><span class="tier-pill tier-compatible"><en>Compatible</en></span></div>
+                  <span class="scope-meta"><en>External · RNL 0.4 CI-checked · not bundled</en></span>
+                </div>
+              </td>
+              <td><span class="lic-pill lic-copyleft">AGPL-3.0-only</span></td>
+              <td class="role-cell"><en>Optional interactive schematic editor with RNL 0.4 roundtrip I/O — for users who explicitly want manual GUI editing</en></td>
+            </tr>
 
             <!-- Domain: Layout -->
             <tr class="cat-group-row" data-group-header="layout">
@@ -353,7 +376,7 @@
                   <span class="src-note"><en>Zero-Qt headless engine &amp; wheels</en></span>
                 </div>
               </td>
-              <td class="ver-cell">0.30.14<span class="ver-tag">pv-engine-v0.30.14</span><span class="roll-pill roll-auto"><en>Auto-rolling</en></span></td>
+              <td class="ver-cell">0.30.14<span class="ver-tag">pv-engine-v0.30.14-r2</span><span class="roll-pill roll-auto"><en>Auto-rolling</en></span></td>
               <td>
                 <div class="scope-cell">
                   <div class="scope-row"><span class="tier-pill tier-included"><en>Included</en></span><span class="tb-tag tb-pv">open-pv</span></div>
@@ -368,13 +391,28 @@
             <tr class="cat-group-row" data-group-header="analysis">
               <td colspan="6"><en>Domain Analysis</en><span class="cat-group-sub"><en>Specialized AMS characterization &amp; calibration</en></span></td>
             </tr>
-            <tr class="row-coming-soon" data-placeholder-cat="analysis">
-              <td colspan="6">
-                <div class="coming-soon-cell">
-                  <span class="tier-pill tier-soon"><en>Coming soon</en></span>
-                  <span><en>Optional <code>Included</code> domain toolboxes onboarding — planned first addition: <code>toolbox-adc</code> (<code>ADCToolbox</code>) for ADC modeling, coherent FFT / ENOB / SNDR analysis, and calibration.</en></span>
+            <tr class="row-included" data-tier="included" data-cat="analysis" data-toolbox="toolbox-adc" data-profiles="toolbox-adc">
+              <td>
+                <div class="tool-cell">
+                  <span class="tool-name">ADCToolbox</span>
+                  <span class="tool-sub">pa-adc-python (venv)</span>
                 </div>
               </td>
+              <td>
+                <div class="src-cell">
+                  <a href="https://github.com/Arcadia-1/ADCToolbox" rel="noopener">Arcadia-1/ADCToolbox ↗</a>
+                  <a href="https://pypi.org/project/adctoolbox/" rel="noopener">PyPI adctoolbox ↗</a>
+                </div>
+              </td>
+              <td class="ver-cell">0.9.4<span class="ver-tag">v0.9.4</span><span class="roll-pill roll-manual"><en>Manual</en></span></td>
+              <td>
+                <div class="scope-cell">
+                  <div class="scope-row"><span class="tier-pill tier-included"><en>Included</en></span><span class="tb-tag tb-adc">toolbox-adc</span></div>
+                  <span class="scope-meta"><en>Optional · online venv (Py 3.10+) · +Skill</en></span>
+                </div>
+              </td>
+              <td><span class="lic-pill lic-perm">MIT</span></td>
+              <td class="role-cell"><en>ADC spectral metrics (ENOB, SNDR, SFDR, THD), sine fitting, INL/DNL &amp; bit-weight calibration with locked upstream Skill</en></td>
             </tr>
 
             <!-- Domain: Cloud EDA -->
@@ -580,18 +618,19 @@
 
         <article class="profile-card">
           <h3>--toolbox custom</h3>
-          <p><en>Mix any subset (required <code>plain-core</code> auto-included). Remote cluster users can skip local open engines and open PDKs (~40 MiB).</en></p>
-          <div class="profile-cmd">python bootstrap.py install --toolbox plain-core,remote-eda --pdk none</div>
+          <p><en>Mix any subset (required <code>plain-core</code> auto-included). Add optional online toolboxes like <code>--toolbox toolbox-adc</code> (managed Python 3.10+ venv), or skip local open engines (~40 MiB).</en></p>
+          <div class="profile-cmd">python bootstrap.py install --toolbox plain-core,toolbox-adc --pdk none</div>
         </article>
       </div>
 
       <div class="policy-box">
         <div>
           <strong><en>Upstream independence &amp; license boundary:</en></strong>
-          <span><en>PlainAnalog does not relicense or take ownership of included or compatible tools. Each functional slot ships one mutually exclusive <strong>Included</strong> default, while <strong>Compatible</strong> tools interoperate across open plain-text or CLI boundaries on demand. Full version pins, SHA-256 digests, and third-party notices live in <code>plain-analog/tools</code>.</en></span>
+          <span><en>PlainAnalog does not relicense or take ownership of included or compatible tools. Each functional slot ships one mutually exclusive <strong>Included</strong> default, while <strong>Compatible</strong> tools interoperate across open plain-text or CLI boundaries after passing automated CI. Full version pins, SHA-256 digests, and third-party notices live in <code>plain-analog/tools</code>.</en></span>
         </div>
         <div class="policy-links">
           <a href="https://github.com/plain-analog/tools/blob/main/manifest.json" rel="noopener">manifest.json ↗</a>
+          <a href="https://github.com/plain-analog/tools/blob/main/compatible.json" rel="noopener">compatible.json ↗</a>
           <a href="https://github.com/plain-analog/tools/blob/main/COMPATIBILITY.md" rel="noopener">COMPATIBILITY.md ↗</a>
           <a href="https://github.com/plain-analog/tools/blob/main/THIRD-PARTY-LICENSES.txt" rel="noopener">THIRD-PARTY-LICENSES.txt ↗</a>
           <a href="https://github.com/plain-analog/plain-analog.github.io/blob/main/docs/brand-and-badges.md" rel="noopener"><en>Brand &amp; Ecosystem Badges</en> ↗</a>
