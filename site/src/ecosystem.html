@@ -71,16 +71,16 @@
         <span class="status-pill">tools v0.1.0-20270101.2 · pdks v0.4.0</span>
       </div>
       <h1><en>Ecosystem <span class="accent">tools</span> &amp; open PDKs</en></h1>
-      <p class="hero-lead"><en>Domain-organized catalog of PlainAnalog's <strong>Included</strong> default tools (bundled in <code>plain-analog/tools</code>) alongside <strong>Compatible</strong> open, plain-text, native EDA tools you can adopt on demand — every project keeps its own upstream home and license.</en></p>
+      <p class="hero-lead"><en>Domain-organized catalog of PlainAnalog's <strong>Included</strong> default tools (bundled in <code>plain-analog/tools</code>) and normalized open PDK packs. External <strong>Compatible</strong> tools are added here only after passing automated PlainAnalog interoperability CI.</en></p>
 
       <div class="cat-stats">
         <div class="cat-stat">
           <strong>9</strong>
-          <span><en>Included default tools &amp; viewers</en></span>
+          <span><en>Included tools &amp; viewers</en></span>
         </div>
         <div class="cat-stat">
           <strong>5</strong>
-          <span><en>Compatible ecosystem tools</en></span>
+          <span><en>Toolboxes in manifest</en></span>
         </div>
         <div class="cat-stat">
           <strong>9</strong>
@@ -99,8 +99,8 @@
     <div class="wrap">
       <div class="sec-head">
         <div class="kicker"><en>01 · Tools by Functional Domain</en></div>
-        <h2><en>Included defaults &amp; compatible tools</en></h2>
-        <p class="sec-lead"><en>Highlighted rows mark mutually exclusive <strong>Included</strong> defaults shipped by <code>plain-analog/tools</code> (<code>core</code> / <code>full</code>). <strong>Compatible</strong> tools are external on-demand additions and are never bundled into <code>--profile full</code>.</en></p>
+        <h2><en>Verified tools &amp; upcoming domains</en></h2>
+        <p class="sec-lead"><en>Highlighted rows mark mutually exclusive <strong>Included</strong> defaults shipped by <code>plain-analog/tools</code> (<code>core</code> / <code>full</code>). <strong>Compatible</strong> external tools appear only after passing automated PlainAnalog interop CI and are never bundled into <code>--profile full</code>.</en></p>
       </div>
 
       <div class="cat-legend">
@@ -110,15 +110,14 @@
         </span>
         <span class="cat-legend-item">
           <span class="tier-pill tier-compatible"><en>Compatible</en></span>
-          <span><en>External plain-text / open-format tool fetched on demand (never bundled in <code>full</code>)</en></span>
+          <span><en>External plain-text / open-format tool — listed only after passing automated PlainAnalog interop CI (first candidate: <code>Analog Canvas</code> via RNL)</en></span>
         </span>
       </div>
 
       <div class="cat-toolbar">
         <div class="filter-pills" data-catalog-filters="tools-tbody" role="group" aria-label="<en>Filter tools by tier or domain</en>">
-          <button type="button" class="filter-pill" data-filter="all" aria-pressed="true"><en>All (14)</en></button>
+          <button type="button" class="filter-pill" data-filter="all" aria-pressed="true"><en>All (9)</en></button>
           <button type="button" class="filter-pill" data-filter="included" aria-pressed="false"><en>Included (9)</en></button>
-          <button type="button" class="filter-pill" data-filter="compatible" aria-pressed="false"><en>Compatible (5)</en></button>
           <button type="button" class="filter-pill" data-filter="core" aria-pressed="false">profile: core (6)</button>
           <button type="button" class="filter-pill" data-filter="database" aria-pressed="false"><en>Database</en></button>
           <button type="button" class="filter-pill" data-filter="schematic" aria-pressed="false"><en>Schematic</en></button>
@@ -129,7 +128,7 @@
           <button type="button" class="filter-pill" data-filter="analysis" aria-pressed="false"><en>Analysis</en></button>
           <button type="button" class="filter-pill" data-filter="cloud-eda" aria-pressed="false"><en>Cloud EDA</en></button>
         </div>
-        <span class="cat-count" data-catalog-count="tools-tbody">14 / 14</span>
+        <span class="cat-count" data-catalog-count="tools-tbody">9 / 9</span>
       </div>
 
       <div class="cat-table-wrap">
@@ -244,28 +243,6 @@
               <td><span class="lic-pill lic-perm">MIT</span></td>
               <td class="role-cell"><en>Interactive desktop viewer for RNL schematics and TOA libraries</en></td>
             </tr>
-            <tr class="row-compatible" data-tier="compatible" data-cat="schematic" data-toolbox="external" data-profiles="external">
-              <td>
-                <div class="tool-cell">
-                  <span class="tool-name">Analog Canvas</span>
-                  <span class="tool-sub"><en>Manual schematic editor</en></span>
-                </div>
-              </td>
-              <td>
-                <div class="src-cell">
-                  <a href="https://github.com/cascode-ai/analog-canvas" rel="noopener">cascode-ai/analog-canvas ↗</a>
-                </div>
-              </td>
-              <td class="ver-cell">0.17.186<span class="ver-tag">mcp-v0.17.186</span><span class="roll-pill roll-ext"><en>External</en></span></td>
-              <td>
-                <div class="scope-cell">
-                  <div class="scope-row"><span class="tier-pill tier-compatible"><en>Compatible</en></span></div>
-                  <span class="scope-meta"><en>On-demand · RNL import/export · not bundled</en></span>
-                </div>
-              </td>
-              <td><span class="lic-pill lic-copyleft">AGPL-3.0</span></td>
-              <td class="role-cell"><en>Optional interactive schematic editor with RNL I/O — for users who explicitly want manual GUI schematic editing</en></td>
-            </tr>
 
             <!-- Domain: Layout -->
             <tr class="cat-group-row" data-group-header="layout">
@@ -319,7 +296,7 @@
 
             <!-- Domain: Circuit Simulation -->
             <tr class="cat-group-row" data-group-header="circuit-sim">
-              <td colspan="6"><en>Circuit Simulation</en><span class="cat-group-sub"><en>Transistor-level SPICE, XSPICE, OSDI compact models &amp; RF periodic steady-state</en></span></td>
+              <td colspan="6"><en>Circuit Simulation</en><span class="cat-group-sub"><en>Transistor-level SPICE, XSPICE &amp; OSDI compact models</en></span></td>
             </tr>
             <tr class="row-included" data-tier="included" data-cat="circuit-sim" data-toolbox="open-sim" data-profiles="core full">
               <td>
@@ -344,78 +321,18 @@
               <td><span class="lic-pill lic-perm">BSD-3-Clause</span></td>
               <td class="role-cell"><en>Headless SPICE circuit simulator with XSPICE &amp; 4 bundled OSDI plugins (<code>psp103</code>, <code>psp103_nqs</code>, <code>r3_cmc</code>, <code>mosvar</code>)</en></td>
             </tr>
-            <tr class="row-compatible" data-tier="compatible" data-cat="circuit-sim" data-toolbox="external" data-profiles="external">
-              <td>
-                <div class="tool-cell">
-                  <span class="tool-name">VACASK</span>
-                  <span class="tool-sub"><en>RF / OSDI 0.5 SPICE</en></span>
-                </div>
-              </td>
-              <td>
-                <div class="src-cell">
-                  <a href="https://codeberg.org/arpadbuermen/VACASK" rel="noopener">arpadbuermen/VACASK ↗</a>
-                </div>
-              </td>
-              <td class="ver-cell">0.4<span class="ver-tag">_0.4</span><span class="roll-pill roll-ext"><en>External</en></span></td>
-              <td>
-                <div class="scope-cell">
-                  <div class="scope-row"><span class="tier-pill tier-compatible"><en>Compatible</en></span></div>
-                  <span class="scope-meta"><en>On-demand CLI · Win / Linux · not bundled</en></span>
-                </div>
-              </td>
-              <td><span class="lic-pill lic-copyleft">AGPL-3.0-or-later</span></td>
-              <td class="role-cell"><en>External analog/RF simulator adding PSS, HB, PAC, PNOISE &amp; OSDI 0.5 via clean CLI boundary</en></td>
-            </tr>
 
             <!-- Domain: EM Simulation -->
             <tr class="cat-group-row" data-group-header="em-sim">
               <td colspan="6"><en>EM Simulation</en><span class="cat-group-sub"><en>3D full-wave electromagnetic extraction &amp; S-parameter circuit synthesis</en></span></td>
             </tr>
-            <tr class="row-compatible" data-tier="compatible" data-cat="em-sim" data-toolbox="external" data-profiles="external">
-              <td>
-                <div class="tool-cell">
-                  <span class="tool-name">AWS Palace</span>
-                  <span class="tool-sub">palace-solver (3D FEM)</span>
+            <tr class="row-coming-soon" data-placeholder-cat="em-sim">
+              <td colspan="6">
+                <div class="coming-soon-cell">
+                  <span class="tier-pill tier-soon"><en>Coming soon</en></span>
+                  <span><en>Open 3D EM toolbox (<code>open-em</code>) in development — planned around <code>laylark-palace</code>, <code>AWS Palace</code>, and headless <code>snp2le</code>, alongside remote commercial EM via <code>seancer</code>. Listed once end-to-end PlainAnalog CI passes.</en></span>
                 </div>
               </td>
-              <td>
-                <div class="src-cell">
-                  <a href="https://github.com/awslabs/palace" rel="noopener">awslabs/palace ↗</a>
-                  <a href="https://pypi.org/project/palace-solver/" rel="noopener">PyPI palace-solver ↗</a>
-                </div>
-              </td>
-              <td class="ver-cell">0.20.0<span class="ver-tag">v0.20.0.post2</span><span class="roll-pill roll-ext"><en>External</en></span></td>
-              <td>
-                <div class="scope-cell">
-                  <div class="scope-row"><span class="tier-pill tier-compatible"><en>Compatible</en></span></div>
-                  <span class="scope-meta"><en>On-demand · Win / macOS-arm64 / Linux wheels</en></span>
-                </div>
-              </td>
-              <td><span class="lic-pill lic-perm">Apache-2.0</span></td>
-              <td class="role-cell"><en>Open 3D FEM full-wave EM solver for on-chip inductors, transformers &amp; RF passives (JSON + <code>.msh</code> → <code>.sNp</code>)</en></td>
-            </tr>
-            <tr class="row-compatible" data-tier="compatible" data-cat="em-sim" data-toolbox="external" data-profiles="external">
-              <td>
-                <div class="tool-cell">
-                  <span class="tool-name">snp2le</span>
-                  <span class="tool-sub"><en>S-param → SPICE</en></span>
-                </div>
-              </td>
-              <td>
-                <div class="src-cell">
-                  <a href="https://github.com/iic-jku/snp2le" rel="noopener">iic-jku/snp2le ↗</a>
-                  <a href="https://pypi.org/project/snp2le/" rel="noopener">PyPI snp2le ↗</a>
-                </div>
-              </td>
-              <td class="ver-cell">0.2.2<span class="ver-tag">pypi-0.2.2</span><span class="roll-pill roll-ext"><en>External</en></span></td>
-              <td>
-                <div class="scope-cell">
-                  <div class="scope-row"><span class="tier-pill tier-compatible"><en>Compatible</en></span></div>
-                  <span class="scope-meta"><en>On-demand Python · Win / macOS / Linux</en></span>
-                </div>
-              </td>
-              <td><span class="lic-pill lic-perm">Apache-2.0</span></td>
-              <td class="role-cell"><en>Synthesizes passive, thermal-noise-accurate <code>ngspice</code> lumped <code>.subckt</code> netlists from Touchstone <code>.sNp</code></en></td>
             </tr>
 
             <!-- Domain: Physical Verification -->
@@ -451,28 +368,13 @@
             <tr class="cat-group-row" data-group-header="analysis">
               <td colspan="6"><en>Domain Analysis</en><span class="cat-group-sub"><en>Specialized AMS characterization &amp; calibration</en></span></td>
             </tr>
-            <tr class="row-compatible" data-tier="compatible" data-cat="analysis" data-toolbox="external" data-profiles="external">
-              <td>
-                <div class="tool-cell">
-                  <span class="tool-name">ADCToolbox</span>
-                  <span class="tool-sub"><en>ADC analysis &amp; cal</en></span>
+            <tr class="row-coming-soon" data-placeholder-cat="analysis">
+              <td colspan="6">
+                <div class="coming-soon-cell">
+                  <span class="tier-pill tier-soon"><en>Coming soon</en></span>
+                  <span><en>Optional <code>Included</code> domain toolboxes onboarding — planned first addition: <code>toolbox-adc</code> (<code>ADCToolbox</code>) for ADC modeling, coherent FFT / ENOB / SNDR analysis, and calibration.</en></span>
                 </div>
               </td>
-              <td>
-                <div class="src-cell">
-                  <a href="https://github.com/Arcadia-1/ADCToolbox" rel="noopener">Arcadia-1/ADCToolbox ↗</a>
-                  <a href="https://pypi.org/project/adctoolbox/" rel="noopener">PyPI adctoolbox ↗</a>
-                </div>
-              </td>
-              <td class="ver-cell">0.9.4<span class="ver-tag">v0.9.4</span><span class="roll-pill roll-ext"><en>External</en></span></td>
-              <td>
-                <div class="scope-cell">
-                  <div class="scope-row"><span class="tier-pill tier-compatible"><en>Compatible</en></span></div>
-                  <span class="scope-meta"><en>On-demand pure wheel · Win / macOS / Linux</en></span>
-                </div>
-              </td>
-              <td><span class="lic-pill lic-perm">MIT</span></td>
-              <td class="role-cell"><en>ADC modeling, coherent FFT / ENOB / SNDR / SFDR / INL-DNL analysis &amp; bit-weight calibration</en></td>
             </tr>
 
             <!-- Domain: Cloud EDA -->

@@ -262,25 +262,22 @@ class TestPlainAnalogSite(unittest.TestCase):
                 "https://github.com/google/gf180mcu-pdk",
                 "https://github.com/RTimothyEdwards/open_pdks",
                 "https://github.com/IHP-GmbH/IHP-Open-PDK",
-                "https://github.com/cascode-ai/analog-canvas",
-                "https://codeberg.org/arpadbuermen/VACASK",
-                "https://github.com/awslabs/palace",
-                "https://github.com/iic-jku/snp2le",
-                "https://github.com/Arcadia-1/ADCToolbox",
-                "row-included", "row-compatible", "cat-group-row",
+                "row-included", "row-coming-soon", "cat-group-row",
+                "Coming soon", "open-em", "toolbox-adc",
                 "data-catalog-filters",
             ):
                 self.assertIn(token, eco, f"missing {token!r} in {code}/ecosystem.html")
-            included_rows = "\n".join(re.findall(r'<tr class="row-included".*?</tr>', eco, re.S))
             for old_ver in stale_versions:
-                self.assertNotIn(old_ver, included_rows, f"stale {old_ver!r} in included rows of {code}/ecosystem.html")
+                self.assertNotIn(old_ver, eco, f"stale {old_ver!r} in {code}/ecosystem.html")
             self.assertIsNone(stale_bare_tools_pat.search(eco))
             for src_block in re.findall(r'<div class="src-cell">(.*?)</div>', eco, re.S):
                 self.assertNotIn("plain-analog/tools", src_block)
                 self.assertNotIn("plain-analog/pdks", src_block)
             self.assertEqual(eco.count("roll-auto"), 8)
             self.assertEqual(eco.count("roll-manual"), 6)
-            self.assertEqual(eco.count("roll-ext"), 5)
+            self.assertEqual(eco.count("row-compatible"), 0)
+            self.assertEqual(eco.count("row-coming-soon"), 2)
+            self.assertNotIn("VACASK", eco)
             self.assertIn("ecosystem.html", result[f"{code}/index.html"])
 
         self.assertIn("ecosystem.html", result["llms.txt"])

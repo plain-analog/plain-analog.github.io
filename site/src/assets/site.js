@@ -136,6 +136,7 @@
       var tbody = document.getElementById(targetId);
       if (!tbody) return;
       var rows = $$('tr[data-tier]', tbody);
+      var placeholderRows = $$('tr[data-placeholder-cat]', tbody);
       var groupRows = $$('tr[data-group-header]', tbody);
       var buttons = $$('[data-filter]', group);
       var counter = document.querySelector('[data-catalog-count="' + targetId + '"]');
@@ -153,6 +154,12 @@
             shown += 1;
             if (cat) visibleByCat[cat] = (visibleByCat[cat] || 0) + 1;
           }
+        });
+        placeholderRows.forEach(function (row) {
+          var cat = row.getAttribute('data-placeholder-cat') || '';
+          var match = val === 'all' || cat === val;
+          row.hidden = !match;
+          if (match && cat) visibleByCat[cat] = (visibleByCat[cat] || 0) + 1;
         });
         groupRows.forEach(function (hdr) {
           var cat = hdr.getAttribute('data-group-header') || '';
