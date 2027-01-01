@@ -135,17 +135,28 @@
       var targetId = group.getAttribute('data-catalog-filters');
       var tbody = document.getElementById(targetId);
       if (!tbody) return;
-      var rows = $$('tr[data-toolbox]', tbody);
+      var rows = $$('tr[data-tier]', tbody);
+      var groupRows = $$('tr[data-group-header]', tbody);
       var buttons = $$('[data-filter]', group);
       var counter = document.querySelector('[data-catalog-count="' + targetId + '"]');
       function apply(val) {
         var shown = 0;
+        var visibleByCat = {};
         rows.forEach(function (row) {
+          var tier = row.getAttribute('data-tier') || '';
+          var cat = row.getAttribute('data-cat') || '';
           var tb = row.getAttribute('data-toolbox') || '';
           var profiles = (row.getAttribute('data-profiles') || '').split(/\s+/);
-          var match = val === 'all' || tb === val || profiles.indexOf(val) !== -1;
+          var match = val === 'all' || tier === val || cat === val || tb === val || profiles.indexOf(val) !== -1;
           row.hidden = !match;
-          if (match) shown += 1;
+          if (match) {
+            shown += 1;
+            if (cat) visibleByCat[cat] = (visibleByCat[cat] || 0) + 1;
+          }
+        });
+        groupRows.forEach(function (hdr) {
+          var cat = hdr.getAttribute('data-group-header') || '';
+          hdr.hidden = !visibleByCat[cat];
         });
         buttons.forEach(function (btn) {
           btn.setAttribute('aria-pressed', btn.getAttribute('data-filter') === val ? 'true' : 'false');

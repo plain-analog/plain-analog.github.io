@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#07090d">
 <title><en>Ecosystem Tools &amp; PDK Catalog — PlainAnalog</en></title>
-<meta name="description" content="<en>Complete catalog of pinned upstream tools, headless engines, optional desktop viewers, and open PDK packs currently included in PlainAnalog.</en>">
+<meta name="description" content="<en>Domain-organized catalog of PlainAnalog included tools, compatible open EDA tools, and normalized open PDK packs.</en>">
 {{alternates}}
 {{canonical}}
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=2">
@@ -70,50 +70,66 @@
         <div class="kicker"><en>Ecosystem Catalog</en></div>
         <span class="status-pill">tools v0.1.0-20270101.2 · pdks v0.4.0</span>
       </div>
-      <h1><en>Included <span class="accent">tools</span> &amp; open PDKs</en></h1>
-      <p class="hero-lead"><en>Pinned upstream CLIs, headless execution engines, optional desktop viewers, and normalized PDK packs currently shipped in <code>plain-analog/tools</code> (<code>plain-analog-tools/1</code>) — every tool keeps its own upstream home and license.</en></p>
+      <h1><en>Ecosystem <span class="accent">tools</span> &amp; open PDKs</en></h1>
+      <p class="hero-lead"><en>Domain-organized catalog of PlainAnalog's <strong>Included</strong> default tools (bundled in <code>plain-analog/tools</code>) alongside <strong>Compatible</strong> open, plain-text, native EDA tools you can adopt on demand — every project keeps its own upstream home and license.</en></p>
 
       <div class="cat-stats">
         <div class="cat-stat">
           <strong>9</strong>
-          <span><en>Included tools &amp; viewers</en></span>
+          <span><en>Included default tools &amp; viewers</en></span>
         </div>
         <div class="cat-stat">
           <strong>5</strong>
-          <span><en>Modular toolboxes</en></span>
+          <span><en>Compatible ecosystem tools</en></span>
         </div>
         <div class="cat-stat">
           <strong>9</strong>
           <span><en>Normalized open PDKs</en></span>
         </div>
         <div class="cat-stat">
-          <strong>5 OS</strong>
-          <span>Win x64 · Linux x64/arm64 · macOS</span>
+          <strong>8</strong>
+          <span><en>Functional EDA domains</en></span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 01 · Included Tools Table -->
+  <!-- 01 · Domain-Organized Tools Table -->
   <section class="section section-alt" id="tools">
     <div class="wrap">
       <div class="sec-head">
-        <div class="kicker"><en>01 · Tools &amp; Engines</en></div>
-        <h2><en>Currently included tools</en></h2>
-        <p class="sec-lead"><en>Filter by toolbox or preset profile. Tools marked <code>Auto-rolling</code> track latest stable upstream releases daily via CI; <code>Manual</code> pins are upgraded after manual review.</en></p>
+        <div class="kicker"><en>01 · Tools by Functional Domain</en></div>
+        <h2><en>Included defaults &amp; compatible tools</en></h2>
+        <p class="sec-lead"><en>Highlighted rows mark mutually exclusive <strong>Included</strong> defaults shipped by <code>plain-analog/tools</code> (<code>core</code> / <code>full</code>). <strong>Compatible</strong> tools are external on-demand additions and are never bundled into <code>--profile full</code>.</en></p>
+      </div>
+
+      <div class="cat-legend">
+        <span class="cat-legend-item">
+          <span class="tier-pill tier-included"><en>Included</en></span>
+          <span><en>Official PlainAnalog default (bundled in <code>tools</code>; <code>Auto-rolling</code> tracks CI daily, <code>Manual</code> updates after review)</en></span>
+        </span>
+        <span class="cat-legend-item">
+          <span class="tier-pill tier-compatible"><en>Compatible</en></span>
+          <span><en>External plain-text / open-format tool fetched on demand (never bundled in <code>full</code>)</en></span>
+        </span>
       </div>
 
       <div class="cat-toolbar">
-        <div class="filter-pills" data-catalog-filters="tools-tbody" role="group" aria-label="<en>Filter tools by toolbox</en>">
-          <button type="button" class="filter-pill" data-filter="all" aria-pressed="true"><en>All (9)</en></button>
+        <div class="filter-pills" data-catalog-filters="tools-tbody" role="group" aria-label="<en>Filter tools by tier or domain</en>">
+          <button type="button" class="filter-pill" data-filter="all" aria-pressed="true"><en>All (14)</en></button>
+          <button type="button" class="filter-pill" data-filter="included" aria-pressed="false"><en>Included (9)</en></button>
+          <button type="button" class="filter-pill" data-filter="compatible" aria-pressed="false"><en>Compatible (5)</en></button>
           <button type="button" class="filter-pill" data-filter="core" aria-pressed="false">profile: core (6)</button>
-          <button type="button" class="filter-pill" data-filter="plain-core" aria-pressed="false">plain-core (3)</button>
-          <button type="button" class="filter-pill" data-filter="open-sim" aria-pressed="false">open-sim (1)</button>
-          <button type="button" class="filter-pill" data-filter="open-pv" aria-pressed="false">open-pv (1)</button>
-          <button type="button" class="filter-pill" data-filter="remote-eda" aria-pressed="false">remote-eda (1)</button>
-          <button type="button" class="filter-pill" data-filter="viewers" aria-pressed="false">viewers (3)</button>
+          <button type="button" class="filter-pill" data-filter="database" aria-pressed="false"><en>Database</en></button>
+          <button type="button" class="filter-pill" data-filter="schematic" aria-pressed="false"><en>Schematic</en></button>
+          <button type="button" class="filter-pill" data-filter="layout" aria-pressed="false"><en>Layout</en></button>
+          <button type="button" class="filter-pill" data-filter="circuit-sim" aria-pressed="false"><en>Circuit Sim</en></button>
+          <button type="button" class="filter-pill" data-filter="em-sim" aria-pressed="false"><en>EM Sim</en></button>
+          <button type="button" class="filter-pill" data-filter="pv" aria-pressed="false"><en>Physical Verification</en></button>
+          <button type="button" class="filter-pill" data-filter="analysis" aria-pressed="false"><en>Analysis</en></button>
+          <button type="button" class="filter-pill" data-filter="cloud-eda" aria-pressed="false"><en>Cloud EDA</en></button>
         </div>
-        <span class="cat-count" data-catalog-count="tools-tbody">9 / 9</span>
+        <span class="cat-count" data-catalog-count="tools-tbody">14 / 14</span>
       </div>
 
       <div class="cat-table-wrap">
@@ -123,13 +139,17 @@
               <th><en>Tool</en></th>
               <th><en>Upstream Source</en></th>
               <th><en>Version</en></th>
-              <th><en>Toolbox / Install Scope</en></th>
+              <th><en>Status / Toolbox / Scope</en></th>
               <th><en>License</en></th>
               <th><en>Summary</en></th>
             </tr>
           </thead>
           <tbody id="tools-tbody">
-            <tr data-toolbox="plain-core" data-profiles="core full">
+            <!-- Domain: Database -->
+            <tr class="cat-group-row" data-group-header="database">
+              <td colspan="6"><en>Database</en><span class="cat-group-sub"><en>Circuit object model, sealing &amp; evidence ledger</en></span></td>
+            </tr>
+            <tr class="row-included" data-tier="included" data-cat="database" data-toolbox="plain-core" data-profiles="core full">
               <td>
                 <div class="tool-cell">
                   <span class="tool-name">toa</span>
@@ -145,15 +165,41 @@
               <td class="ver-cell">0.3.4<span class="ver-tag">v0.3.4</span><span class="roll-pill roll-auto"><en>Auto-rolling</en></span></td>
               <td>
                 <div class="scope-cell">
-                  <div class="scope-row"><span class="tb-tag tb-core">plain-core</span></div>
+                  <div class="scope-row"><span class="tier-pill tier-included"><en>Included</en></span><span class="tb-tag tb-core">plain-core</span></div>
                   <span class="scope-meta"><en>Required · <code>core</code>, <code>full</code> · 5 OS</en></span>
                 </div>
               </td>
               <td><span class="lic-pill lic-perm">MIT</span></td>
               <td class="role-cell"><en>Circuit object model, sealing, netlist assembly &amp; evidence ledger</en></td>
             </tr>
+            <tr class="row-included" data-tier="included" data-cat="database" data-toolbox="viewers" data-profiles="full">
+              <td>
+                <div class="tool-cell">
+                  <span class="tool-name">toa-viewer</span>
+                  <span class="tool-sub"><en>Desktop GUI</en></span>
+                </div>
+              </td>
+              <td>
+                <div class="src-cell">
+                  <a href="https://github.com/true-openaccess/toa" rel="noopener">true-openaccess/toa ↗</a>
+                </div>
+              </td>
+              <td class="ver-cell">0.1.4<span class="ver-tag">viewer-v0.1.4</span><span class="roll-pill roll-auto"><en>Auto-rolling</en></span></td>
+              <td>
+                <div class="scope-cell">
+                  <div class="scope-row"><span class="tier-pill tier-included"><en>Included</en></span><span class="tb-tag tb-viewers">viewers</span></div>
+                  <span class="scope-meta"><en>Optional · <code>full</code> only · 4 OS (no arm64 Linux)</en></span>
+                </div>
+              </td>
+              <td><span class="lic-pill lic-perm">MIT</span></td>
+              <td class="role-cell"><en>Interactive desktop browser for TOA libraries, schematics, layouts &amp; evidence</en></td>
+            </tr>
 
-            <tr data-toolbox="plain-core" data-profiles="core full">
+            <!-- Domain: Schematic -->
+            <tr class="cat-group-row" data-group-header="schematic">
+              <td colspan="6"><en>Schematic</en><span class="cat-group-sub"><en>Plain-text schematic annotations, viewers &amp; optional manual editing</en></span></td>
+            </tr>
+            <tr class="row-included" data-tier="included" data-cat="schematic" data-toolbox="plain-core" data-profiles="core full">
               <td>
                 <div class="tool-cell">
                   <span class="tool-name">rnl</span>
@@ -169,15 +215,63 @@
               <td class="ver-cell">0.7.1<span class="ver-tag">core-v0.7.1</span><span class="roll-pill roll-auto"><en>Auto-rolling</en></span></td>
               <td>
                 <div class="scope-cell">
-                  <div class="scope-row"><span class="tb-tag tb-core">plain-core</span></div>
+                  <div class="scope-row"><span class="tier-pill tier-included"><en>Included</en></span><span class="tb-tag tb-core">plain-core</span></div>
                   <span class="scope-meta"><en>Required · <code>core</code>, <code>full</code> · 4 OS (+arm64 override)</en></span>
                 </div>
               </td>
               <td><span class="lic-pill lic-perm">MIT</span></td>
               <td class="role-cell"><en>Plain-text schematic annotations embedded inside SPICE/Spectre netlists</en></td>
             </tr>
+            <tr class="row-included" data-tier="included" data-cat="schematic" data-toolbox="viewers" data-profiles="full">
+              <td>
+                <div class="tool-cell">
+                  <span class="tool-name">rnl-viewer</span>
+                  <span class="tool-sub"><en>Desktop GUI</en></span>
+                </div>
+              </td>
+              <td>
+                <div class="src-cell">
+                  <a href="https://github.com/rich-netlist/rnl" rel="noopener">rich-netlist/rnl ↗</a>
+                </div>
+              </td>
+              <td class="ver-cell">0.7.2<span class="ver-tag">viewer-v0.7.2</span><span class="roll-pill roll-auto"><en>Auto-rolling</en></span></td>
+              <td>
+                <div class="scope-cell">
+                  <div class="scope-row"><span class="tier-pill tier-included"><en>Included</en></span><span class="tb-tag tb-viewers">viewers</span></div>
+                  <span class="scope-meta"><en>Optional · <code>full</code> only · 4 OS (no arm64 Linux)</en></span>
+                </div>
+              </td>
+              <td><span class="lic-pill lic-perm">MIT</span></td>
+              <td class="role-cell"><en>Interactive desktop viewer for RNL schematics and TOA libraries</en></td>
+            </tr>
+            <tr class="row-compatible" data-tier="compatible" data-cat="schematic" data-toolbox="external" data-profiles="external">
+              <td>
+                <div class="tool-cell">
+                  <span class="tool-name">Analog Canvas</span>
+                  <span class="tool-sub"><en>Manual schematic editor</en></span>
+                </div>
+              </td>
+              <td>
+                <div class="src-cell">
+                  <a href="https://github.com/cascode-ai/analog-canvas" rel="noopener">cascode-ai/analog-canvas ↗</a>
+                </div>
+              </td>
+              <td class="ver-cell">0.17.186<span class="ver-tag">mcp-v0.17.186</span><span class="roll-pill roll-ext"><en>External</en></span></td>
+              <td>
+                <div class="scope-cell">
+                  <div class="scope-row"><span class="tier-pill tier-compatible"><en>Compatible</en></span></div>
+                  <span class="scope-meta"><en>On-demand · RNL import/export · not bundled</en></span>
+                </div>
+              </td>
+              <td><span class="lic-pill lic-copyleft">AGPL-3.0</span></td>
+              <td class="role-cell"><en>Optional interactive schematic editor with RNL I/O — for users who explicitly want manual GUI schematic editing</en></td>
+            </tr>
 
-            <tr data-toolbox="plain-core" data-profiles="core full">
+            <!-- Domain: Layout -->
+            <tr class="cat-group-row" data-group-header="layout">
+              <td colspan="6"><en>Layout</en><span class="cat-group-sub"><en>Procedural AMS layout generation, assertions &amp; GDSII inspection</en></span></td>
+            </tr>
+            <tr class="row-included" data-tier="included" data-cat="layout" data-toolbox="plain-core" data-profiles="core full">
               <td>
                 <div class="tool-cell">
                   <span class="tool-name">laylark</span>
@@ -193,15 +287,41 @@
               <td class="ver-cell">0.2.4<span class="ver-tag">core-v0.2.4</span><span class="roll-pill roll-auto"><en>Auto-rolling</en></span></td>
               <td>
                 <div class="scope-cell">
-                  <div class="scope-row"><span class="tb-tag tb-core">plain-core</span></div>
+                  <div class="scope-row"><span class="tier-pill tier-included"><en>Included</en></span><span class="tb-tag tb-core">plain-core</span></div>
                   <span class="scope-meta"><en>Required · <code>core</code>, <code>full</code> · 4 OS (+arm64 override)</en></span>
                 </div>
               </td>
               <td><span class="lic-pill lic-perm">MIT</span></td>
               <td class="role-cell"><en>Procedural AMS layout language (<code>.lyk</code> → GDSII) &amp; design assertions</en></td>
             </tr>
+            <tr class="row-included" data-tier="included" data-cat="layout" data-toolbox="viewers" data-profiles="full">
+              <td>
+                <div class="tool-cell">
+                  <span class="tool-name">laylark-viewer</span>
+                  <span class="tool-sub"><en>Desktop GUI</en></span>
+                </div>
+              </td>
+              <td>
+                <div class="src-cell">
+                  <a href="https://github.com/layout-lark/laylark" rel="noopener">layout-lark/laylark ↗</a>
+                </div>
+              </td>
+              <td class="ver-cell">0.2.4<span class="ver-tag">viewer-v0.2.4</span><span class="roll-pill roll-auto"><en>Auto-rolling</en></span></td>
+              <td>
+                <div class="scope-cell">
+                  <div class="scope-row"><span class="tier-pill tier-included"><en>Included</en></span><span class="tb-tag tb-viewers">viewers</span></div>
+                  <span class="scope-meta"><en>Optional · <code>full</code> only · 4 OS (no arm64 Linux)</en></span>
+                </div>
+              </td>
+              <td><span class="lic-pill lic-perm">MIT</span></td>
+              <td class="role-cell"><en>Interactive desktop viewer for Laylark <code>.lyk</code> layouts &amp; GDSII inspection</en></td>
+            </tr>
 
-            <tr data-toolbox="open-sim" data-profiles="core full">
+            <!-- Domain: Circuit Simulation -->
+            <tr class="cat-group-row" data-group-header="circuit-sim">
+              <td colspan="6"><en>Circuit Simulation</en><span class="cat-group-sub"><en>Transistor-level SPICE, XSPICE, OSDI compact models &amp; RF periodic steady-state</en></span></td>
+            </tr>
+            <tr class="row-included" data-tier="included" data-cat="circuit-sim" data-toolbox="open-sim" data-profiles="core full">
               <td>
                 <div class="tool-cell">
                   <span class="tool-name">ngspice</span>
@@ -217,15 +337,92 @@
               <td class="ver-cell">47<span class="ver-tag">ngspice-47</span><span class="ver-tag">ngspice-osdi-v0.4.0</span><span class="roll-pill roll-manual"><en>Manual</en></span></td>
               <td>
                 <div class="scope-cell">
-                  <div class="scope-row"><span class="tb-tag tb-sim">open-sim</span></div>
+                  <div class="scope-row"><span class="tier-pill tier-included"><en>Included</en></span><span class="tb-tag tb-sim">open-sim</span></div>
                   <span class="scope-meta"><en>Default · <code>core</code>, <code>full</code> · 5 OS (optional)</en></span>
                 </div>
               </td>
               <td><span class="lic-pill lic-perm">BSD-3-Clause</span></td>
               <td class="role-cell"><en>Headless SPICE circuit simulator with XSPICE &amp; 4 bundled OSDI plugins (<code>psp103</code>, <code>psp103_nqs</code>, <code>r3_cmc</code>, <code>mosvar</code>)</en></td>
             </tr>
+            <tr class="row-compatible" data-tier="compatible" data-cat="circuit-sim" data-toolbox="external" data-profiles="external">
+              <td>
+                <div class="tool-cell">
+                  <span class="tool-name">VACASK</span>
+                  <span class="tool-sub"><en>RF / OSDI 0.5 SPICE</en></span>
+                </div>
+              </td>
+              <td>
+                <div class="src-cell">
+                  <a href="https://codeberg.org/arpadbuermen/VACASK" rel="noopener">arpadbuermen/VACASK ↗</a>
+                </div>
+              </td>
+              <td class="ver-cell">0.4<span class="ver-tag">_0.4</span><span class="roll-pill roll-ext"><en>External</en></span></td>
+              <td>
+                <div class="scope-cell">
+                  <div class="scope-row"><span class="tier-pill tier-compatible"><en>Compatible</en></span></div>
+                  <span class="scope-meta"><en>On-demand CLI · Win / Linux · not bundled</en></span>
+                </div>
+              </td>
+              <td><span class="lic-pill lic-copyleft">AGPL-3.0-or-later</span></td>
+              <td class="role-cell"><en>External analog/RF simulator adding PSS, HB, PAC, PNOISE &amp; OSDI 0.5 via clean CLI boundary</en></td>
+            </tr>
 
-            <tr data-toolbox="open-pv" data-profiles="core full">
+            <!-- Domain: EM Simulation -->
+            <tr class="cat-group-row" data-group-header="em-sim">
+              <td colspan="6"><en>EM Simulation</en><span class="cat-group-sub"><en>3D full-wave electromagnetic extraction &amp; S-parameter circuit synthesis</en></span></td>
+            </tr>
+            <tr class="row-compatible" data-tier="compatible" data-cat="em-sim" data-toolbox="external" data-profiles="external">
+              <td>
+                <div class="tool-cell">
+                  <span class="tool-name">AWS Palace</span>
+                  <span class="tool-sub">palace-solver (3D FEM)</span>
+                </div>
+              </td>
+              <td>
+                <div class="src-cell">
+                  <a href="https://github.com/awslabs/palace" rel="noopener">awslabs/palace ↗</a>
+                  <a href="https://pypi.org/project/palace-solver/" rel="noopener">PyPI palace-solver ↗</a>
+                </div>
+              </td>
+              <td class="ver-cell">0.20.0<span class="ver-tag">v0.20.0.post2</span><span class="roll-pill roll-ext"><en>External</en></span></td>
+              <td>
+                <div class="scope-cell">
+                  <div class="scope-row"><span class="tier-pill tier-compatible"><en>Compatible</en></span></div>
+                  <span class="scope-meta"><en>On-demand · Win / macOS-arm64 / Linux wheels</en></span>
+                </div>
+              </td>
+              <td><span class="lic-pill lic-perm">Apache-2.0</span></td>
+              <td class="role-cell"><en>Open 3D FEM full-wave EM solver for on-chip inductors, transformers &amp; RF passives (JSON + <code>.msh</code> → <code>.sNp</code>)</en></td>
+            </tr>
+            <tr class="row-compatible" data-tier="compatible" data-cat="em-sim" data-toolbox="external" data-profiles="external">
+              <td>
+                <div class="tool-cell">
+                  <span class="tool-name">snp2le</span>
+                  <span class="tool-sub"><en>S-param → SPICE</en></span>
+                </div>
+              </td>
+              <td>
+                <div class="src-cell">
+                  <a href="https://github.com/iic-jku/snp2le" rel="noopener">iic-jku/snp2le ↗</a>
+                  <a href="https://pypi.org/project/snp2le/" rel="noopener">PyPI snp2le ↗</a>
+                </div>
+              </td>
+              <td class="ver-cell">0.2.2<span class="ver-tag">pypi-0.2.2</span><span class="roll-pill roll-ext"><en>External</en></span></td>
+              <td>
+                <div class="scope-cell">
+                  <div class="scope-row"><span class="tier-pill tier-compatible"><en>Compatible</en></span></div>
+                  <span class="scope-meta"><en>On-demand Python · Win / macOS / Linux</en></span>
+                </div>
+              </td>
+              <td><span class="lic-pill lic-perm">Apache-2.0</span></td>
+              <td class="role-cell"><en>Synthesizes passive, thermal-noise-accurate <code>ngspice</code> lumped <code>.subckt</code> netlists from Touchstone <code>.sNp</code></en></td>
+            </tr>
+
+            <!-- Domain: Physical Verification -->
+            <tr class="cat-group-row" data-group-header="pv">
+              <td colspan="6"><en>Physical Verification</en><span class="cat-group-sub"><en>Headless DRC, LVS &amp; 2.5D RC parasitic extraction</en></span></td>
+            </tr>
+            <tr class="row-included" data-tier="included" data-cat="pv" data-toolbox="open-pv" data-profiles="core full">
               <td>
                 <div class="tool-cell">
                   <span class="tool-name">pa-verify</span>
@@ -242,7 +439,7 @@
               <td class="ver-cell">0.30.14<span class="ver-tag">pv-engine-v0.30.14</span><span class="roll-pill roll-auto"><en>Auto-rolling</en></span></td>
               <td>
                 <div class="scope-cell">
-                  <div class="scope-row"><span class="tb-tag tb-pv">open-pv</span></div>
+                  <div class="scope-row"><span class="tier-pill tier-included"><en>Included</en></span><span class="tb-tag tb-pv">open-pv</span></div>
                   <span class="scope-meta"><en>Default · <code>core</code>, <code>full</code> · 5 OS (swappable)</en></span>
                 </div>
               </td>
@@ -250,7 +447,39 @@
               <td class="role-cell"><en>Unified read-only headless DRC, LVS &amp; 2.5D RC PEX runner (zero GUI/Magic)</en></td>
             </tr>
 
-            <tr data-toolbox="remote-eda" data-profiles="core full">
+            <!-- Domain: Analysis -->
+            <tr class="cat-group-row" data-group-header="analysis">
+              <td colspan="6"><en>Domain Analysis</en><span class="cat-group-sub"><en>Specialized AMS characterization &amp; calibration</en></span></td>
+            </tr>
+            <tr class="row-compatible" data-tier="compatible" data-cat="analysis" data-toolbox="external" data-profiles="external">
+              <td>
+                <div class="tool-cell">
+                  <span class="tool-name">ADCToolbox</span>
+                  <span class="tool-sub"><en>ADC analysis &amp; cal</en></span>
+                </div>
+              </td>
+              <td>
+                <div class="src-cell">
+                  <a href="https://github.com/Arcadia-1/ADCToolbox" rel="noopener">Arcadia-1/ADCToolbox ↗</a>
+                  <a href="https://pypi.org/project/adctoolbox/" rel="noopener">PyPI adctoolbox ↗</a>
+                </div>
+              </td>
+              <td class="ver-cell">0.9.4<span class="ver-tag">v0.9.4</span><span class="roll-pill roll-ext"><en>External</en></span></td>
+              <td>
+                <div class="scope-cell">
+                  <div class="scope-row"><span class="tier-pill tier-compatible"><en>Compatible</en></span></div>
+                  <span class="scope-meta"><en>On-demand pure wheel · Win / macOS / Linux</en></span>
+                </div>
+              </td>
+              <td><span class="lic-pill lic-perm">MIT</span></td>
+              <td class="role-cell"><en>ADC modeling, coherent FFT / ENOB / SNDR / SFDR / INL-DNL analysis &amp; bit-weight calibration</en></td>
+            </tr>
+
+            <!-- Domain: Cloud EDA -->
+            <tr class="cat-group-row" data-group-header="cloud-eda">
+              <td colspan="6"><en>Cloud EDA</en><span class="cat-group-sub"><en>Remote compute scheduling for commercial or cluster EDA backends</en></span></td>
+            </tr>
+            <tr class="row-included" data-tier="included" data-cat="cloud-eda" data-toolbox="remote-eda" data-profiles="core full">
               <td>
                 <div class="tool-cell">
                   <span class="tool-name">seancer</span>
@@ -266,81 +495,12 @@
               <td class="ver-cell">0.4.2<span class="ver-tag">client/v0.4.2</span><span class="roll-pill roll-auto"><en>Auto-rolling</en></span></td>
               <td>
                 <div class="scope-cell">
-                  <div class="scope-row"><span class="tb-tag tb-remote">remote-eda</span></div>
+                  <div class="scope-row"><span class="tier-pill tier-included"><en>Included</en></span><span class="tb-tag tb-remote">remote-eda</span></div>
                   <span class="scope-meta"><en>Default · <code>core</code>, <code>full</code> · 5 OS (server optional)</en></span>
                 </div>
               </td>
               <td><span class="lic-pill lic-perm">MIT</span></td>
-              <td class="role-cell"><en>Lightweight (~5.7 MB) remote EDA job scheduler client</en></td>
-            </tr>
-
-            <tr data-toolbox="viewers" data-profiles="full">
-              <td>
-                <div class="tool-cell">
-                  <span class="tool-name">toa-viewer</span>
-                  <span class="tool-sub"><en>Desktop GUI</en></span>
-                </div>
-              </td>
-              <td>
-                <div class="src-cell">
-                  <a href="https://github.com/true-openaccess/toa" rel="noopener">true-openaccess/toa ↗</a>
-                </div>
-              </td>
-              <td class="ver-cell">0.1.4<span class="ver-tag">viewer-v0.1.4</span><span class="roll-pill roll-auto"><en>Auto-rolling</en></span></td>
-              <td>
-                <div class="scope-cell">
-                  <div class="scope-row"><span class="tb-tag tb-viewers">viewers</span></div>
-                  <span class="scope-meta"><en>Optional · <code>full</code> only · 4 OS (no arm64 Linux)</en></span>
-                </div>
-              </td>
-              <td><span class="lic-pill lic-perm">MIT</span></td>
-              <td class="role-cell"><en>Interactive desktop browser for TOA libraries, schematics, layouts &amp; evidence</en></td>
-            </tr>
-
-            <tr data-toolbox="viewers" data-profiles="full">
-              <td>
-                <div class="tool-cell">
-                  <span class="tool-name">rnl-viewer</span>
-                  <span class="tool-sub"><en>Desktop GUI</en></span>
-                </div>
-              </td>
-              <td>
-                <div class="src-cell">
-                  <a href="https://github.com/rich-netlist/rnl" rel="noopener">rich-netlist/rnl ↗</a>
-                </div>
-              </td>
-              <td class="ver-cell">0.7.2<span class="ver-tag">viewer-v0.7.2</span><span class="roll-pill roll-auto"><en>Auto-rolling</en></span></td>
-              <td>
-                <div class="scope-cell">
-                  <div class="scope-row"><span class="tb-tag tb-viewers">viewers</span></div>
-                  <span class="scope-meta"><en>Optional · <code>full</code> only · 4 OS (no arm64 Linux)</en></span>
-                </div>
-              </td>
-              <td><span class="lic-pill lic-perm">MIT</span></td>
-              <td class="role-cell"><en>Interactive desktop viewer for RNL schematics and TOA libraries</en></td>
-            </tr>
-
-            <tr data-toolbox="viewers" data-profiles="full">
-              <td>
-                <div class="tool-cell">
-                  <span class="tool-name">laylark-viewer</span>
-                  <span class="tool-sub"><en>Desktop GUI</en></span>
-                </div>
-              </td>
-              <td>
-                <div class="src-cell">
-                  <a href="https://github.com/layout-lark/laylark" rel="noopener">layout-lark/laylark ↗</a>
-                </div>
-              </td>
-              <td class="ver-cell">0.2.4<span class="ver-tag">viewer-v0.2.4</span><span class="roll-pill roll-auto"><en>Auto-rolling</en></span></td>
-              <td>
-                <div class="scope-cell">
-                  <div class="scope-row"><span class="tb-tag tb-viewers">viewers</span></div>
-                  <span class="scope-meta"><en>Optional · <code>full</code> only · 4 OS (no arm64 Linux)</en></span>
-                </div>
-              </td>
-              <td><span class="lic-pill lic-perm">MIT</span></td>
-              <td class="role-cell"><en>Interactive desktop viewer for Laylark <code>.lyk</code> layouts &amp; GDSII inspection</en></td>
+              <td class="role-cell"><en>Lightweight (~5.7 MB) remote EDA job scheduler client for simulation, PV &amp; EM servers</en></td>
             </tr>
           </tbody>
         </table>
@@ -370,7 +530,7 @@
             </tr>
           </thead>
           <tbody>
-            <tr>
+            <tr class="row-included">
               <td>
                 <div class="tool-cell">
                   <span class="tool-name">mock180</span>
@@ -394,7 +554,7 @@
               <td class="role-cell"><en>Primary synthetic teaching CMOS reference powering the 5T-OTA example (not for tapeout)</en></td>
             </tr>
 
-            <tr>
+            <tr class="row-included">
               <td>
                 <div class="tool-cell">
                   <span class="tool-name">mock130 – mock28</span>
@@ -418,7 +578,7 @@
               <td class="role-cell"><en>Five synthetic scaling nodes (1.2 V → 0.9 V) for multi-node study &amp; smoke tests (not for tapeout)</en></td>
             </tr>
 
-            <tr>
+            <tr class="row-included">
               <td>
                 <div class="tool-cell">
                   <span class="tool-name">sky130A</span>
@@ -442,7 +602,7 @@
               <td class="role-cell"><en>Offline-ready open foundry pack with 76 symbols, callbacks &amp; zero-Magic DRC/LVS/PEX</en></td>
             </tr>
 
-            <tr>
+            <tr class="row-included">
               <td>
                 <div class="tool-cell">
                   <span class="tool-name">gf180mcuD</span>
@@ -466,7 +626,7 @@
               <td class="role-cell"><en>Offline-ready open foundry pack with 73 symbols, callbacks &amp; zero-Magic DRC/LVS/PEX</en></td>
             </tr>
 
-            <tr>
+            <tr class="row-included">
               <td>
                 <div class="tool-cell">
                   <span class="tool-name">ihp_sg13g2</span>
@@ -500,19 +660,19 @@
     <div class="wrap">
       <div class="sec-head">
         <div class="kicker"><en>03 · Install Profiles &amp; Governance</en></div>
-        <h2><en>How toolboxes map to install profiles</en></h2>
+        <h2><en>How Included &amp; Compatible tools map to installs</en></h2>
       </div>
 
       <div class="profile-grid">
         <article class="profile-card">
           <h3>--profile core</h3>
-          <p><en>Default headless flow: installs <code>plain-core</code>, <code>open-sim</code>, <code>open-pv</code>, <code>remote-eda</code>, 5 version-locked agent skills, and <code>mock180</code> with zero GUI binaries.</en></p>
+          <p><en>Default headless flow: installs <code>Included</code> core toolboxes (<code>plain-core</code>, <code>open-sim</code>, <code>open-pv</code>, <code>remote-eda</code>), 5 version-locked agent skills, and <code>mock180</code> with zero GUI binaries.</en></p>
           <div class="profile-cmd">python bootstrap.py install --profile core</div>
         </article>
 
         <article class="profile-card">
           <h3>--profile full</h3>
-          <p><en>Complete desktop distribution: adds <code>viewers</code> (TOA, RNL &amp; Laylark Desktop Viewers) plus offline <code>sky130A</code>, <code>gf180mcuD</code> &amp; <code>ihp_sg13g2</code> foundry packs.</en></p>
+          <p><en>Complete desktop distribution: bundles <strong>Included</strong> tools only — adds <code>viewers</code> plus offline <code>sky130A</code>, <code>gf180mcuD</code> &amp; <code>ihp_sg13g2</code>. <code>Compatible</code> tools stay external and on-demand.</en></p>
           <div class="profile-cmd">python bootstrap.py install --profile full</div>
         </article>
 
@@ -526,7 +686,7 @@
       <div class="policy-box">
         <div>
           <strong><en>Upstream independence &amp; license boundary:</en></strong>
-          <span><en>PlainAnalog does not relicense or take ownership of included tools. MIT-licensed core scripts invoke open execution engines (such as <code>ngspice</code> and headless <code>pa-verify</code>) strictly across CLI/subprocess boundaries. Full version pins, SHA-256 digests, and third-party notices live in <code>plain-analog/tools</code>.</en></span>
+          <span><en>PlainAnalog does not relicense or take ownership of included or compatible tools. Each functional slot ships one mutually exclusive <strong>Included</strong> default, while <strong>Compatible</strong> tools interoperate across open plain-text or CLI boundaries on demand. Full version pins, SHA-256 digests, and third-party notices live in <code>plain-analog/tools</code>.</en></span>
         </div>
         <div class="policy-links">
           <a href="https://github.com/plain-analog/tools/blob/main/manifest.json" rel="noopener">manifest.json ↗</a>
