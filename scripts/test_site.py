@@ -240,9 +240,17 @@ class TestPlainAnalogSite(unittest.TestCase):
                 "0.3.4", "0.7.1", "0.2.4", "0.30.14", "0.4.2", "0.1.4", "0.7.2",
                 "MIT", "BSD-3-Clause", "GPL-3.0-or-later", "Apache-2.0",
                 "mock180", "mock130", "sky130A", "gf180mcuD",
+                "https://github.com/KLayout/klayout",
+                "https://github.com/ted-team/openpdk",
+                "https://github.com/google/skywater-pdk",
+                "https://github.com/google/gf180mcu-pdk",
+                "https://github.com/RTimothyEdwards/open_pdks",
                 "data-catalog-filters",
             ):
                 self.assertIn(token, eco, f"missing {token!r} in {code}/ecosystem.html")
+            for src_block in re.findall(r'<div class="src-cell">(.*?)</div>', eco, re.S):
+                self.assertNotIn("plain-analog/tools", src_block)
+                self.assertNotIn("plain-analog/pdks", src_block)
             self.assertIn("ecosystem.html", result[f"{code}/index.html"])
 
         self.assertIn("ecosystem.html", result["llms.txt"])
