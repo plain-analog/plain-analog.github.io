@@ -101,4 +101,5 @@ Upgrade an existing prefix in place while preserving its `profile` & `toolboxes`
 
 - English Landing Page: {{site}}en/
 - Simplified Chinese Landing Page: {{site}}zh/
+- Ecosystem Tools & PDKs Catalog: {{site}}ecosystem.html ({{site}}en/ecosystem.html, {{site}}zh/ecosystem.html)
 - Machine-Readable Index: {{site}}llms.txt

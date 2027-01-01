@@ -4,10 +4,11 @@
   "surfaces": [
     {
       "id": "site-pages",
-      "title": "Website landing page and client scripts",
+      "title": "Website pages and client scripts",
       "kind": "inline",
       "source": [
         "site/src/index.html",
+        "site/src/ecosystem.html",
         "site/src/assets/*.js"
       ],
       "translation": "i18n/{lang}/site/{path}.json",

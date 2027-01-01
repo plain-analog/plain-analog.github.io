@@ -129,10 +129,42 @@
     });
   }
 
+  function initCatalogFilters() {
+    var groups = $$('[data-catalog-filters]');
+    groups.forEach(function (group) {
+      var targetId = group.getAttribute('data-catalog-filters');
+      var tbody = document.getElementById(targetId);
+      if (!tbody) return;
+      var rows = $$('tr[data-toolbox]', tbody);
+      var buttons = $$('[data-filter]', group);
+      var counter = document.querySelector('[data-catalog-count="' + targetId + '"]');
+      function apply(val) {
+        var shown = 0;
+        rows.forEach(function (row) {
+          var tb = row.getAttribute('data-toolbox') || '';
+          var profiles = (row.getAttribute('data-profiles') || '').split(/\s+/);
+          var match = val === 'all' || tb === val || profiles.indexOf(val) !== -1;
+          row.hidden = !match;
+          if (match) shown += 1;
+        });
+        buttons.forEach(function (btn) {
+          btn.setAttribute('aria-pressed', btn.getAttribute('data-filter') === val ? 'true' : 'false');
+        });
+        if (counter) counter.textContent = shown + ' / ' + rows.length;
+      }
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          apply(btn.getAttribute('data-filter') || 'all');
+        });
+      });
+    });
+  }
+
   function boot() {
     initNavAndProgress();
     initTabs();
     initCopyButtons();
+    initCatalogFilters();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

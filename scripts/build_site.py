@@ -32,8 +32,8 @@ DEFAULT_OUT = ROOT / "dist"
 ORG_URL = "https://github.com/plain-analog"
 NOTICE = "<!-- Built by scripts/build_site.py from site/src/. Edit the source, not this file. -->\n"
 
-# Streamlined single-page interim launch site (+ /llms.txt + root locale router)
-PAGES = ("index.html",)
+# Multi-page static site (+ /llms.txt + root locale routers)
+PAGES = ("index.html", "ecosystem.html")
 
 CJK = re.compile(
     "[%s]"
@@ -150,6 +150,7 @@ def build_language(files: dict, code: str, i18n) -> dict:
         "nav_agents",
         "nav_repos",
         "nav_quickstart",
+        "nav_ecosystem",
         "nav_pages",
         "foot_tagline",
     )

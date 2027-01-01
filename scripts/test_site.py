@@ -24,6 +24,7 @@ class TestPlainAnalogSite(unittest.TestCase):
         self.assertIn(".nojekyll", result)
         self.assertIn("llms.txt", result)
         self.assertIn("index.html", result)
+        self.assertIn("ecosystem.html", result)
         self.assertIn("favicon.svg", result)
         self.assertIn("favicon.ico", result)
         self.assertIn("apple-touch-icon.png", result)
@@ -52,7 +53,7 @@ class TestPlainAnalogSite(unittest.TestCase):
             "showcase/ota_5t_laylark.png",
         ):
             self.assertIn(root_asset, result, f"missing root asset {root_asset}")
-        self.assertEqual(PAGES, ("index.html",))
+        self.assertEqual(PAGES, ("index.html", "ecosystem.html"))
         mini_pat = re.compile(r"\bmini\b", re.I)
         stale_hashes = (
             "22f0a734", "18cda314", "613d9beb", "04f02313", "95064a79",
@@ -218,10 +219,33 @@ class TestPlainAnalogSite(unittest.TestCase):
                     f"viewport height unit found in {code}/assets/{css_name}",
                 )
 
-        # Zero translation-notice or ai-notice banners on 100%-translated published zh page
+        # Zero translation-notice or ai-notice banners on 100%-translated published zh pages
         self.assertNotIn("translation-notice", result["zh/index.html"])
         self.assertNotIn("ai-notice", result["zh/index.html"])
         self.assertNotIn("ai-notice", result["en/index.html"])
+        self.assertNotIn("translation-notice", result["zh/ecosystem.html"])
+        self.assertNotIn("ai-notice", result["zh/ecosystem.html"])
+        self.assertNotIn("ai-notice", result["en/ecosystem.html"])
+
+        # Ecosystem catalog page assertions (both EN and ZH)
+        for code in ("en", "zh"):
+            eco = result[f"{code}/ecosystem.html"]
+            self.assertIn('aria-current="page"', eco)
+            self.assertIn("index.html", eco)
+            self.assertIn("9351cee1c3704549b47f0a52f45201c4", eco)
+            for token in (
+                "plain-core", "open-sim", "open-pv", "remote-eda", "viewers",
+                "toa", "rnl", "laylark", "ngspice", "pa-verify", "seancer",
+                "toa-viewer", "rnl-viewer", "laylark-viewer",
+                "0.3.4", "0.7.1", "0.2.4", "0.30.14", "0.4.2", "0.1.4", "0.7.2",
+                "MIT", "BSD-3-Clause", "GPL-3.0-or-later", "Apache-2.0",
+                "mock180", "mock130", "sky130A", "gf180mcuD",
+                "data-catalog-filters",
+            ):
+                self.assertIn(token, eco, f"missing {token!r} in {code}/ecosystem.html")
+            self.assertIn("ecosystem.html", result[f"{code}/index.html"])
+
+        self.assertIn("ecosystem.html", result["llms.txt"])
 
         # All HTML and relative links/anchors valid
         errors = verify_built_html_and_links(result)

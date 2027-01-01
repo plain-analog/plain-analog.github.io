@@ -41,6 +41,7 @@
   "EN / ZH": "EN / 中文",
   "This bilingual quick-entry portal and <code>/llms.txt</code> index, built statically with Python stdlib only.": "当前中英双语快速入口门户与 <code>/llms.txt</code> 索引，仅用 Python 标准库静态构建。",
   "Standalone formats:": "独立开放格式：",
+  "Full tools &amp; PDKs catalog": "查看完整生态工具与 PDK 目录",
   "03 · Human Quick Start": "03 · 开发者快速开始",
   "Two steps from shell to simulation": "两步命令，从终端跑通仿真",
   "Operating system commands": "操作系统命令切换",
