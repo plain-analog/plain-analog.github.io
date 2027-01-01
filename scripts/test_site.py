@@ -61,10 +61,11 @@ class TestPlainAnalogSite(unittest.TestCase):
             "e9c5c4018", "096424a57", "6c34bc9ac", "75c121bc8", "eb4058bab",
         )
         stale_versions = (
-            "v0.3.3", "v0.3.1", "v0.7.0", "viewer-v0.7.1",
+            "v0.3.3", "v0.3.1", "v0.3.0", "v0.7.0", "viewer-v0.7.1",
             "v0.2.2", "v0.4.1", "v0.2.1",
             "viewer-v0.1.3", "0.1.3", "v0.1.0-20261231", "pa-verify 0.2.0",
         )
+        stale_bare_tools_pat = re.compile(r"v0\.1\.0-20270101(?!\.2)")
         new_hashes = (
             "ifc_21cf1240c1bc6dc6a1df32c5a24e9cab84c349b6",
             "ckt_91e786c2c219a94c85650ac70f0899eeba6e737c",
@@ -89,12 +90,13 @@ class TestPlainAnalogSite(unittest.TestCase):
             self.assertNotIn(old_hash, result["llms.txt"])
         for old_ver in stale_versions:
             self.assertNotIn(old_ver, result["llms.txt"])
+        self.assertIsNone(stale_bare_tools_pat.search(result["llms.txt"]))
         for url in (
             "https://true-openaccess.github.io/toa",
             "https://rich-netlist.github.io/rnl/",
             "https://layout-lark.github.io/laylark",
             "https://many-question.github.io/seancer/",
-            "v0.1.0-20270101",
+            "v0.1.0-20270101.2",
             "v0.3.4",
             "viewer-v0.1.4",
             "core-v0.7.1",
@@ -103,7 +105,12 @@ class TestPlainAnalogSite(unittest.TestCase):
             "viewer-v0.2.4",
             "client/v0.4.2",
             "pa-verify 0.30.14",
-            "pdks v0.3.0",
+            "ngspice-osdi-v0.4.0",
+            "psp103.osdi",
+            "NGSPICE_OSDI_DIR",
+            "pdks v0.4.0",
+            "ihp_sg13g2",
+            "lay_32e5d9c80c33c6dec4e44de46f7bbffe621e1bdd",
             "plain-core",
             "open-sim",
             "open-pv",
@@ -123,13 +130,14 @@ class TestPlainAnalogSite(unittest.TestCase):
         self.assertNotIn("klayout", org_readme.lower())
         for old_ver in stale_versions:
             self.assertNotIn(old_ver, org_readme)
+        self.assertIsNone(stale_bare_tools_pat.search(org_readme))
         for old_hash in stale_hashes:
             self.assertNotIn(old_hash, org_readme)
         self.assertIsNone(mini_pat.search(org_readme), "retired 'mini' PDK leaked into org-profile-readme.md")
         self.assertIn("stdcells/", org_readme)
         self.assertIn("pa-verify", org_readme)
         for token in (
-            "v0.1.0-20270101",
+            "v0.1.0-20270101.2",
             "v0.3.4",
             "viewer-v0.1.4",
             "core-v0.7.1",
@@ -138,7 +146,10 @@ class TestPlainAnalogSite(unittest.TestCase):
             "viewer-v0.2.4",
             "client/v0.4.2",
             "pa-verify 0.30.14",
-            "v0.3.0",
+            "ngspice-osdi-v0.4.0",
+            "NGSPICE_OSDI_DIR",
+            "v0.4.0",
+            "ihp_sg13g2",
             "plain-core",
             "list-toolboxes",
             "--profile core",
@@ -166,14 +177,18 @@ class TestPlainAnalogSite(unittest.TestCase):
             self.assertIn("ota_5t_rnl.svg", html)
             self.assertIn("ota_5t_laylark.png", html)
             self.assertIn("mock180", html)
-            self.assertIn("v0.1.0-20270101", html)
+            self.assertIn("ihp_sg13g2", html)
+            self.assertIn("OSDI", html)
+            self.assertIn("v0.1.0-20270101.2", html)
+            self.assertIsNone(stale_bare_tools_pat.search(html))
             self.assertIn("project-template v0.1.0", html)
             self.assertIn("static.cloudflareinsights.com/beacon.min.js", html)
             self.assertIn("9351cee1c3704549b47f0a52f45201c4", html)
             self.assertIn("pa-verify", html)
             self.assertIn("DRC/LVS/PEX", html)
             self.assertIn("stdcells/", html)
-            self.assertIn("8 PDKs", html)
+            self.assertIn("9 PDKs", html)
+            self.assertNotIn("8 PDKs", html)
             self.assertIn("plain-core", html)
             self.assertIn("--profile core", html)
             self.assertIn("-core", html)
@@ -204,7 +219,7 @@ class TestPlainAnalogSite(unittest.TestCase):
                 "v0.2.4",
                 "viewer-v0.2.4",
                 "v0.4.2",
-                "v0.3.0",
+                "v0.4.0",
             ):
                 self.assertIn(url, html)
             self.assertNotIn("klayout", html.lower())
@@ -234,25 +249,30 @@ class TestPlainAnalogSite(unittest.TestCase):
             self.assertIn("index.html", eco)
             self.assertIn("9351cee1c3704549b47f0a52f45201c4", eco)
             for token in (
+                "v0.1.0-20270101.2", "pdks v0.4.0", "ngspice-osdi-v0.4.0", "OSDI",
                 "plain-core", "open-sim", "open-pv", "remote-eda", "viewers",
                 "toa", "rnl", "laylark", "ngspice", "pa-verify", "seancer",
                 "toa-viewer", "rnl-viewer", "laylark-viewer",
-                "0.3.4", "0.7.1", "0.2.4", "0.30.14", "0.4.2", "0.1.4", "0.7.2",
+                "0.3.4", "0.7.1", "0.2.4", "0.30.14", "0.4.2", "0.1.4", "0.7.2", "0.4.0",
                 "MIT", "BSD-3-Clause", "GPL-3.0-or-later", "Apache-2.0",
-                "mock180", "mock130", "sky130A", "gf180mcuD",
+                "mock180", "mock130", "sky130A", "gf180mcuD", "ihp_sg13g2",
                 "https://github.com/KLayout/klayout",
                 "https://github.com/ted-team/openpdk",
                 "https://github.com/google/skywater-pdk",
                 "https://github.com/google/gf180mcu-pdk",
                 "https://github.com/RTimothyEdwards/open_pdks",
+                "https://github.com/IHP-GmbH/IHP-Open-PDK",
                 "data-catalog-filters",
             ):
                 self.assertIn(token, eco, f"missing {token!r} in {code}/ecosystem.html")
+            for old_ver in stale_versions:
+                self.assertNotIn(old_ver, eco, f"stale {old_ver!r} in {code}/ecosystem.html")
+            self.assertIsNone(stale_bare_tools_pat.search(eco))
             for src_block in re.findall(r'<div class="src-cell">(.*?)</div>', eco, re.S):
                 self.assertNotIn("plain-analog/tools", src_block)
                 self.assertNotIn("plain-analog/pdks", src_block)
             self.assertEqual(eco.count("roll-auto"), 8)
-            self.assertEqual(eco.count("roll-manual"), 5)
+            self.assertEqual(eco.count("roll-manual"), 6)
             self.assertIn("ecosystem.html", result[f"{code}/index.html"])
 
         self.assertIn("ecosystem.html", result["llms.txt"])

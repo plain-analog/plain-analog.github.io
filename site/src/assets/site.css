@@ -653,7 +653,7 @@ p code, .entry-desc code, .qs-note code, .scope-meta code, .role-cell code, .src
 }
 .cat-table thead th {
   text-align: left;
-  padding: 11px 14px;
+  padding: 11px 11px;
   border-bottom: 1px solid var(--line-2);
   background: rgba(8, 11, 16, 0.88);
   font-family: var(--f-mono);
@@ -663,7 +663,7 @@ p code, .entry-desc code, .qs-note code, .scope-meta code, .role-cell code, .src
   white-space: nowrap;
 }
 .cat-table tbody td {
-  padding: 12px 14px;
+  padding: 12px 11px;
   border-bottom: 1px solid var(--line);
   vertical-align: top;
   color: var(--soft);

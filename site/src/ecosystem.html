@@ -68,7 +68,7 @@
     <div class="wrap hero-in">
       <div class="hero-kicker-row">
         <div class="kicker"><en>Ecosystem Catalog</en></div>
-        <span class="status-pill">tools v0.1.0-20270101 · pdks v0.3.0</span>
+        <span class="status-pill">tools v0.1.0-20270101.2 · pdks v0.4.0</span>
       </div>
       <h1><en>Included <span class="accent">tools</span> &amp; open PDKs</en></h1>
       <p class="hero-lead"><en>Pinned upstream CLIs, headless execution engines, optional desktop viewers, and normalized PDK packs currently shipped in <code>plain-analog/tools</code> (<code>plain-analog-tools/1</code>) — every tool keeps its own upstream home and license.</en></p>
@@ -83,7 +83,7 @@
           <span><en>Modular toolboxes</en></span>
         </div>
         <div class="cat-stat">
-          <strong>8</strong>
+          <strong>9</strong>
           <span><en>Normalized open PDKs</en></span>
         </div>
         <div class="cat-stat">
@@ -214,7 +214,7 @@
                   <a href="https://ngspice.sourceforge.io/" rel="noopener">ngspice.sourceforge.io ↗</a>
                 </div>
               </td>
-              <td class="ver-cell">47<span class="ver-tag">ngspice-47</span><span class="roll-pill roll-manual"><en>Manual</en></span></td>
+              <td class="ver-cell">47<span class="ver-tag">ngspice-47</span><span class="ver-tag">ngspice-osdi-v0.4.0</span><span class="roll-pill roll-manual"><en>Manual</en></span></td>
               <td>
                 <div class="scope-cell">
                   <div class="scope-row"><span class="tb-tag tb-sim">open-sim</span></div>
@@ -222,7 +222,7 @@
                 </div>
               </td>
               <td><span class="lic-pill lic-perm">BSD-3-Clause</span></td>
-              <td class="role-cell"><en>Headless SPICE circuit simulator with XSPICE &amp; OSDI compact models</en></td>
+              <td class="role-cell"><en>Headless SPICE circuit simulator with XSPICE &amp; 4 bundled OSDI plugins (<code>psp103</code>, <code>psp103_nqs</code>, <code>r3_cmc</code>, <code>mosvar</code>)</en></td>
             </tr>
 
             <tr data-toolbox="open-pv" data-profiles="core full">
@@ -354,7 +354,7 @@
       <div class="sec-head">
         <div class="kicker"><en>02 · Open PDK Packs</en></div>
         <h2><en>Normalized PDK lineup (<code>plain-analog-pdk/1</code>)</en></h2>
-        <p class="sec-lead"><en>All 8 packs ship as self-contained offline <code>*-complete.tar.gz</code> archives with verified SPICE models, sealed TOA Laylark tech objects, 2.5D RC stacks, and 21 mixed-signal <code>stdcells/</code>. Upstream foundry PDKs are manually audited and version-pinned (never auto-rolled from upstream).</en></p>
+        <p class="sec-lead"><en>All 9 packs ship as self-contained offline <code>*-complete.tar.gz</code> archives with verified SPICE models, sealed TOA Laylark tech objects, 2.5D RC stacks, and 21 mixed-signal <code>stdcells/</code>. Upstream foundry PDKs are manually audited and version-pinned (never auto-rolled from upstream).</en></p>
       </div>
 
       <div class="cat-table-wrap">
@@ -383,7 +383,7 @@
                   <span class="src-note"><en>Synthetic teaching CMOS</en></span>
                 </div>
               </td>
-              <td class="ver-cell">0.3.0<span class="ver-tag">v0.3.0</span><span class="roll-pill roll-manual"><en>Manual</en></span></td>
+              <td class="ver-cell">0.4.0<span class="ver-tag">v0.4.0</span><span class="roll-pill roll-manual"><en>Manual</en></span></td>
               <td>
                 <div class="scope-cell">
                   <div class="scope-row"><span class="tb-tag tb-core"><en>Default PDK</en></span></div>
@@ -407,7 +407,7 @@
                   <span class="src-note"><en>Synthetic scaling nodes</en></span>
                 </div>
               </td>
-              <td class="ver-cell">0.3.0<span class="ver-tag">v0.3.0</span><span class="roll-pill roll-manual"><en>Manual</en></span></td>
+              <td class="ver-cell">0.4.0<span class="ver-tag">v0.4.0</span><span class="roll-pill roll-manual"><en>Manual</en></span></td>
               <td>
                 <div class="scope-cell">
                   <div class="scope-row"><span class="tb-tag tb-viewers"><en>Optional PDKs</en></span></div>
@@ -431,7 +431,7 @@
                   <a href="https://github.com/RTimothyEdwards/open_pdks" rel="noopener">RTimothyEdwards/open_pdks ↗</a>
                 </div>
               </td>
-              <td class="ver-cell">0.3.0<span class="ver-tag">v0.3.0</span><span class="roll-pill roll-manual"><en>Manual</en></span></td>
+              <td class="ver-cell">0.4.0<span class="ver-tag">v0.4.0</span><span class="roll-pill roll-manual"><en>Manual</en></span></td>
               <td>
                 <div class="scope-cell">
                   <div class="scope-row"><span class="tb-tag tb-sim"><en>Open Foundry</en></span></div>
@@ -455,7 +455,7 @@
                   <a href="https://github.com/RTimothyEdwards/open_pdks" rel="noopener">RTimothyEdwards/open_pdks ↗</a>
                 </div>
               </td>
-              <td class="ver-cell">0.3.0<span class="ver-tag">v0.3.0</span><span class="roll-pill roll-manual"><en>Manual</en></span></td>
+              <td class="ver-cell">0.4.0<span class="ver-tag">v0.4.0</span><span class="roll-pill roll-manual"><en>Manual</en></span></td>
               <td>
                 <div class="scope-cell">
                   <div class="scope-row"><span class="tb-tag tb-sim"><en>Open Foundry</en></span></div>
@@ -464,6 +464,30 @@
               </td>
               <td><span class="lic-pill lic-perm">Apache-2.0</span></td>
               <td class="role-cell"><en>Offline-ready open foundry pack with 73 symbols, callbacks &amp; zero-Magic DRC/LVS/PEX</en></td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="tool-cell">
+                  <span class="tool-name">ihp_sg13g2</span>
+                  <span class="tool-sub">IHP 130 nm SiGe BiCMOS</span>
+                </div>
+              </td>
+              <td>
+                <div class="src-cell">
+                  <a href="https://github.com/IHP-GmbH/IHP-Open-PDK" rel="noopener">IHP-GmbH/IHP-Open-PDK ↗</a>
+                  <span class="src-note"><en>Community PR #1 · OSDI ready</en></span>
+                </div>
+              </td>
+              <td class="ver-cell">0.4.0<span class="ver-tag">v0.4.0</span><span class="roll-pill roll-manual"><en>Manual</en></span></td>
+              <td>
+                <div class="scope-cell">
+                  <div class="scope-row"><span class="tb-tag tb-sim"><en>Open Foundry</en></span></div>
+                  <span class="scope-meta"><code>full</code> · <code>--pdk ihp_sg13g2</code></span>
+                </div>
+              </td>
+              <td><span class="lic-pill lic-perm">Apache-2.0</span></td>
+              <td class="role-cell"><en>Offline-ready open BiCMOS pack (0.37 MiB) with 118 symbols, callbacks, OSDI models &amp; zero-Magic DRC/LVS/PEX</en></td>
             </tr>
           </tbody>
         </table>
@@ -488,7 +512,7 @@
 
         <article class="profile-card">
           <h3>--profile full</h3>
-          <p><en>Complete desktop distribution: adds <code>viewers</code> (TOA, RNL &amp; Laylark Desktop Viewers) plus offline <code>sky130A</code> &amp; <code>gf180mcuD</code> foundry packs.</en></p>
+          <p><en>Complete desktop distribution: adds <code>viewers</code> (TOA, RNL &amp; Laylark Desktop Viewers) plus offline <code>sky130A</code>, <code>gf180mcuD</code> &amp; <code>ihp_sg13g2</code> foundry packs.</en></p>
           <div class="profile-cmd">python bootstrap.py install --profile full</div>
         </article>
 
