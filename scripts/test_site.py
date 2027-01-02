@@ -62,11 +62,12 @@ class TestPlainAnalogSite(unittest.TestCase):
             "91e786c2", "08e772c6", "1952bb5a", "7fd040c2", "910d1514", "c860acd4",
         )
         stale_versions = (
-            "v0.3.3", "v0.3.1", "v0.3.0", "v0.7.0", "viewer-v0.7.1",
-            "v0.2.2", "v0.4.1", "v0.2.1",
+            "v0.3.3", "v0.3.1", "v0.3.0", "v0.5.0",
+            "v0.7.0", "v0.7.1", "core-v0.7.1", "viewer-v0.7.1", "viewer-v0.7.2",
+            "v0.2.2", "v0.4.1", "v0.4.2", "client/v0.4.2", "v0.2.1",
             "viewer-v0.1.3", "0.1.3", "v0.1.0-20261231", "pdks v0.4.0", "pa-verify 0.2.0",
         )
-        stale_old_tools_pat = re.compile(r"v0\.1\.0-20270101(?:\.\d+)?")
+        stale_old_tools_pat = re.compile(r"v0\.1\.0-20270101(?:\.\d+)?|v0\.1\.0-20270102(?!\.3)")
         stale_pdk_v040_pat = re.compile(r"(?<!osdi-)v0\.4\.0")
         new_hashes = (
             "ifc_21cf1240c1bc6dc6a1df32c5a24e9cab84c349b6",
@@ -99,20 +100,21 @@ class TestPlainAnalogSite(unittest.TestCase):
             "https://rich-netlist.github.io/rnl/",
             "https://layout-lark.github.io/laylark",
             "https://many-question.github.io/seancer/",
-            "v0.1.0-20270102",
+            "v0.1.0-20270102.3",
             "v0.3.4",
             "viewer-v0.1.4",
-            "core-v0.7.1",
-            "viewer-v0.7.2",
+            "core-v0.7.2",
+            "viewer-v0.7.3",
             "core-v0.2.4",
             "viewer-v0.2.4",
-            "client/v0.4.2",
+            "client/v0.4.4",
+            "seancer-client-skill-v0.4.4.tar.gz",
             "pa-verify 0.30.14",
             "pv-engine-v0.30.14-r2",
             "ngspice-osdi-v0.4.0",
             "psp103.osdi",
             "NGSPICE_OSDI_DIR",
-            "pdks v0.5.0",
+            "pdks v0.6.1",
             "openpdk@e1d7db8",
             "OpenSTD@8a67aa5",
             "open_pdks 1.0.620",
@@ -123,10 +125,12 @@ class TestPlainAnalogSite(unittest.TestCase):
             "40.03 dB",
             "40.23 MHz",
             "23.96 fF",
-            "0.12 MiB",
+            "0.13 MiB",
             "147 MiB",
             "206 MiB",
-            "476 MiB",
+            "477 MiB",
+            "check-updates",
+            "upgrade --latest",
             "ihp_sg13g2",
             "lay_32e5d9c80c33c6dec4e44de46f7bbffe621e1bdd",
             "plain-core",
@@ -190,7 +194,9 @@ class TestPlainAnalogSite(unittest.TestCase):
             self.assertIn("OSDI", html)
             self.assertIn("BSIM4.8.1", html)
             self.assertIn("BWP12T", html)
-            self.assertIn("v0.1.0-20270102", html)
+            self.assertIn("v0.1.0-20270102.3", html)
+            self.assertIn("check-updates", html)
+            self.assertIn("upgrade --latest", html)
             self.assertIsNone(stale_old_tools_pat.search(html))
             self.assertIsNone(stale_pdk_v040_pat.search(html))
             self.assertIn("project-template v0.1.0", html)
@@ -226,12 +232,12 @@ class TestPlainAnalogSite(unittest.TestCase):
                 "https://github.com/many-question/seancer",
                 "v0.3.4",
                 "viewer-v0.1.4",
-                "v0.7.1",
-                "viewer-v0.7.2",
+                "v0.7.2",
+                "viewer-v0.7.3",
                 "v0.2.4",
                 "viewer-v0.2.4",
-                "v0.4.2",
-                "v0.5.0",
+                "v0.4.4",
+                "v0.6.1",
             ):
                 self.assertIn(url, html)
             self.assertNotIn("klayout", html.lower())
@@ -261,15 +267,15 @@ class TestPlainAnalogSite(unittest.TestCase):
             self.assertIn("index.html", eco)
             self.assertIn("9351cee1c3704549b47f0a52f45201c4", eco)
             for token in (
-                "v0.1.0-20270102", "pdks v0.5.0", "ngspice-osdi-v0.4.0", "OSDI",
+                "v0.1.0-20270102.3", "pdks v0.6.1", "ngspice-osdi-v0.4.0", "OSDI",
                 "pv-engine-v0.30.14-r2",
                 "plain-core", "open-sim", "open-pv", "remote-eda", "viewers", "toolbox-adc",
                 "toa", "rnl", "laylark", "ngspice", "pa-verify", "seancer", "ADCToolbox",
                 "toa-viewer", "rnl-viewer", "laylark-viewer", "Analog Canvas",
-                "0.3.4", "0.7.1", "0.2.4", "0.30.14", "0.4.2", "0.1.4", "0.7.2", "0.9.4", "0.17.186",
+                "0.3.4", "0.7.2", "core-v0.7.2", "0.7.3", "viewer-v0.7.3", "0.2.4", "0.30.14", "0.4.4", "client/v0.4.4", "0.1.4", "0.9.4", "0.17.186",
                 "openpdk@e1d7db8", "OpenSTD@8a67aa5", "open_pdks 1.0.620", "volare@c6d73a3", "IHP-Open-PDK@8437402",
                 "BSIM4.8.1", "BWP12T",
-                "https://github.com/plain-analog/pdks/releases/tag/v0.5.0",
+                "https://github.com/plain-analog/pdks/releases/tag/v0.6.1",
                 "MIT", "BSD-3-Clause", "GPL-3.0-or-later", "Apache-2.0", "AGPL-3.0-only",
                 "mock180", "mock130", "sky130A", "gf180mcuD", "ihp_sg13g2",
                 "https://github.com/KLayout/klayout",
@@ -292,7 +298,8 @@ class TestPlainAnalogSite(unittest.TestCase):
             self.assertIsNone(stale_pdk_v040_pat.search(eco))
             pdk_tbody_match = re.search(r'<section[^>]*id="pdks".*?<tbody>(.*?)</tbody>', eco, re.S)
             self.assertIsNotNone(pdk_tbody_match, f"missing #pdks tbody in {code}/ecosystem.html")
-            self.assertNotIn("0.5.0", pdk_tbody_match.group(1), "pack version 0.5.0 must not repeat inside PDK rows")
+            self.assertNotIn("0.6.1", pdk_tbody_match.group(1), "pack version 0.6.1 must not repeat inside PDK rows")
+            self.assertNotIn("0.5.0", pdk_tbody_match.group(1), "stale 0.5.0 inside PDK rows")
             self.assertNotIn("0.4.0", pdk_tbody_match.group(1), "stale 0.4.0 inside PDK rows")
             for src_block in re.findall(r'<div class="src-cell">(.*?)</div>', eco, re.S):
                 self.assertNotIn("plain-analog/tools", src_block)
