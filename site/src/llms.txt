@@ -13,8 +13,8 @@
 
 ## Start Here (For AI Coding Agents)
 
-1. Clone or fetch {{org}}/tools (`v0.1.0-20270101.4`, Scheme-A dated rolling releases with EL9 native glibc compatibility and Cosign/SLSA signatures) and follow `INSTALL_FOR_AGENTS.md` (zero checked-in binaries; Python 3.9+ stdlib `bootstrap.py` + `install.sh` / `install.ps1` with default idempotent `PATH` and self-detecting `-core` / `-full` offline bundles).
-2. Inspect the 6 atomic toolboxes (`list-toolboxes`) and CI-verified external `compatible.json` (`list-compatible`), then install the default `--profile core` (headless end-to-end flow: `plain-core` [`toa v0.3.4`, `rnl core-v0.7.1`, `laylark core-v0.2.4`], `open-sim` [`ngspice 47` + `ngspice-osdi-v0.4.0` 4 OSDI plugins across all 5 OS platforms], `open-pv` [`pa-verify 0.30.14` / `pv-engine-v0.30.14-r2`], `remote-eda` [`seancer client/v0.4.2`], and default MIT PDK `mock180` from `pdks v0.4.0`; `--profile minimal` is retained as a compatibility alias) — or select `--profile full` (adds `viewers` [`toa-viewer viewer-v0.1.4`, `rnl-viewer viewer-v0.7.2`, `laylark-viewer viewer-v0.2.4`] + `sky130A`, `gf180mcuD` & `ihp_sg13g2`), add optional online `--toolbox toolbox-adc` (`ADCToolbox v0.9.4`, MIT, managed Python 3.10+ venv `pa-adc-python` + locked upstream Skill), or pick a lightweight subset such as `--toolbox plain-core,remote-eda --pdk none` (~40 MiB for remote commercial EDA cluster users) directly from public GitHub Releases into unified prefix `~/.plain-analog` (override via `PLAIN_ANALOG_HOME` or `--prefix`):
+1. Clone or fetch {{org}}/tools (`v0.1.0-20270102`, Scheme-A dated rolling releases with EL9 native glibc compatibility and Cosign/SLSA signatures) and follow `INSTALL_FOR_AGENTS.md` (zero checked-in binaries; Python 3.9+ stdlib `bootstrap.py` + `install.sh` / `install.ps1` with default idempotent `PATH` and self-detecting `-core` / `-full` offline bundles).
+2. Inspect the 6 atomic toolboxes (`list-toolboxes`) and CI-verified external `compatible.json` (`list-compatible`), then install the default `--profile core` (headless end-to-end flow: `plain-core` [`toa v0.3.4`, `rnl core-v0.7.1`, `laylark core-v0.2.4`], `open-sim` [`ngspice 47` + `ngspice-osdi-v0.4.0` 4 OSDI plugins across all 5 OS platforms], `open-pv` [`pa-verify 0.30.14` / `pv-engine-v0.30.14-r2`], `remote-eda` [`seancer client/v0.4.2`], and default MIT PDK `mock180` from `pdks v0.5.0`; `--profile minimal` is retained as a compatibility alias) — or select `--profile full` (adds `viewers` [`toa-viewer viewer-v0.1.4`, `rnl-viewer viewer-v0.7.2`, `laylark-viewer viewer-v0.2.4`] + `sky130A`, `gf180mcuD` & `ihp_sg13g2`), add optional online `--toolbox toolbox-adc` (`ADCToolbox v0.9.4`, MIT, managed Python 3.10+ venv `pa-adc-python` + locked upstream Skill), or pick a lightweight subset such as `--toolbox plain-core,remote-eda --pdk none` (~40 MiB for remote commercial EDA cluster users) directly from public GitHub Releases into unified prefix `~/.plain-analog` (override via `PLAIN_ANALOG_HOME` or `--prefix`):
 
     git clone {{org}}/tools.git
     cd tools
@@ -25,13 +25,13 @@
     python bootstrap.py doctor --json
     python _tests/smoke_test.py --json
 
-3. Modular toolboxes, OSDI plugins & 3 release bundle tiers (`plain-analog/tools v0.1.0-20270101.4`):
+3. Modular toolboxes, OSDI plugins & 3 release bundle tiers (`plain-analog/tools v0.1.0-20270102`):
    - **6 Atomic Toolboxes**: `plain-core` (required: `toa`, `rnl`, `laylark`), `open-sim` (`ngspice 47` + `ngspice-osdi-v0.4.0`), `open-pv` (`pa-verify 0.30.14` / `pv-engine-v0.30.14-r2`), `remote-eda` (`seancer client/v0.4.2`), `viewers` (`toa-viewer viewer-v0.1.4`, `rnl-viewer viewer-v0.7.2`, `laylark-viewer viewer-v0.2.4`), and optional online-only `toolbox-adc` (`ADCToolbox v0.9.4`, managed `<prefix>/engines/toolbox-adc/venv/`, wrapper `pa-adc-python`, requires Python 3.10+, never bundled in `-core`/`-full`).
    - **CI-Verified Compatible External Tools (`plain-analog-compatible/1`, `compatible.json`)**: `Analog Canvas` (`cascode-ai/analog-canvas@mcp-v0.17.186`, AGPL-3.0-only) — optional manual GUI schematic editor verified via automated RNL 0.4 roundtrip CI (`compat-check.yml`, external on-demand, never bundled in `core`/`full`).
    - **Built-in OSDI Compact Models (`ngspice-osdi-v0.4.0`, all 5 platforms)**: Ships `psp103.osdi`, `psp103_nqs.osdi`, `r3_cmc.osdi`, and `mosvar.osdi` under `<prefix>/lib/ngspice/` with automatic `NGSPICE_OSDI_DIR` export across Windows, Linux x64/arm64, and macOS arm64/x64 — smoke-verified offline on all 5 platforms with an `ihp_sg13g2` CMOS inverter transient simulation.
-   - **Lite Edition** (`plainanalog-tools-<ver>-lite.zip`, ~0.11 MiB): online bootstrapper + locked manifest; downloads only selected toolboxes with SHA-256 verification.
-   - **Core Offline Bundle** (`plainanalog-tools-<ver>-<platform>-core.{zip,tar.gz}`): headless air-gapped full bundle (all core CLIs, `seancer`, `ngspice 47` + OSDI plugins, `pa-verify 0.30.14`, 5 skills, all 9 complete `pdks v0.4.0`, zero desktop viewers — Windows 145 MiB, Linux x64 205 MiB [57% smaller than `-full` 476 MiB], Linux arm64 171 MiB, macOS arm64 155 MiB, macOS x64 175 MiB).
-   - **Full Offline Bundle** (`plainanalog-tools-<ver>-<platform>-full.{zip,tar.gz}`): `-core` plus all 3 desktop viewers (Windows 191 MiB, Linux x64 476 MiB, macOS arm64 201 MiB, macOS x64 223 MiB; skipped on `linux-aarch64` while upstream desktop viewers are unavailable).
+   - **Lite Edition** (`plainanalog-tools-<ver>-lite.zip`, `0.12 MiB`): online bootstrapper + locked manifest; downloads only selected toolboxes with SHA-256 verification.
+   - **Core Offline Bundle** (`plainanalog-tools-<ver>-<platform>-core.{zip,tar.gz}`): headless air-gapped full bundle (all core CLIs, `seancer`, `ngspice 47` + OSDI plugins, `pa-verify 0.30.14`, 5 skills, all 9 complete `pdks v0.5.0`, zero desktop viewers — Windows 147 MiB, Linux x64 206 MiB [57% smaller than `-full` 476 MiB], Linux arm64 171 MiB, macOS arm64 157 MiB, macOS x64 177 MiB).
+   - **Full Offline Bundle** (`plainanalog-tools-<ver>-<platform>-full.{zip,tar.gz}`): `-core` plus all 3 desktop viewers (Windows 193 MiB, Linux x64 476 MiB, macOS arm64 203 MiB, macOS x64 225 MiB; skipped on `linux-aarch64` while upstream desktop viewers are unavailable).
    - Lightweight remote-EDA subset (~40 MiB): `python bootstrap.py install --toolbox plain-core,remote-eda --pdk none --json`.
 4. One-command shell wrappers (identical for Lite online installs and extracted `-core` / `-full` Offline Bundles; defaults to `core`):
    - Linux / macOS: `./install.sh` then `. "$HOME/.plain-analog/env.sh"`
@@ -46,8 +46,8 @@
 
     python scripts/check_project.py
     toa --offline --no-workspace verify --types --json examples/ota-5t-mock
-    rnl check examples/ota-5t-mock/ckt_91e786c2c219a94c85650ac70f0899eeba6e737c/ota_5t.sp
-    python scripts/run_flow.py sim --lib examples/ota-5t-mock --tpl tpl_1952bb5aed6aa41bb082e4be64954ba383cfc968 --test ac_op/tt/nom --allow-analyze
+    rnl check examples/ota-5t-mock/ckt_eed5b14121559a5059219a5aeacc9a4e2024c7f1/ota_5t.sp
+    python scripts/run_flow.py sim --lib examples/ota-5t-mock --tpl tpl_dbb9d4304c272893c24b467c6947d8bb9bdf6479 --test ac_op/tt/nom --allow-analyze
 
 ## Upgrading In Place
 
@@ -59,38 +59,38 @@ Upgrade an existing prefix in place while preserving its `profile` & `toolboxes`
 
 ## Repositories
 
-- `plain-analog/tools` ({{org}}/tools, `v0.1.0-20270101.4`): `plain-analog-tools/1` manifest with 6 atomic toolboxes (`plain-core`, `open-sim`, `open-pv`, `remote-eda`, `viewers`, plus optional online `toolbox-adc` [`ADCToolbox v0.9.4`]), standalone `compatible.json` (`plain-analog-compatible/1`, CI-verified `Analog Canvas` RNL 0.4), default `--profile core` (`minimal` alias) & `--profile full` (includes `mock180`, `sky130A`, `gf180mcuD`, `ihp_sg13g2`), `list-toolboxes` / `list-compatible`, 3 release tiers (`lite` ~0.11 MiB, `-core` headless offline bundles, `-full` offline bundles with 3 desktop viewers `TOA Viewer 0.1.4`, `RNL Viewer 0.7.2`, `Laylark Viewer 0.2.4`), zero-dep Python 3.9+ `bootstrap.py`, `install.sh` / `install.ps1` (auto-PATH + `NGSPICE_OSDI_DIR` + self-detecting offline bundles), `install-skills`, `ngspice 47` + `ngspice-osdi-v0.4.0` (4 OSDI plugins across all 5 OS platforms), unified `pa-verify 0.30.14` (EL9-compatible zero-Qt headless `pv-engine-v0.30.14-r2` Ruby DRC/LVS + 2.5D RC `pa-verify pex`), `skills/plain-analog/SKILL.md`, `COMPATIBILITY.md`, `schemas/doctor-v1.schema.json`, and Scheme-A dated rolling releases signed with keyless Sigstore Cosign (`SHA256SUMS.sigstore.json`) and GitHub SLSA Build Provenance Attestations.
-- `plain-analog/pdks` ({{org}}/pdks, `v0.4.0`): 9 normalized `plain-analog-pdk/1` packs — 6 MIT `ted-team/openpdk` full-stack synthetic PDKs (`mock180` default 1P4M 1.8V + `mock130`, `mock90`, `mock65`, `mock40`, `mock28`; 18 ngspice corners verified) + 3 Apache-2.0 zero-Magic/zero-WSL open foundry packs (`sky130A`, `gf180mcuD`, and community-contributed `ihp_sg13g2` [IHP 130 nm SiGe BiCMOS, PR #1, `0.37 MiB` complete pack, 118 symbols, TOA tech `lay_32e5d9c80c33c6dec4e44de46f7bbffe621e1bdd`]); all 9 ship as self-contained `*-complete.tar.gz` Release archives with pre-bundled verified SPICE models (included in every `-core` and `-full` Offline Bundle for 100% air-gapped simulation), native TOA-sealed `backend/laylark/` (`lay_<40-hex>`, `toa check .` 0 errors), unified 2.5D RC `verification/pex/stack.json`, and 21 portable mixed-signal digital standard cells (`stdcells/`) per PDK, plus `_template/`, `pdk.py init|list|show|device|callback|check|pack --json`, `docs/HOW_TO_BUILD_A_PDK.md`, and `docs/CONVERT_PDK_FOR_AGENTS.md`.
-- `plain-analog/project-template` ({{org}}/project-template): Reference Git + TOA project layout (`AGENTS.md`, `STATE.yaml`, `project.yaml`, `scripts/check_project.py`, `scripts/run_flow.py`) and live-verified `mock180` 5T-OTA (`examples/ota-5t-mock/`).
+- `plain-analog/tools` ({{org}}/tools, `v0.1.0-20270102`): `plain-analog-tools/1` manifest with 6 atomic toolboxes (`plain-core`, `open-sim`, `open-pv`, `remote-eda`, `viewers`, plus optional online `toolbox-adc` [`ADCToolbox v0.9.4`]), standalone `compatible.json` (`plain-analog-compatible/1`, CI-verified `Analog Canvas` RNL 0.4), default `--profile core` (`minimal` alias) & `--profile full` (includes `mock180`, `sky130A`, `gf180mcuD`, `ihp_sg13g2`), `list-toolboxes` / `list-compatible`, 3 release tiers (`lite` 0.12 MiB, `-core` headless offline bundles, `-full` offline bundles with 3 desktop viewers `TOA Viewer 0.1.4`, `RNL Viewer 0.7.2`, `Laylark Viewer 0.2.4`), zero-dep Python 3.9+ `bootstrap.py`, `install.sh` / `install.ps1` (auto-PATH + `NGSPICE_OSDI_DIR` + self-detecting offline bundles), `install-skills`, `ngspice 47` + `ngspice-osdi-v0.4.0` (4 OSDI plugins across all 5 OS platforms), unified `pa-verify 0.30.14` (EL9-compatible zero-Qt headless `pv-engine-v0.30.14-r2` Ruby DRC/LVS + 2.5D RC `pa-verify pex`), `skills/plain-analog/SKILL.md`, `COMPATIBILITY.md`, `schemas/doctor-v1.schema.json`, and Scheme-A dated rolling releases signed with keyless Sigstore Cosign (`SHA256SUMS.sigstore.json`) and GitHub SLSA Build Provenance Attestations.
+- `plain-analog/pdks` ({{org}}/pdks, `v0.5.0`): 9 normalized `plain-analog-pdk/1` packs — 6 MIT `ted-team/openpdk` (`openpdk@e1d7db8` + `OpenSTD@8a67aa5`) full-stack synthetic PDKs (`mock180` default 1P4M 1.8V + `mock130`, `mock90`, `mock65`, `mock40`, `mock28`) featuring OpenPDK BSIM4.8.1 5-corner (`tt`/`ss`/`ff`/`sf`/`fs`) + Spectre MC models, 82 native OpenSTD `BWP12T` standard cells (with 3-corner Liberty) & 21 portable aliases per node + 3 Apache-2.0 zero-Magic/zero-WSL open foundry packs (`sky130A` [`open_pdks 1.0.620` / `volare@c6d73a3`], `gf180mcuD` [`open_pdks 1.0.620` / `volare@c6d73a3`], and community-contributed `ihp_sg13g2` [`IHP-Open-PDK@8437402`, IHP 130 nm SiGe BiCMOS, PR #1, `0.37 MiB` complete pack, 118 symbols, TOA tech `lay_32e5d9c80c33c6dec4e44de46f7bbffe621e1bdd`]); all 9 ship as self-contained `*-complete.tar.gz` Release archives with pre-bundled verified SPICE models (included in every `-core` and `-full` Offline Bundle for 100% air-gapped simulation), native TOA-sealed `backend/laylark/` (`lay_<40-hex>`, `toa check .` 0 errors), unified 2.5D RC `verification/pex/stack.json`, and portable mixed-signal `stdcells/`, plus `_template/`, `pdk.py init|list|show|device|callback|check|pack --json`, `docs/HOW_TO_BUILD_A_PDK.md`, and `docs/CONVERT_PDK_FOR_AGENTS.md`.
+- `plain-analog/project-template` ({{org}}/project-template): Reference Git + TOA project layout (`AGENTS.md`, `STATE.yaml`, `project.yaml`, `scripts/check_project.py`, `scripts/run_flow.py`) and live-verified `mock180` BSIM4.8.1 5T-OTA (`examples/ota-5t-mock/`).
 - `plain-analog/plain-analog.github.io` ({{org}}/plain-analog.github.io): Quick-entry portal (`{{site}}en/`, `{{site}}zh/`), ecosystem catalog (`{{site}}ecosystem.html`), showcase renders (`{{site}}showcase/ota_5t_rnl.svg`, `{{site}}showcase/ota_5t_laylark.png`), and `/llms.txt`.
 
-## Verified Reference Example (`examples/ota-5t-mock/`, PDK `mock180` 1P4M 1.8V)
+## Verified Reference Example (`examples/ota-5t-mock/`, PDK `mock180` BSIM4.8.1 1P4M 1.8V)
 
 - Toolchain: `toa 0.3.4`, `rnl 0.7.1`, `laylark 0.2.4`, `ngspice 47`, `pa-verify 0.30.14`.
 - 9 Sealed TOA 0.3 Objects:
   - `ifc`: `ifc_21cf1240c1bc6dc6a1df32c5a24e9cab84c349b6` (includes 6-pin `symbol.rnl`)
-  - `ckt`: `ckt_91e786c2c219a94c85650ac70f0899eeba6e737c` (explicit `@PLACE`/`@ORIENT`/`@WIRE` + `@AS`)
+  - `ckt`: `ckt_eed5b14121559a5059219a5aeacc9a4e2024c7f1` (BSIM4.8.1 netlist + explicit `@PLACE`/`@ORIENT`/`@WIRE` + `@AS`)
   - `tbn`: `tbn_54ae9d7d3a2327389146f0d499c24f7d6889d2e4` (explicit `@RNL` testbench instantiating `X0`)
-  - `tpl`: `tpl_1952bb5aed6aa41bb082e4be64954ba383cfc968` (TOA Viewer Open RNL drills from `X0` into DUT)
+  - `tpl`: `tpl_dbb9d4304c272893c24b467c6947d8bb9bdf6479` (TOA Viewer Open RNL drills from `X0` into DUT)
   - `lay` (`mock180` tech): `lay_d9a871c2c6b700746f41b89b8e07bf884bcaf3aa` (native TOA PDK tech object)
-  - `lay` (`ota_5t`): `lay_08e772c6fc086425c2ac0e9867dbf0ba0066c8cb` (binds `uses: {pdk: lay_d9a871c2...}`; zero-prompt TOA Viewer → Laylark Viewer render)
-  - `evd` (`tt` / `ac_op/tt/nom` + `physical_signoff.json`): `evd_7fd040c2660d0fb30a24b6fedc86c71f0da166d6`
-  - `evd` (`ss` / `ac_op/ss/nom`): `evd_910d15148d32975bbeed90b7673fc0638b588f33`
-  - `evd` (`ff` / `ac_op/ff/nom`): `evd_c860acd475bdc92701d2b31450651d2e911c6ffe`
-- 7-Corner PVT (`vdd=1.8V`, `vcm=0.9V`, `ibias=40uA`, `cload=1pF`, all PASS):
-  - `tt/27C`: Gain `43.70 dB`, UGBW `48.07 MHz`, PM `82.40 deg`, Iq `38.83 uA`, Vout `0.901 V`
-  - `ss/27C`: Gain `43.73 dB`, UGBW `42.82 MHz`, PM `81.87 deg`, Iq `37.16 uA`
-  - `ff/27C`: Gain `43.58 dB`, UGBW `52.04 MHz`, PM `82.71 deg`, Iq `39.39 uA`
-  - `ss/-40C`: Gain `43.70 dB`, UGBW `52.13 MHz`, PM `82.41 deg`, Iq `38.32 uA`
-  - `ss/125C`: Gain `43.66 dB`, UGBW `32.42 MHz`, PM `81.29 deg`, Iq `33.65 uA`
-  - `ff/-40C`: Gain `43.54 dB`, UGBW `62.09 MHz`, PM `82.96 deg`, Iq `39.47 uA`
-  - `ff/125C`: Gain `43.36 dB`, UGBW `41.55 MHz`, PM `82.51 deg`, Iq `39.08 uA`
+  - `lay` (`ota_5t`): `lay_d80fcb77a85caa1f5519cebb726ee48bb996a495` (binds `uses: {pdk: lay_d9a871c2...}`; zero-prompt TOA Viewer → Laylark Viewer render)
+  - `evd` (`tt` / `ac_op/tt/nom` + `physical_signoff.json`): `evd_68469b73f9aba6e0505677f80d10ed9a0212f700`
+  - `evd` (`ss` / `ac_op/ss/nom`): `evd_9f229720665f993a730c2ce5a7bbb9e5fc90fbb7`
+  - `evd` (`ff` / `ac_op/ff/nom`): `evd_221476107e7b408e6760fbc546737ca9c99daf0a`
+- 7-Corner PVT (BSIM4.8.1, `vdd=1.8V`, `vcm=0.9V`, `ibias=40uA`, `cload=1pF`, all PASS):
+  - `tt/27C`: Gain `40.03 dB`, UGBW `40.23 MHz`, PM `82.12 deg`, Idd `38.53 uA`, Vout `0.9013 V`
+  - `ss/27C`: Gain `40.57 dB`, UGBW `40.20 MHz`, PM `81.91 deg`, Idd `38.29 uA`, Vout `0.9009 V`
+  - `ff/27C`: Gain `39.48 dB`, UGBW `40.10 MHz`, PM `82.28 deg`, Idd `38.73 uA`, Vout `0.9017 V`
+  - `ss/-40C`: Gain `41.48 dB`, UGBW `48.78 MHz`, PM `81.95 deg`, Idd `38.26 uA`, Vout `0.9011 V`
+  - `ss/125C`: Gain `39.90 dB`, UGBW `33.32 MHz`, PM `81.43 deg`, Idd `37.89 uA`, Vout `0.9006 V`
+  - `ff/-40C`: Gain `41.00 dB`, UGBW `50.06 MHz`, PM `82.05 deg`, Idd `38.68 uA`, Vout `0.9017 V`
+  - `ff/125C`: Gain `38.08 dB`, UGBW `32.39 MHz`, PM `82.27 deg`, Idd `38.75 uA`, Vout `0.9016 V`
 - Verification:
   - RNL 0.4: `0 errors / 0 violations / 0 warnings / 0 hints`
   - Laylark 0.2 (`--check-level full`): `49/49 satisfied`, `0 violation`, `0 unchecked`
   - DRC (`pa-verify`): `48/48 rules checked`, `0 violations`
   - LVS (`pa-verify`): `MATCH` on `ota_5t` (`6 ports`, `3 nch`, `2 pch`)
-  - PEX (`pa-verify pex`): declarative 2.5D RC extraction via `verification/pex/stack.json` across all 9 PDKs
+  - PEX (`pa-verify pex`): declarative 2.5D RC extraction on `ota_5t` (`13` nets, `23.96 fF`, `16` caps + `5` resistors) via `verification/pex/stack.json` across all 9 PDKs
 
 ## Independent Upstream Standards & Engines
 

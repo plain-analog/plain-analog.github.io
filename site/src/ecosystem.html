@@ -68,7 +68,7 @@
     <div class="wrap hero-in">
       <div class="hero-kicker-row">
         <div class="kicker"><en>Ecosystem Catalog</en></div>
-        <span class="status-pill">tools v0.1.0-20270101.4 · pdks v0.4.0</span>
+        <span class="status-pill">tools v0.1.0-20270102 · pdks v0.5.0</span>
       </div>
       <h1><en>Ecosystem <span class="accent">tools</span> &amp; open PDKs</en></h1>
       <p class="hero-lead"><en>Domain-organized catalog of PlainAnalog's <strong>Included</strong> default tools (in <code>plain-analog/tools</code>), CI-verified <strong>Compatible</strong> external tools (<code>compatible.json</code>), and normalized open PDK packs.</en></p>
@@ -452,9 +452,12 @@
   <section class="section" id="pdks">
     <div class="wrap">
       <div class="sec-head">
-        <div class="kicker"><en>02 · Open PDK Packs</en></div>
+        <div class="hero-kicker-row">
+          <div class="kicker"><en>02 · Open PDK Packs</en></div>
+          <a class="status-pill status-pill-link" href="https://github.com/plain-analog/pdks/releases/tag/v0.5.0" rel="noopener"><en>Open PDKs · Pack v0.5.0</en> ↗</a>
+        </div>
         <h2><en>Normalized PDK lineup (<code>plain-analog-pdk/1</code>)</en></h2>
-        <p class="sec-lead"><en>All 9 packs ship as self-contained offline <code>*-complete.tar.gz</code> archives with verified SPICE models, sealed TOA Laylark tech objects, 2.5D RC stacks, and 21 mixed-signal <code>stdcells/</code>. Upstream foundry PDKs are manually audited and version-pinned (never auto-rolled from upstream).</en></p>
+        <p class="sec-lead"><en>All 9 packs ship in <code>plain-analog/pdks v0.5.0</code> as self-contained offline <code>*-complete.tar.gz</code> archives with verified SPICE models, sealed TOA Laylark tech objects, 2.5D RC stacks, and portable <code>stdcells/</code>. Each row pins its audited upstream release or commit (never auto-rolled).</en></p>
       </div>
 
       <div class="cat-table-wrap">
@@ -463,7 +466,7 @@
             <tr>
               <th><en>PDK Pack</en></th>
               <th><en>Source / Origin</en></th>
-              <th><en>Version</en></th>
+              <th><en>Upstream Pin</en></th>
               <th><en>Install Scope</en></th>
               <th><en>License</en></th>
               <th><en>Summary</en></th>
@@ -483,7 +486,7 @@
                   <span class="src-note"><en>Synthetic teaching CMOS</en></span>
                 </div>
               </td>
-              <td class="ver-cell">0.4.0<span class="ver-tag">v0.4.0</span><span class="roll-pill roll-manual"><en>Manual</en></span></td>
+              <td class="ver-cell">openpdk@e1d7db8<span class="ver-tag">OpenSTD@8a67aa5</span><span class="roll-pill roll-manual"><en>Manual</en></span></td>
               <td>
                 <div class="scope-cell">
                   <div class="scope-row"><span class="tb-tag tb-core"><en>Default PDK</en></span></div>
@@ -491,7 +494,7 @@
                 </div>
               </td>
               <td><span class="lic-pill lic-perm">MIT</span></td>
-              <td class="role-cell"><en>Primary synthetic teaching CMOS reference powering the 5T-OTA example (not for tapeout)</en></td>
+              <td class="role-cell"><en>Primary synthetic CMOS powering the 5T-OTA reference: OpenPDK BSIM4.8.1 (5 corners + Spectre MC), 82 native OpenSTD BWP12T (3-corner Liberty) &amp; 21 portable aliases (not for tapeout)</en></td>
             </tr>
 
             <tr class="row-included">
@@ -507,7 +510,7 @@
                   <span class="src-note"><en>Synthetic scaling nodes</en></span>
                 </div>
               </td>
-              <td class="ver-cell">0.4.0<span class="ver-tag">v0.4.0</span><span class="roll-pill roll-manual"><en>Manual</en></span></td>
+              <td class="ver-cell">openpdk@e1d7db8<span class="ver-tag">OpenSTD@8a67aa5</span><span class="roll-pill roll-manual"><en>Manual</en></span></td>
               <td>
                 <div class="scope-cell">
                   <div class="scope-row"><span class="tb-tag tb-viewers"><en>Optional PDKs</en></span></div>
@@ -515,7 +518,7 @@
                 </div>
               </td>
               <td><span class="lic-pill lic-perm">MIT</span></td>
-              <td class="role-cell"><en>Five synthetic scaling nodes (1.2 V → 0.9 V) for multi-node study &amp; smoke tests (not for tapeout)</en></td>
+              <td class="role-cell"><en>Five synthetic scaling nodes (1.2 V → 0.9 V) with OpenPDK BSIM4.8.1 (5 corners + Spectre MC), 82 native OpenSTD BWP12T (3-corner Liberty) &amp; 21 portable aliases (not for tapeout)</en></td>
             </tr>
 
             <tr class="row-included">
@@ -531,7 +534,7 @@
                   <a href="https://github.com/RTimothyEdwards/open_pdks" rel="noopener">RTimothyEdwards/open_pdks ↗</a>
                 </div>
               </td>
-              <td class="ver-cell">0.4.0<span class="ver-tag">v0.4.0</span><span class="roll-pill roll-manual"><en>Manual</en></span></td>
+              <td class="ver-cell">open_pdks 1.0.620<span class="ver-tag">volare@c6d73a3</span><span class="roll-pill roll-manual"><en>Manual</en></span></td>
               <td>
                 <div class="scope-cell">
                   <div class="scope-row"><span class="tb-tag tb-sim"><en>Open Foundry</en></span></div>
@@ -555,7 +558,7 @@
                   <a href="https://github.com/RTimothyEdwards/open_pdks" rel="noopener">RTimothyEdwards/open_pdks ↗</a>
                 </div>
               </td>
-              <td class="ver-cell">0.4.0<span class="ver-tag">v0.4.0</span><span class="roll-pill roll-manual"><en>Manual</en></span></td>
+              <td class="ver-cell">open_pdks 1.0.620<span class="ver-tag">volare@c6d73a3</span><span class="roll-pill roll-manual"><en>Manual</en></span></td>
               <td>
                 <div class="scope-cell">
                   <div class="scope-row"><span class="tb-tag tb-sim"><en>Open Foundry</en></span></div>
@@ -579,7 +582,7 @@
                   <span class="src-note"><en>Community PR #1 · OSDI ready</en></span>
                 </div>
               </td>
-              <td class="ver-cell">0.4.0<span class="ver-tag">v0.4.0</span><span class="roll-pill roll-manual"><en>Manual</en></span></td>
+              <td class="ver-cell">IHP-Open-PDK@8437402<br><span class="roll-pill roll-manual"><en>Manual</en></span></td>
               <td>
                 <div class="scope-cell">
                   <div class="scope-row"><span class="tb-tag tb-sim"><en>Open Foundry</en></span></div>

@@ -207,6 +207,15 @@ p code, .entry-desc code, .qs-note code, .scope-meta code, .role-cell code, .src
 .status-pill::before {
   content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
 }
+.status-pill-link {
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+.status-pill-link:hover {
+  background: rgba(245, 130, 32, 0.20);
+  border-color: var(--accent);
+  color: #ffedd5;
+}
 
 .hero h1 {
   margin-top: 16px;
