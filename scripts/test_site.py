@@ -140,32 +140,13 @@ class TestPlainAnalogSite(unittest.TestCase):
         for old_hash in stale_hashes:
             self.assertNotIn(old_hash, org_readme)
         self.assertIsNone(mini_pat.search(org_readme), "retired 'mini' PDK leaked into org-profile-readme.md")
-        self.assertIn("stdcells/", org_readme)
-        self.assertIn("pa-verify", org_readme)
+        self.assertNotIn("What PlainAnalog Is NOT", org_readme, "duplicate org README mirror should not be kept here")
         for token in (
-            "v0.1.0-20270101.4",
-            "v0.3.4",
-            "viewer-v0.1.4",
-            "core-v0.7.1",
-            "viewer-v0.7.2",
-            "core-v0.2.4",
-            "viewer-v0.2.4",
-            "client/v0.4.2",
-            "pa-verify 0.30.14",
-            "pv-engine-v0.30.14-r2",
-            "ngspice-osdi-v0.4.0",
-            "NGSPICE_OSDI_DIR",
-            "v0.4.0",
-            "ihp_sg13g2",
-            "plain-core",
-            "toolbox-adc",
+            "https://github.com/plain-analog/.github/blob/main/profile/README.md",
+            "sync_profile_readme.py",
+            "sync-profile-readme.yml",
+            "manifest.json",
             "compatible.json",
-            "list-toolboxes",
-            "list-compatible",
-            "--profile core",
-            "-core",
-            "-full",
-            "*-complete.tar.gz",
         ):
             self.assertIn(token, org_readme)
 

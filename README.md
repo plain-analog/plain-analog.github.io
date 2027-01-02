@@ -23,7 +23,7 @@ plain-analog.github.io/
 ├── .github/workflows/pages.yml   # CI check (unit tests, strict i18n, HTML, links, NDA) + Pages deploy
 ├── docs/
 │   ├── brand-and-badges.md       # P4 x G1 brand assets & drop-in ecosystem badge snippets
-│   └── org-profile-readme.md     # GitHub organization profile README mirror
+│   └── org-profile-readme.md     # Pointer to canonical org profile README in plain-analog/.github
 ├── i18n/
 │   ├── README.md                 # Translator & locale-maintainer guide
 │   ├── languages.json            # Single locale registry (codes, fonts, breakpoints, EN shared messages)
